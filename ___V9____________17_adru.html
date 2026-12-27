@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#090714" name="theme-color"/>
+<title>测见 · 3分钟测测你是哪种吗喽</title>
+<style>
+:root{--bg:#0b0818;--panel:#151027;--panel2:#1b1532;--line:rgba(202,184,255,.13);--muted:#a49bbd;--text:#f7f3ff;--purple:#a78bfa;--pink:#e5a7ff;--gold:#f0d39b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#39205f 0,transparent 38%),radial-gradient(ellipse at 5% 40%,#21133d 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+button,input{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;background:rgba(11,8,24,.78);backdrop-filter:blur(18px);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:2px;font-size:21px}.logo{width:35px;height:35px;border-radius:12px;background:linear-gradient(140deg,#c4a5ff,#7651c8 65%,#39265e);display:grid;place-items:center;box-shadow:0 0 25px #9b6cff55;color:#170d2d;font-size:19px}
+.navlinks{display:flex;gap:28px;color:#c7bedb;font-size:14px}.navlinks a{color:inherit;text-decoration:none}.navlinks a:hover{color:white}.navright{display:flex;align-items:center;gap:12px}.login{border:1px solid var(--line);background:transparent;color:#eee7ff;border-radius:999px;padding:10px 17px;cursor:pointer}
+.hero{padding:76px 0 48px;position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:12%;top:45px;color:#d8baff88;font-size:28px;filter:drop-shadow(0 0 15px #c79cff)}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #b18bff44;background:#9b70ff12;color:#d6c4ff;border-radius:99px;padding:8px 13px;font-size:12px;letter-spacing:1.4px}.eyebrow i{width:6px;height:6px;background:#c8a8ff;border-radius:50%;box-shadow:0 0 12px #c8a8ff}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.12;letter-spacing:-2px;margin:22px 0 16px;font-weight:800}.gradient{background:linear-gradient(100deg,#fff 5%,#d9c3ff 48%,#b58dff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#b7adc9;font-size:16px;line-height:1.9;max-width:560px;margin:0}.hero-actions{display:flex;gap:13px;margin-top:29px;flex-wrap:wrap}.primary{border:0;color:#1a102b;font-weight:750;background:linear-gradient(110deg,#e2c8ff,#a98af8);padding:14px 23px;border-radius:12px;box-shadow:0 8px 30px #9c73ed38;cursor:pointer}.secondary{border:1px solid #bda5ec55;background:#ffffff08;color:#eee7ff;padding:13px 21px;border-radius:12px;cursor:pointer}
+.hero-stats{display:flex;gap:35px;margin-top:38px}.stat strong{font-size:22px;display:block}.stat span{font-size:12px;color:#968ba9}
+.hero-orb{position:absolute;right:5%;top:80px;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c6a5ff55,transparent 18%),radial-gradient(circle,#6c45a944 0,#28174355 42%,transparent 70%);filter:blur(.2px);pointer-events:none}.orbit{position:absolute;border:1px solid #c9aaff26;border-radius:50%;width:340px;height:120px;top:180px;right:3%;transform:rotate(-28deg)}.orbit.two{transform:rotate(48deg);width:300px;height:100px;right:4%;top:190px}
+.section{padding:28px 0 60px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}.kicker{color:#b99aff;font-size:11px;letter-spacing:2px;text-transform:uppercase}.section h2{font-size:27px;margin:7px 0 0}.sub{color:var(--muted);font-size:13px;margin-top:7px}.viewall{color:#cbb6ff;text-decoration:none;font-size:13px}
+.featured{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}.feature-card{border:1px solid var(--line);border-radius:22px;min-height:240px;padding:27px;position:relative;overflow:hidden;background:linear-gradient(120deg,#30204c,#171127 75%)}.feature-card:after{content:"✧";position:absolute;right:34px;top:16px;font-size:120px;color:#d7baff20}.feature-card h3{font-size:25px;margin:18px 0 9px;max-width:360px}.feature-card p{color:#b9afca;line-height:1.7;font-size:13px;max-width:370px}.tag{display:inline-block;border:1px solid #c9a8ff40;background:#b38bff16;color:#d9c8ff;border-radius:99px;padding:6px 10px;font-size:11px}.feature-meta{display:flex;gap:15px;color:#b7accb;font-size:12px;margin-top:20px}.feature-cta{position:absolute;right:25px;bottom:25px;border:1px solid #d7c2ff66;color:#eee3ff;background:#ffffff0b;border-radius:10px;padding:10px 14px;cursor:pointer}
+.side-feature{display:grid;gap:18px}.mini-feature{border:1px solid var(--line);border-radius:20px;padding:20px 22px;background:linear-gradient(130deg,#211a38,#151024);position:relative;overflow:hidden}.mini-feature h3{font-size:17px;margin:12px 0 6px}.mini-feature p{font-size:12px;color:#b3a9c5;margin:0;line-height:1.6}.mini-feature .symbol{position:absolute;right:22px;top:22px;font-size:35px;opacity:.8}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:25px 0 20px;flex-wrap:wrap}.search{position:relative;flex:1;min-width:220px;max-width:360px}.search input{width:100%;padding:13px 15px 13px 42px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:white;outline:none}.search input:focus{border-color:#b18cff99}.search span{position:absolute;left:15px;top:11px;color:#a99cbd}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{padding:9px 13px;border:1px solid var(--line);border-radius:99px;color:#bdb3cf;background:#ffffff05;font-size:12px;cursor:pointer}.filter.active,.filter:hover{color:#f1eaff;background:#9d75ed28;border-color:#b58eff77}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.test-card{background:linear-gradient(150deg,#1b1530,#120e20);border:1px solid var(--line);border-radius:18px;padding:19px;transition:.22s;cursor:pointer;min-height:205px;display:flex;flex-direction:column}.test-card:hover{transform:translateY(-4px);border-color:#b99aff66;box-shadow:0 15px 35px #0003}.card-top{display:flex;justify-content:space-between;align-items:center}.iconbox{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:linear-gradient(140deg,#8f6bd733,#d6aaff12);border:1px solid #c5a2ff24}.pill{font-size:10px;color:#d7c6f7;background:#a47de91c;padding:5px 8px;border-radius:99px}.test-card h3{font-size:16px;margin:16px 0 7px}.test-card p{font-size:12px;color:#a99fba;line-height:1.65;margin:0}.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:17px;color:#8f86a2;font-size:11px}.arrow{color:#d2baff;font-size:18px}
+.empty{grid-column:1/-1;text-align:center;padding:45px;color:#a99fba;border:1px dashed var(--line);border-radius:18px}
+.banner{margin:5px 0 70px;padding:30px;border-radius:22px;border:1px solid #c5a2ff35;background:linear-gradient(110deg,#39265c,#1c1430 70%);display:flex;align-items:center;justify-content:space-between;gap:20px}.banner h2{margin:0 0 8px;font-size:22px}.banner p{margin:0;color:#bcb0ce;font-size:13px}.banner button{white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:25px 0 35px;color:#817891;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:#05030bd9;display:none;place-items:center;padding:20px;z-index:30}.modal.show{display:grid}.modal-box{max-width:460px;width:100%;background:#1a1430;border:1px solid #c6a4ff55;border-radius:22px;padding:26px;box-shadow:0 20px 80px #0009}.modal-box h3{margin:0 0 10px;font-size:22px}.modal-box p{color:#b8aec9;line-height:1.8;font-size:14px}.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.notice{font-size:11px;color:#837a91;line-height:1.7;margin-top:18px}
+@media(max-width:800px){.navlinks{display:none}.hero{padding:58px 0 35px}.hero-orb{right:-120px;opacity:.55}.orbit{right:-120px}.featured{grid-template-columns:1fr}.side-feature{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}header{height:64px}.brand{font-size:18px}.login{padding:8px 13px}.hero{padding:48px 0 28px}h1{font-size:43px;letter-spacing:-1.5px}.hero p{font-size:14px}.hero-stats{gap:22px}.stat strong{font-size:19px}.hero-orb{width:230px;height:230px;top:110px;right:-135px}.orbit{display:none}.section{padding-bottom:42px}.section h2{font-size:23px}.side-feature{grid-template-columns:1fr}.feature-card{padding:22px;min-height:250px}.feature-cta{position:static;margin-top:10px}.toolbar{align-items:stretch}.search{max-width:none}.filters{flex-wrap:nowrap;overflow:auto;padding-bottom:5px}.filter{white-space:nowrap}.grid{grid-template-columns:1fr 1fr;gap:10px}.test-card{padding:14px;min-height:210px}.test-card h3{font-size:14px}.test-card p{font-size:11px}.iconbox{width:38px;height:38px}.banner{padding:23px;align-items:flex-start;flex-direction:column}.banner h2{font-size:20px}footer{flex-direction:column}}
+/* ===== 答题弹层：沿用原页面紫色视觉变量 ===== */
+.quiz-overlay{position:fixed;inset:0;z-index:40;display:none;overflow-y:auto;padding:28px 16px;background:#05030be6;backdrop-filter:blur(14px)}
+.quiz-overlay.show{display:block}
+.quiz-box{width:min(720px,100%);margin:24px auto;background:linear-gradient(150deg,#1b1530,#120e20);border:1px solid #c6a4ff55;border-radius:22px;padding:28px;box-shadow:0 20px 80px #0009}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.quiz-title{color:#d9c8ff;font-size:13px;letter-spacing:1px}
+.quiz-close{border:1px solid var(--line);background:#ffffff08;color:#eee7ff;border-radius:999px;padding:8px 14px;cursor:pointer}
+.quiz-progress{height:7px;border-radius:99px;background:#ffffff10;overflow:hidden;margin-bottom:24px}
+.quiz-progress em{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#e2c8ff,#a98af8);transition:width .2s ease}
+.quiz-question{font-size:clamp(21px,3vw,28px);line-height:1.4;margin:0 0 22px}
+.quiz-options{display:grid;gap:11px}
+.quiz-option{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;background:#ffffff07;color:var(--text);padding:14px 15px;cursor:pointer;line-height:1.6}
+.quiz-option:hover,.quiz-option.selected{border-color:#b58eff99;background:#9d75ed24}
+.quiz-key{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line);color:#c7b8e8;font-size:12px;font-weight:700}
+.quiz-option.selected .quiz-key{background:linear-gradient(140deg,#e2c8ff,#a98af8);color:#1a102b;border-color:transparent}
+.quiz-instruction{color:var(--muted);font-size:13px;line-height:1.8;margin:-4px 0 18px}
+.likert-endpoints{display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:9px}
+.likert-endpoints span:last-child{text-align:right}
+.likert-options{display:grid;grid-template-columns:repeat(var(--cols,7),minmax(0,1fr));gap:8px}
+.likert-option{min-height:48px;border:1px solid var(--line);border-radius:13px;background:#ffffff07;color:var(--text);cursor:pointer;font-weight:750;padding:8px 6px;line-height:1.35}
+.likert-option:hover,.likert-option.selected{border-color:#b58eff99;background:#9d75ed24;color:#fff}
+.likert-option.selected{box-shadow:0 0 0 1px #b58eff55 inset}
+.likert-hint{min-height:20px;margin:11px 0 0;text-align:center;color:var(--muted);font-size:12px}
+.quiz-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.quiz-nav button{min-width:104px}
+.quiz-nav button:disabled{opacity:.4;cursor:not-allowed}
+.result-code{display:inline-block;border:1px solid #d7c2ff66;border-radius:12px;padding:8px 12px;color:var(--gold);font-weight:800;letter-spacing:1px;margin-bottom:12px}
+.quiz-box h3{margin:18px 0 7px;font-size:16px}
+.quiz-box p{color:#b8aec9;line-height:1.8;font-size:14px;margin:0}
+.score-list{display:grid;gap:11px;margin-top:14px}
+.score-label{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;margin-bottom:5px}
+.score-track{height:8px;border-radius:99px;background:#ffffff10;overflow:hidden}
+.score-track em{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#e2c8ff,#a98af8)}
+.result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.quiz-toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#eee7ff;color:#1a102b;border-radius:999px;padding:10px 17px;font-size:13px;font-weight:700;transition:.2s}
+.quiz-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.quiz-overlay{padding:14px 10px}.quiz-box{padding:22px 17px;margin:8px auto;border-radius:19px}.quiz-nav button{min-width:92px;padding-inline:15px}.quiz-option{padding:13px;font-size:14px}.likert-options{gap:6px}.likert-option{min-height:43px;border-radius:11px;font-size:13px;padding:7px 3px}.likert-endpoints{font-size:11px}}
+
+/* ===== 测见 V2：答题保存、报告与移动端细节 ===== */
+.quiz-box{max-height:calc(100vh - 56px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#765b9e transparent}
+.quiz-top{position:sticky;top:-28px;z-index:2;padding:8px 0 12px;background:linear-gradient(180deg,#1b1530 82%,transparent)}
+.quiz-progress{position:relative}
+.quiz-progress em{min-width:0}
+.quiz-progress-meta{display:flex;justify-content:space-between;gap:12px;color:#a99fba;font-size:11px;margin:-15px 0 20px}
+.result-intro{padding:17px 18px;border:1px solid #c5a2ff2c;border-radius:16px;background:linear-gradient(130deg,#a47de91b,#ffffff05);margin:14px 0 20px}
+.result-intro p{margin:0;color:#c9bfd9;line-height:1.8;font-size:13px}
+.result-highlight{font-size:11px;color:#d8c4ff;letter-spacing:1px;margin-bottom:7px}
+.result-note{border-left:2px solid #a98af8;padding:9px 12px;color:#a99fba;font-size:11px;line-height:1.75;margin:16px 0}
+.result-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.result-actions button{flex:1;min-width:105px}
+.next-discover{margin:24px 0 8px;padding-top:20px;border-top:1px solid #ffffff18}.next-discover h3{margin:0 0 7px}.next-discover>p{font-size:12px;color:#a99fba;margin:0 0 13px}.next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.next-card{border:1px solid #ffffff18;background:linear-gradient(145deg,#211934,#151022);border-radius:13px;padding:13px 11px;text-align:left;color:#f5efff;cursor:pointer;min-width:0}.next-card b{display:block;font-size:12px;margin-bottom:6px}.next-card span{display:block;color:#aaa0bd;font-size:10px;line-height:1.55}.next-card:hover{border-color:#c5a3ff88;background:#9d75ed20}
+@media(max-width:560px){.next-grid{grid-template-columns:1fr}.next-card{display:flex;align-items:center;justify-content:space-between;gap:12px}.next-card span{text-align:right;max-width:48%}}
+.history-empty{color:#a99fba;font-size:13px;line-height:1.8}
+.history-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.history-item:last-child{border-bottom:0}
+.history-item strong{display:block;color:#f3edff;font-size:14px;margin-bottom:4px}
+.history-item span{display:block;color:#a99fba;font-size:11px;line-height:1.6}
+.save-hint{font-size:11px;color:#9287a7;text-align:center;margin:12px 0 0}
+@media(max-width:560px){
+ .quiz-overlay{padding:10px 8px}
+ .quiz-box{max-height:calc(100dvh - 20px);margin:0 auto;padding:20px 16px;border-radius:18px}
+ .quiz-top{top:-20px}
+ .likert-options{gap:5px}
+ .likert-option{min-height:43px;padding:6px 2px;font-size:12px;border-radius:10px}
+ .quiz-question{font-size:21px}
+ .quiz-option{padding:12px 11px;font-size:13px}
+ .result-actions{display:grid;grid-template-columns:1fr 1fr}
+ .result-actions button:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* ===== 测见 V3：以“想点进去”为目标的首页体验升级 ===== */
+:root{--bg:#090714;--panel:#151126;--line:rgba(208,188,255,.15)}
+body{background:radial-gradient(ellipse at 78% 2%,#43266d 0,transparent 34%),radial-gradient(ellipse at 8% 36%,#24143e 0,transparent 31%),#090714}
+header{background:rgba(9,7,20,.82);border-bottom-color:rgba(220,202,255,.12)}
+.hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(340px,.88fr);align-items:center;gap:clamp(26px,5vw,72px);min-height:570px;padding:62px 0 38px;overflow:visible}
+.hero:after{right:47%;top:88px;opacity:.7}.hero-copy{position:relative;z-index:2}.hero h1{font-size:clamp(46px,6.1vw,76px);letter-spacing:-2.8px;line-height:1.13;margin:23px 0 18px}.hero p{max-width:510px;font-size:15px;line-height:2;color:#c0b6d2}.hero-actions{margin-top:30px}.primary{background:linear-gradient(110deg,#f0ddff,#b89aff 58%,#9874ec);box-shadow:0 10px 34px #9c73ed45;transition:transform .2s,box-shadow .2s}.primary:hover{transform:translateY(-2px);box-shadow:0 14px 38px #9c73ed66}.secondary:hover{background:#ffffff12;border-color:#d6bdff88}
+.hero-stats{gap:clamp(18px,3vw,38px);margin-top:38px}.stat strong{font-size:18px;color:#f4edff}.stat span{font-size:11px;letter-spacing:.2px}.hero-orb{right:4%;top:100px;width:340px;height:340px;opacity:.8}.orbit{right:2%;top:190px}
+.hero-preview{position:relative;z-index:1;min-height:420px;padding:23px 25px 18px;border:1px solid rgba(221,201,255,.24);border-radius:28px;overflow:hidden;background:linear-gradient(145deg,rgba(47,32,76,.92),rgba(18,14,34,.96) 64%);box-shadow:0 30px 90px #0007,inset 0 1px #ffffff16;isolation:isolate}
+.hero-preview:before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,#c9a4ff10,transparent 38%,#d3b0ff0a);z-index:-1}.preview-glow{position:absolute;width:290px;height:290px;right:-80px;top:-120px;border-radius:50%;background:#9c69ff45;filter:blur(65px);z-index:-1}
+.preview-top,.preview-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}.preview-label{font-size:10px;letter-spacing:2px;color:#cbb6f6}.preview-label i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d8baff;box-shadow:0 0 12px #d8baff;margin-right:7px}.preview-sample{font-size:10px;color:#a89bbd;border:1px solid #ffffff1b;border-radius:99px;padding:5px 9px}
+.preview-orbit{position:relative;width:142px;height:142px;margin:20px auto 6px;border:1px solid #d9c0ff35;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 45px #a77bea19,inset 0 0 35px #a77bea12}.preview-orbit:before,.preview-orbit:after{content:"";position:absolute;inset:13px;border:1px solid #d9c0ff2c;border-radius:50%;transform:rotate(35deg) scaleX(1.55)}.preview-orbit:after{transform:rotate(-42deg) scaleX(1.55)}.preview-core{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;font-size:36px;color:#fff0ce;background:radial-gradient(circle at 36% 28%,#f3dcff,#a77de5 40%,#49326f 75%);box-shadow:0 0 45px #b38cff88,inset 0 0 22px #fff8}.orbit-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#f4d9ff;box-shadow:0 0 13px #d4aaff}.dot-a{top:13px;left:30px}.dot-b{right:3px;top:63px;width:6px;height:6px}.dot-c{bottom:8px;left:49px;width:6px;height:6px}
+.preview-result{text-align:center}.preview-overline{font-size:10px;letter-spacing:2px;color:#aa9cbe}.preview-result h3{font-size:25px;letter-spacing:1px;margin:7px 0 8px;color:#f5eaff}.preview-result p{font-size:12px;line-height:1.8;color:#bdb1d0;max-width:330px;margin:0 auto}.trait-list{display:grid;gap:10px;max-width:300px;margin:18px auto 0;text-align:left}.trait-list>div{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:10px;font-size:10px;color:#b8abc9}.trait-list i{height:5px;border-radius:99px;background:#ffffff16;overflow:hidden}.trait-list em{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a77bea,#e5c7ff)}.preview-foot{border-top:1px solid #ffffff15;margin-top:18px;padding-top:14px;font-size:10px;color:#bca9d8}
+.hero-discover{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:0 0 26px;margin-top:-2px;color:#8f85a3;font-size:11px}.hero-discover span{margin-right:4px}.hero-discover button{border:1px solid #cbb2ff27;background:#ffffff06;color:#d6c9e8;padding:8px 12px;border-radius:99px;font-size:11px;cursor:pointer;transition:.18s}.hero-discover button b{color:#c6a7ff;margin-left:6px}.hero-discover button:hover{background:#a77bea22;border-color:#c7a4ff88;color:white}
+.section{padding-top:34px}.section-head{margin-bottom:24px}.section h2{font-size:29px;letter-spacing:-.7px}.kicker{letter-spacing:2.5px}.featured{grid-template-columns:1.3fr 1fr;gap:16px}.feature-card{min-height:265px;padding:30px;background:radial-gradient(circle at 87% 30%,#8b61c52c,transparent 35%),linear-gradient(120deg,#30204c,#171127 75%);border-color:#c7a7ff29}.feature-card:after{content:"✦";right:35px;top:28px;font-size:112px;color:#e3caff19;text-shadow:0 0 45px #b88aff}.feature-card h3{font-size:27px;margin-top:20px}.feature-card p{font-size:13px;max-width:390px}.feature-cta{right:28px;bottom:28px;background:linear-gradient(110deg,#f0ddff,#b89aff);color:#1a102b;border:0;font-weight:750;padding:12px 18px}.mini-feature{min-height:124px;background:linear-gradient(130deg,#241a3b,#141021);transition:transform .2s,border-color .2s}.mini-feature:hover{transform:translateY(-2px);border-color:#c7a7ff55}.mini-feature h3{font-size:18px}.trust-strip{display:flex;gap:22px;flex-wrap:wrap;padding:15px 18px;margin:15px 0 0;border:1px solid #ffffff12;border-radius:14px;background:#ffffff04;color:#a99dbb;font-size:11px}.trust-strip span{display:flex;align-items:center;gap:8px}.trust-strip b{color:#d8c2ff;font-size:12px}
+#tests{scroll-margin-top:82px}.toolbar{margin-top:24px}.search input{background:#ffffff09;border-color:#ffffff1c}.filter{font-size:12px;padding:10px 15px}.filter.active{background:#a77bea30;border-color:#c3a1ff99}.test-card{position:relative;overflow:hidden;min-height:216px;background:linear-gradient(150deg,#201833,#120e20);border-color:#ffffff14;box-shadow:inset 0 1px #ffffff06}.test-card:before{content:"";position:absolute;width:110px;height:110px;right:-50px;top:-54px;border-radius:50%;background:#a77bea13;transition:transform .25s}.test-card:hover:before{transform:scale(1.5)}.test-card:hover{border-color:#c5a3ff70;box-shadow:0 18px 40px #0005}.iconbox{background:linear-gradient(145deg,#a77bea38,#d6aaff12);box-shadow:inset 0 1px #ffffff1c}.test-card h3{font-size:16px}.card-bottom{font-size:10px;gap:8px}.notice{padding:13px 15px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff04}
+.banner{margin-top:12px;background:radial-gradient(circle at 90% 10%,#b48aff2c,transparent 32%),linear-gradient(110deg,#39265c,#1c1430 70%);border-color:#c5a2ff35}
+@media(max-width:900px){.hero{grid-template-columns:1fr .85fr;gap:22px;min-height:510px}.hero-preview{min-height:390px;padding:19px}.hero h1{font-size:clamp(42px,6vw,62px)}.hero-stats{gap:18px}.stat strong{font-size:16px}}
+@media(max-width:700px){.hero{grid-template-columns:1fr;min-height:0;padding:46px 0 22px;gap:25px}.hero-copy{max-width:650px}.hero-preview{width:min(100%,440px);margin:0 auto;min-height:380px}.hero-discover{margin-top:10px;padding-bottom:12px}.hero:after{right:7%;top:28px}.hero-stats{gap:22px}.stat strong{font-size:16px}.featured{grid-template-columns:1fr}.feature-card{min-height:270px}.trust-strip{gap:12px}.trust-strip span{flex:1 1 130px}}
+@media(max-width:560px){.hero{padding-top:39px}.hero h1{font-size:clamp(41px,11vw,54px);letter-spacing:-1.8px}.hero p{font-size:13px;line-height:1.85}.hero-actions{margin-top:22px}.hero-actions .primary,.hero-actions .secondary{padding:13px 17px}.hero-stats{justify-content:space-between;gap:9px;margin-top:27px}.stat strong{font-size:15px}.stat span{font-size:10px}.hero-preview{min-height:365px;border-radius:23px}.preview-orbit{width:126px;height:126px;margin-top:15px}.preview-core{width:72px;height:72px}.preview-result h3{font-size:23px}.hero-discover{gap:7px}.hero-discover span{width:100%;margin-bottom:2px}.hero-discover button{padding:8px 10px}.section h2{font-size:23px}.feature-card{padding:22px;min-height:265px}.feature-card h3{font-size:23px}.feature-cta{position:static;margin-top:10px}.feature-meta{flex-wrap:wrap;gap:10px}.mini-feature{min-height:130px}.grid{grid-template-columns:1fr 1fr}.test-card{min-height:205px}.card-bottom{align-items:flex-end}.trust-strip{padding:13px}.banner{margin-bottom:48px}}
+
+/* V5：移动端降低入口成本，结果页增加可读层次 */
+@media(max-width:700px){
+ .hero-preview{min-height:260px!important;height:260px;overflow:hidden;padding:15px!important}
+ .hero-preview .preview-orbit{width:105px;height:105px;margin-top:8px}
+ .hero-preview .preview-core{width:62px;height:62px}
+ .preview-result h3{font-size:20px!important}
+ .preview-result p{font-size:11px!important}
+ .trait-list{margin-top:10px!important;gap:7px!important}
+ .preview-foot{margin-top:10px!important;padding-top:9px!important}
+ .quick-dock{display:flex!important}
+ body{padding-bottom:76px}
+}
+.quick-dock{display:none;position:fixed;z-index:25;left:12px;right:12px;bottom:12px;padding:9px;background:rgba(20,14,35,.94);backdrop-filter:blur(16px);border:1px solid #c6a4ff44;border-radius:18px;box-shadow:0 10px 35px #0008;gap:9px}
+.quick-dock button{border-radius:12px;padding:12px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.quick-dock .dock-main{flex:1;border:0;background:linear-gradient(110deg,#e2c8ff,#a98af8);color:#1a102b}
+.quick-dock .dock-all{border:1px solid #cbb2ff55;background:#ffffff09;color:#eee7ff}
+.result-story{margin:20px 0;padding:18px;border:1px solid #c7a7ff2c;border-radius:18px;background:linear-gradient(135deg,#30204b88,#171127aa)}
+.result-story h3{margin:0 0 12px!important;color:#e7d8ff}
+.story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.story-item{padding:13px;border-radius:13px;background:#ffffff08;border:1px solid #ffffff0d}
+.story-item b{display:block;color:#e9dcff;font-size:13px;margin-bottom:6px}
+.story-item p{margin:0!important;color:#bdb1d0;font-size:12px;line-height:1.8}
+.result-next-priority{margin:18px 0;padding:18px;border-radius:18px;background:radial-gradient(circle at 100% 0,#9b70ff2b,transparent 42%),#211832;border:1px solid #c7a7ff55}
+.result-next-priority h3{margin:0 0 7px!important}
+.result-next-priority p{margin:0 0 13px!important;color:#bdb1d0;font-size:12px;line-height:1.7}
+.next-grid{display:grid;grid-template-columns:1fr;gap:9px}
+.next-card{text-align:left;padding:14px!important;border-radius:13px!important}
+.next-card b{display:block;margin-bottom:6px}
+.next-card span{display:block;line-height:1.65}
+.result-actions{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
+.result-actions button{flex:1;min-width:120px}
+@media(max-width:560px){
+ .story-grid{grid-template-columns:1fr}
+ .result-next-priority{padding:15px}
+ .result-actions button{min-width:calc(50% - 8px)}
+}
+
+
+.result-story{margin:18px 0;padding:19px;border:1px solid #c7a7ff35;border-radius:19px;background:linear-gradient(145deg,#2a1d4088,#171126cc)}
+.result-story h3{margin:0 0 11px;color:#e8d9ff;font-size:17px}
+.result-story h3:not(:first-child){margin-top:20px}
+.result-story>p{color:#c8bdd7;font-size:14px;line-height:1.95;margin:8px 0}
+.reflection-list{padding-left:22px;color:#d9cdec;line-height:2.05;font-size:14px}
+.result-story .score-list{margin-top:14px}
+.result-story .story-item{margin-top:14px}
+
+
+/* V9 点到面：首屏聚焦主测评 */
+.hero-preview,.hero-discover{display:none!important}.hero{padding-top:64px;padding-bottom:34px}.hero-copy{max-width:760px}.hero-copy h1{font-size:clamp(46px,8vw,82px)}.featured{grid-template-columns:1fr}.side-feature{display:none}.feature-card{min-height:190px}.feature-cta{position:static;margin-top:14px}.section-head .sub{max-width:560px}
+.share-panel{margin:18px 0;padding:18px;border:1px solid #c7a7ff44;border-radius:20px;background:linear-gradient(145deg,#30204b,#171126);text-align:center}.share-panel h3{margin:0 0 7px;color:#e9dcff}.share-panel p{font-size:12px;color:#b9aecb;line-height:1.7}.share-poster{display:block;width:min(100%,360px);height:auto;margin:14px auto;border-radius:16px;border:1px solid #ffffff22;background:#100b1d}.share-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.share-actions button{min-width:135px}.share-hint{font-size:11px!important;color:#a99fba!important}
+.stats-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 18px}.stats-strip div{padding:12px 8px;border:1px solid var(--line);border-radius:13px;background:#ffffff06;text-align:center}.stats-strip b{display:block;font-size:21px;color:#e8d8ff}.stats-strip span{font-size:10px;color:#a99fba}
+@media(max-width:560px){.hero{padding-top:42px}.hero-copy h1{font-size:46px}.hero-stats{gap:12px}.stats-strip{gap:6px}.stats-strip div{padding:10px 4px}.stats-strip b{font-size:19px}}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="brand"><div class="logo">✦</div>测见</div>
+<nav class="navlinks"><a href="#home">首页</a><a href="#tests">探索测评</a><a href="#about">关于测见</a></nav>
+<div class="navright"><button class="login" onclick="openHistory()" type="button">我的记录</button></div>
+</div></header>
+<div class="quick-dock" aria-label="快捷入口"><button class="dock-main" type="button" onclick="startQuiz('brain')">✦ 测测你是哪种吗喽</button><button class="dock-all" type="button" onclick="scrollToTests()">全部测评</button></div>
+<main>
+<section class="hero wrap" id="home">
+<div class="hero-orb"></div><div class="orbit"></div><div class="orbit two"></div>
+
+
+
+
+
+<div class="hero-copy"><div class="eyebrow"><i></i> MEET YOUR CYBER MOOD</div><h1>3分钟测测<br/><span class="gradient">你是哪种吗喽</span></h1><p>上班靠意志，续命靠玄学？用 8 个日常选择，看看你最近是哪一种精神状态。</p><div class="hero-actions"><button class="primary" onclick="startQuiz('brain')">✦ 立即测一测 →</button></div><div class="hero-stats"><div class="stat"><strong>3分钟</strong><span>快速出结果</span></div><div class="stat"><strong>8道题</strong><span>生活化选择</span></div><div class="stat"><strong>专属图</strong><span>生成分享海报</span></div></div></div><aside aria-label="测评结果示例" class="hero-preview">
+<div class="preview-glow"></div>
+<div class="preview-top"><span class="preview-label"><i></i> YOUR INNER ATLAS</span><span class="preview-sample">结果示意</span></div>
+<div class="preview-orbit"><div class="preview-core"><span>✦</span></div><b class="orbit-dot dot-a"></b><b class="orbit-dot dot-b"></b><b class="orbit-dot dot-c"></b></div>
+<div class="preview-result"><span class="preview-overline">你的探索画像</span><h3>温柔的观察者</h3><p>你习惯先感受、再判断，在细节里发现别人容易忽略的东西。</p>
+<div class="trait-list"><div><span>共情感知</span><i><em style="width:88%"></em></i></div><div><span>独立思考</span><i><em style="width:76%"></em></i></div><div><span>行动弹性</span><i><em style="width:64%"></em></i></div></div>
+</div>
+<div class="preview-foot"><span>✧ 多维度解读</span><span>♡ 生成专属图鉴</span></div>
+</aside></section><div class="hero-discover"><span>从感兴趣的方向开始</span><button onclick="setCategory('人格性格')">人格性格 <b>↗</b></button><button onclick="setCategory('人际社交')">人际关系 <b>↗</b></button><button onclick="setCategory('职场学习')">学习成长 <b>↗</b></button><button onclick="setCategory('趣味心理')">趣味探索 <b>↗</b></button></div>
+<section class="section wrap">
+<div class="section-head"><div><div class="kicker">EDITOR'S PICKS</div><h2>先测一次，找到你的精神状态</h2><div class="sub">完成赛博精神状态测试后，再沿着推荐继续探索。</div></div><a class="viewall" href="#tests">发现更多 →</a></div>
+<div class="featured">
+<article class="feature-card"><span class="tag">✦ 今日推荐 · 轻松入门</span><h3>赛博精神状态测试</h3><p>用 8 个生活化选择，生成你的日常续航模式、能量分布和轻松的充电建议。</p><div class="feature-meta"><span>◷ 约 3 分钟</span><span>☷ 8 道题</span><span>♡ 轻松探索</span></div><button class="feature-cta" onclick="startQuiz('brain')" type="button">开始测试 →</button></article>
+<div class="side-feature">
+<article class="mini-feature"><div class="symbol">☾</div><span class="tag">生活方式</span><h3>你的能量补给方式</h3><p>找到让自己重新充电的小习惯。</p></article>
+<article class="mini-feature"><div class="symbol">✧</div><span class="tag">学习成长</span><h3>你偏好的学习节奏</h3><p>探索适合自己的学习与行动方式。</p></article>
+</div>
+</div><div class="trust-strip"><span><b>01</b> 先体验，再了解自己</span><span><b>02</b> 每题只需一次选择</span><span><b>03</b> 完成后立即查看结果</span></div>
+</section>
+<section class="section wrap" id="tests">
+<div class="section-head"><div><div class="kicker">FIND YOUR NEXT DISCOVERY</div><h2>其他测评</h2><div class="sub">挑一个你感兴趣的主题，开启一段小小探索</div></div></div>
+<div class="toolbar">
+<label class="search"><span>⌕</span><input aria-label="搜索测评" id="search" placeholder="搜索测评，例如：社交、学习、优势…" type="search"/></label>
+<div class="filters" id="filters">
+<button class="filter active" data-cat="全部">全部</button><button class="filter" data-cat="人格性格">人格性格</button><button class="filter" data-cat="情绪生活">情绪生活</button><button class="filter" data-cat="职场学习">职场学习</button><button class="filter" data-cat="趣味心理">趣味心理</button><button class="filter" data-cat="人际社交">人际社交</button>
+</div>
+</div>
+<div class="grid" id="grid"></div>
+<p class="notice">说明：本站测评用于娱乐与自我探索，不用于心理诊断、医疗判断、招聘筛选或其他重要决策。答题进度与结果记录仅保存在当前浏览器本地；清理浏览器数据可能导致记录丢失。</p>
+</section>
+<section class="wrap banner" id="about"><div><h2>每一次好奇，都是认识自己的开始。</h2><p>慢一点回答，认真感受，答案会带你看见新的角度。</p></div><button class="primary" onclick="scrollToTests()">开始探索 →</button></section>
+</main>
+<footer class="wrap"><span>© 2026 测见 · 发现另一个自己</span><span>轻松探索 · 尊重隐私 · 不作诊断</span><span class="version-note">V9.0 · 赛博精神状态主入口</span></footer>
+<div aria-labelledby="modalTitle" aria-modal="true" class="modal" id="modal" onclick="if(event.target===this)closeModal()" role="dialog"><div class="modal-box"><h3 id="modalTitle"></h3><p id="modalText"></p><div class="modal-actions"><button class="secondary" onclick="closeModal()">知道了</button></div></div></div>
+<div class="quiz-overlay" id="quizOverlay" onclick="if(event.target===this)closeQuiz()"><div aria-label="测评答题窗口" aria-live="polite" aria-modal="true" class="quiz-box" id="quizBox" role="dialog"></div></div>
+<div class="quiz-toast" id="quizToast"></div>
+<script>
+const tests=[
+{title:"赛博精神状态图鉴",cat:"人格性格",desc:"8 个生活化场景，看看你最近更像哪种续航模式。",time:"3 分钟",count:"8 道题",icon:"✦",tag:"可作答",quiz:"brain"},
+{title:"你的社交能量地图",cat:"人际社交",desc:"看看不同社交场景如何影响你的状态与恢复方式。",time:"2 分钟",count:"6 道题",icon:"☾",tag:"可作答",quiz:"social"},
+{title:"团队里的自然角色",cat:"职场学习",desc:"探索合作时，你更常贡献哪一种做事方式。",time:"2 分钟",count:"6 道题",icon:"✧",tag:"可作答",quiz:"work"},
+{title:"压力情境下的行动风格",cat:"情绪生活",desc:"通过虚构日常情境，了解自己习惯怎样应对任务压力。",time:"2 分钟",count:"5 道题",icon:"◇",tag:"可作答",quiz:"stress"},
+{title:"你的学习节奏偏好",cat:"职场学习",desc:"发现你更喜欢怎样安排学习、练习与休息。",time:"2 分钟",count:"5 道题",icon:"⌘",tag:"可作答",quiz:"learn"},
+{title:"你是哪种奇妙星球居民？",cat:"趣味心理",desc:"一场轻松的想象游戏，匹配你的奇妙星球生活方式。",time:"2 分钟",count:"5 道题",icon:"☄",tag:"可作答",quiz:"planet"},
+{title:"你的沟通偏好说明书",cat:"人际社交",desc:"看看你在表达、倾听和交流中更偏好什么方式。",time:"2 分钟",count:"5 道题",icon:"❋",tag:"可作答",quiz:"comm"},
+{title:"周末能量恢复指南",cat:"情绪生活",desc:"从休闲选择中，找到适合自己的放松灵感。",time:"2 分钟",count:"5 道题",icon:"☼",tag:"可作答",quiz:"weekend"},
+{title:"如果你是一种神秘生物",cat:"趣味心理",desc:"用有趣的情境选择，发现你的幻想生物形象。",time:"2 分钟",count:"5 道题",icon:"♢",tag:"可作答",quiz:"creature"},
+{title:"成人依恋 ECR-R 量表",cat:"人际社交",desc:"36 题评估依恋焦虑与回避两个连续维度，含反向计分和维度报告。",time:"8–10 分钟",count:"36 道题",icon:"♡",tag:"标准长版",quiz:"attachment"},
+{title:"霍兰德职业兴趣量表",cat:"职场学习",desc:"O*NET Short Form 60 题，按 RIASEC 六类活动统计你的职业兴趣组合。",time:"10–12 分钟",count:"60 道题",icon:"R",tag:"标准长版",quiz:"holland"},
+{title:"大五人格 IPIP-50 量表",cat:"人格性格",desc:"50 题评估开放性、尽责性、外向性、宜人性和情绪稳定性，含反向计分。",time:"8–10 分钟",count:"50 道题",icon:"O",tag:"标准长版",quiz:"bigfive"}
+];
+
+const QUIZZES={
+ brain:{name:"赛博精神状态测试",types:{
+  ctrl:{name:"拿捏者",code:"CTRL",desc:"你习惯通过计划、优先级和明确边界获得安全感。",good:"结构化推进、临场稳定，能把乱局拆成下一步。",care:"允许计划偶尔失效，把一次失控和整件事失败分开。"},
+  haha:{name:"傻乐充电家",code:"HAHA",desc:"你更容易从有趣的角度解释糟心事，也常是群体里的缓冲垫。",good:"情绪恢复快、亲和力强，能降低紧张感。",care:"玩笑之外也可以直接表达疲惫，不必永远负责开心。"},
+  ohno:{name:"风险预演家",code:"OH-NO",desc:"你的大脑擅长提前扫描风险，谨慎可靠，也可能持续为未来耗能。",good:"细节敏感、风险意识强、准备充分。",care:"区分正在发生的事实和大脑预演的剧情。"},
+  molo:{name:"弹性吗喽",code:"MOLO",desc:"面对压力时，你倾向先降低消耗、保留体力，再慢慢恢复。",good:"适应力强，能用低成本方式恢复。",care:"把“我无所谓”翻译成具体需求，避免长期回避选择。"},
+  atm:{name:"温柔供电机",code:"ATM",desc:"你容易接住别人的情绪和请求，付出时间、精力与安慰。",good:"共情、可靠，愿意在关系里主动托底。",care:"帮助前先确认自己的余量，拒绝一次不等于不被喜欢。"},
+  monk:{name:"边界观察家",code:"MONK",desc:"你重视距离、独处和选择权，习惯先观察再投入。",good:"独立、稳定、边界清晰。",care:"适当表达在意，避免别人把安静误读成疏远。"}
+ },questions:[
+  {q:"周五晚上突然收到一句“在吗”，你的第一反应是？",o:[["先判断是不是急事，再决定回复节奏。","ctrl"],["回个表情包，能聊就聊。","haha"],["开始回想今天是不是哪里做错了。","ohno"],["先放一会儿，电量不足时不想立刻进入对话。","molo"]]},
+  {q:"已经安排好的周末突然被打乱，你更可能？",o:[["立刻重排时间表和备选方案。","ctrl"],["觉得随机变化也许更好玩。","haha"],["担心后面的安排会连锁失控。","ohno"],["先照顾同行人的情绪，再处理变化。","atm"]]},
+  {q:"朋友连续几晚找你吐槽同一件事，你会？",o:[["帮他把问题拆成几个可行动的小步骤。","ctrl"],["讲个笑话，先让气氛松一点。","haha"],["跟着担心，还会帮忙查最坏情况。","ohno"],["提醒他重复内耗时，可以寻求更专业的支持。","monk"]]},
+  {q:"手机只剩 1% 且没有充电宝，你的状态更像？",o:[["马上规划最近的充电地点和省电模式。","ctrl"],["随缘，被迫失联一会儿也可以。","molo"],["担心错过重要消息，越想越焦虑。","ohno"],["先把可能需要我的信息发完。","atm"]]},
+  {q:"工作群里有人对你的方案提出不同意见，你会？",o:[["用数据、步骤和备选方案回应。","ctrl"],["先确认对方的顾虑，避免气氛变硬。","atm"],["反复检查自己是不是漏了关键问题。","ohno"],["就事论事，不把观点分歧理解成否定。","monk"]]},
+  {q:"如果给你一天完全自由的时间，你最想要？",o:[["按攻略走完几个提前想好的安排。","ctrl"],["走到哪算哪，遇到有趣的事就加入。","haha"],["睡到自然醒，不设必须完成的目标。","molo"],["独处、散步、安静地恢复能量。","monk"]]},
+  {q:"已经很忙时，又有人请你帮忙，你更可能？",o:[["评估优先级，能接就给时间，不能接就明确拒绝。","ctrl"],["怕对方失望，先答应下来再熬夜完成。","atm"],["担心拒绝会影响关系，纠结很久。","ohno"],["直接说明边界，并给一个可替代的解决办法。","monk"]]},
+  {q:"下面哪句话最接近你最近的状态？",o:[["节奏最好还是握在我手里。","ctrl"],["先笑一下，事情就没那么难。","haha"],["万一出问题怎么办，我得先想想。","ohno"],["可以随缘，但我的边界也很重要。","monk"]]}
+ ]},
+ social:{name:"社交电量地图",types:{
+  sun:{name:"外放充电宝",code:"SUN",desc:"你喜欢交流和碰撞，热闹场合常让你重新兴奋。",good:"主动破冰、表达直接、容易带动气氛。",care:"留出独处时间整理感受。"},
+  breeze:{name:"舒适调频者",code:"BREEZE",desc:"你能根据场合调整状态，可动可静。",good:"适应力强、沟通灵活。",care:"别总配合场合而忽略真实电量。"},
+  moon:{name:"慢热深聊型",code:"MOON",desc:"你不喜欢泛泛应酬，更在意少量深入的关系。",good:"倾听细致、关系稳定、表达有深度。",care:"不必因慢热否定自己。"},
+  shell:{name:"独处续航家",code:"SHELL",desc:"大量社交会让你消耗，独处能让你恢复。",good:"专注、独立、边界清晰。",care:"主动说明“我需要安静”，减少误解。"}
+ },questions:[
+  {q:"连续参加两场社交活动后，你通常？",o:[["还想再聊一会儿。","sun"],["累但开心，休息一下就能恢复。","breeze"],["需要和熟悉的人深度复盘。","moon"],["只想独自待着。","shell"]]},
+  {q:"进入一个全是陌生人的场合，你更可能？",o:[["主动打招呼，很快加入聊天。","sun"],["先观察，遇到合适话题再加入。","breeze"],["等别人发起交流，更想一对一聊。","moon"],["希望有明确任务或熟悉的人陪同。","shell"]]},
+  {q:"最能让你恢复的周末安排是？",o:[["约朋友吃饭、逛街或参加活动。","sun"],["动静结合，既有聚会也有休息。","breeze"],["和少数亲密朋友安静相处。","moon"],["基本不安排社交。","shell"]]},
+  {q:"面对一个很活跃的大群，你通常？",o:[["经常接话，甚至主动发起话题。","sun"],["感兴趣时参与，忙时潜水。","breeze"],["只在有深度话题或被问到时发言。","moon"],["消息免打扰，很少主动加入。","shell"]]},
+  {q:"有人临时叫你参加今晚的多人局，你会？",o:[["立刻答应。","sun"],["看当天状态和到场的人再决定。","breeze"],["更希望改成小范围见面。","moon"],["大概率婉拒。","shell"]]},
+  {q:"当你有一个复杂想法时，更倾向？",o:[["边说边想，在讨论中理清思路。","sun"],["看情况选择口头或文字表达。","breeze"],["先整理清楚，再和信任的人细说。","moon"],["先自己写下来。","shell"]]}
+ ]},
+ work:{name:"职场自然角色",types:{
+  driver:{name:"推进器",code:"DRIVER",desc:"你重视结果、效率和决策，擅长推动事情落地。",good:"目标感强、决策快、能打破停滞。",care:"让团队理解推进不是催促。"},
+  connector:{name:"连接器",code:"LINKER",desc:"你擅长协调关系、对齐需求，把成员连接到同一目标。",good:"共情、协调、跨团队沟通顺畅。",care:"避免把所有人的情绪都背在自己身上。"},
+  analyst:{name:"校准仪",code:"CALM",desc:"你关注细节、逻辑和风险，习惯先验证再行动。",good:"严谨、可靠，能发现方案漏洞。",care:"允许在信息不完整时给出阶段性判断。"},
+  creator:{name:"灵感源",code:"SPARK",desc:"你喜欢发散、创新和尝试，能提出新的可能性。",good:"创意丰富、思维灵活。",care:"给创意补充执行清单。"}
+ },questions:[
+  {q:"一个新项目刚开始，你最先关注？",o:[["目标、分工和关键时间点。","driver"],["相关方需求和协作方式。","connector"],["数据、边界条件和潜在风险。","analyst"],["可以做出哪些不一样的亮点。","creator"]]},
+  {q:"团队会议陷入争论时，你通常？",o:[["推动大家先做决定，再快速迭代。","driver"],["总结各方诉求，寻找共同利益。","connector"],["回到事实和数据，指出分歧来源。","analyst"],["提出一个新方案，跳出原有选项。","creator"]]},
+  {q:"截止日期临近但方案仍不完美，你会？",o:[["先交付可用版本，再持续优化。","driver"],["同步进度，协调能帮忙的人。","connector"],["优先修正影响结果的关键问题。","analyst"],["抓紧补一个能让人记住的亮点。","creator"]]},
+  {q:"同事最常因为哪一点来找你？",o:[["需要有人拍板和推进。","driver"],["需要协调关系或对齐信息。","connector"],["需要检查逻辑、数据或漏洞。","analyst"],["需要头脑风暴和新点子。","creator"]]},
+  {q:"原有方法走不通时，你的第一反应是？",o:[["换路径，先保证目标达成。","driver"],["找相关的人一起商量资源。","connector"],["分析到底是哪个环节出了问题。","analyst"],["重新定义问题，尝试非常规做法。","creator"]]},
+  {q:"你最希望获得的认可是？",o:[["“事情交给你，总能推进。”","driver"],["“有你在，协作顺畅很多。”","connector"],["“你把关的内容很稳。”","analyst"],["“你的想法总能带来新方向。”","creator"]]}
+ ]},
+ stress:{name:"压力行动风格测试",types:{
+  solver:{name:"问题解决型",code:"SOLVE",desc:"压力出现时，你会迅速把注意力转到“下一步能做什么”。",good:"行动快、目标清晰，容易打破停滞。",care:"给情绪留出一点时间，避免只用完成任务回避感受。"},
+  planner:{name:"风险预演型",code:"PLAN",desc:"你倾向提前检查风险、准备备选方案，用确定感缓解焦虑。",good:"周密、稳妥，能减少意外带来的混乱。",care:"设置思考截止时间，避免无限准备而延迟行动。"},
+  supporter:{name:"协作求助型",code:"LINK",desc:"你会通过沟通、分工和他人支持来分担压力。",good:"愿意连接资源，也能让团队共同承担。",care:"求助前明确自己需要建议、陪伴还是直接协助。"},
+  pauser:{name:"暂停恢复型",code:"PAUSE",desc:"你需要先降低刺激、恢复状态，再回来处理问题。",good:"懂得自我调节，避免在过载时冲动决策。",care:"给休息设定明确的回归时间，避免暂停变成拖延。"}
+ },questions:[
+  {q:"突然收到一个高优先级任务，你的第一反应是？",o:[["列出最小可执行步骤并开始做。","solver"],["确认截止时间、风险点和备选方案。","planner"],["联系相关同事，快速对齐分工。","supporter"],["先深呼吸几分钟，让自己冷静下来。","pauser"]]},
+  {q:"截止日期逼近但进度落后，你更可能？",o:[["先完成最影响结果的部分。","solver"],["重排时间表并追踪每个节点。","planner"],["告诉协作方当前风险并请求支援。","supporter"],["短暂离开屏幕，恢复注意力后再冲刺。","pauser"]]},
+  {q:"收到尖锐的不同意见时，你会？",o:[["提取其中可执行的修改点。","solver"],["核实事实、影响范围和后续后果。","planner"],["找信任的人一起讨论如何回应。","supporter"],["先暂停回复，避免在情绪高点说话。","pauser"]]},
+  {q:"同时有好几件事压过来，你会？",o:[["按优先级做完一件再切换。","solver"],["建立清单、矩阵或时间表重新排序。","planner"],["把能委托或同步的事情分出去。","supporter"],["先清理干扰，给自己一段专注缓冲。","pauser"]]},
+  {q:"高强度一天结束后，你通常怎么恢复？",o:[["完成一件小事，找回掌控感。","solver"],["简单准备明天的安排。","planner"],["和朋友聊聊今天的经历。","supporter"],["不设目标地休息、发呆或放松。","pauser"]]}
+ ]},
+ learn:{name:"学习节奏偏好测试",types:{
+  sprint:{name:"集中冲刺型",code:"SPRINT",desc:"你适合在短时间内高强度投入，快速看到成果。",good:"爆发力强，适合突击和项目式学习。",care:"冲刺后安排恢复，避免长期靠临时压力驱动。"},
+  steady:{name:"稳定日常型",code:"STEADY",desc:"你更喜欢固定节奏，每天推进一点，靠习惯积累。",good:"持续、稳定，不容易因状态波动中断。",care:"允许偶尔中断，不必因为一天没完成就放弃整个计划。"},
+  explorer:{name:"兴趣驱动型",code:"EXPLORE",desc:"你需要新鲜感和真实应用场景，兴趣来了学得很快。",good:"好奇、主动，擅长跨领域连接。",care:"给兴趣补充阶段性目标，避免一直在换材料。"},
+  reflector:{name:"理解复盘型",code:"DEEP",desc:"你重视原理和知识结构，真正理解后才能稳定输出。",good:"基础扎实，擅长迁移和总结。",care:"避免等完全理解才开始练习，用输出检验理解。"}
+ },questions:[
+  {q:"开始学一个新技能时，你最舒服的方式是？",o:[["集中几天高强度入门。","sprint"],["安排固定时段，每天学一点。","steady"],["先找有趣案例或小项目。","explorer"],["先弄清核心概念和知识框架。","reflector"]]},
+  {q:"学习动力下降时，你通常会？",o:[["设置短期挑战或截止时间。","sprint"],["用打卡和习惯表重新启动。","steady"],["换一种内容、老师或实践方式。","explorer"],["重新思考它和长期目标的关系。","reflector"]]},
+  {q:"遇到难懂的知识点，你会？",o:[["直接做题，在错误中理解。","sprint"],["拆成每天能完成的小目标。","steady"],["找视频、例子或互动练习换个入口。","explorer"],["查原理、画结构并尝试讲出来。","reflector"]]},
+  {q:"你理想中的学习日程更接近？",o:[["周末或假期集中突破。","sprint"],["每天同一时间稳定推进。","steady"],["按当下兴趣灵活安排。","explorer"],["预留大量整理、笔记和复盘时间。","reflector"]]},
+  {q:"判断自己学会了，你更看重？",o:[["能完成一个作品或通过测试。","sprint"],["持续保持练习节奏。","steady"],["尝试了新方法和新场景。","explorer"],["能用自己的话解释并教别人。","reflector"]]}
+ ]},
+ planet:{name:"奇妙星球居民测试",types:{
+  wander:{name:"漫游星人",code:"WANDER",desc:"你被未知吸引，喜欢探索路线、市集和新的故事。",good:"开放、勇敢，容易发现意外机会。",care:"给探索保留基本补给和返程计划。"},
+  gardener:{name:"培育星人",code:"GROW",desc:"你喜欢照料生命、营造舒适空间，让周围慢慢变好。",good:"温柔、有耐心，擅长长期陪伴。",care:"别把所有生长责任都揽到自己身上。"},
+  architect:{name:"建造星人",code:"BUILD",desc:"你喜欢建立秩序、工具和系统，让复杂世界可运行。",good:"可靠、理性，擅长把想法变成结构。",care:"允许计划之外的变化，不必控制每个细节。"},
+  dreamer:{name:"漂浮星人",code:"DREAM",desc:"你生活在想象和感受里，容易被美、故事和灵感打动。",good:"有创造力、共情力和浪漫感。",care:"给灵感安排落地出口，避免只停留在脑海。"}
+ },questions:[
+  {q:"抵达一颗新星球，你最想先做什么？",o:[["打开地图，探索未知区域。","wander"],["寻找植物和小动物，建立栖息地。","gardener"],["搭建基地、能源和导航系统。","architect"],["坐在高处观察星空，想象这里的故事。","dreamer"]]},
+  {q:"你最想拥有哪种同行伙伴？",o:[["熟悉每条小路的本地向导。","wander"],["温和亲人的奇妙生物。","gardener"],["精确可靠的导航机器人。","architect"],["会讲传说和梦境的吟游者。","dreamer"]]},
+  {q:"星球上最吸引你的地点是？",o:[["人来人往的星际市集。","wander"],["充满香气的温室花园。","gardener"],["秩序井然的观景控制台。","architect"],["安静发光的漂浮湖泊。","dreamer"]]},
+  {q:"突然出现一场流星雨，你会？",o:[["立刻寻找最佳观测点。","wander"],["先保护花园里的植物和小动物。","gardener"],["计算轨迹并安排安全观测。","architect"],["许愿，并在脑中写下一段故事。","dreamer"]]},
+  {q:"旅行结束后，你最想带走什么？",o:[["一张画满路线的地图。","wander"],["一颗种子或一张生命合影。","gardener"],["一件自己改造的实用工具。","architect"],["一块记录光芒的星之碎片。","dreamer"]]}
+ ]},
+ comm:{name:"沟通偏好测试",types:{
+  direct:{name:"直接明确型",code:"DIRECT",desc:"你重视效率和结论，习惯清楚表达目标、边界和请求。",good:"沟通成本低，容易推动决定。",care:"在结论前增加一句感受确认，减少压迫感。"},
+  empath:{name:"共情连接型",code:"CARE",desc:"你会先关注对方情绪和关系，再讨论事情本身。",good:"让人感到被理解，擅长化解紧张。",care:"别为了照顾气氛而回避真实需求。"},
+  analyst:{name:"理性分析型",code:"LOGIC",desc:"你习惯用事实、逻辑和因果关系组织表达。",good:"清晰、客观，适合处理复杂问题。",care:"先回应情绪，再进入分析，效果会更好。"},
+  listener:{name:"倾听观察型",code:"LISTEN",desc:"你倾向先听完所有信息，再谨慎表达观点。",good:"耐心、周全，能捕捉没说出口的需求。",care:"适时给出反馈，避免别人不知道你的立场。"}
+ },questions:[
+  {q:"讨论中出现明显分歧，你更可能？",o:[["直接说明自己的立场和建议。","direct"],["先确认大家的感受和顾虑。","empath"],["用事实和数据梳理分歧。","analyst"],["先听完所有人的观点。","listener"]]},
+  {q:"朋友带着问题来找你，你通常先？",o:[["给出可执行的解决建议。","direct"],["回应他的情绪，让他觉得被理解。","empath"],["帮他分析问题是怎么形成的。","analyst"],["安静陪伴，等他准备好继续说。","listener"]]},
+  {q:"团队会议时间有限但话题发散，你会？",o:[["总结目标并推动拍板。","direct"],["询问还没发言的人的想法。","empath"],["把讨论拉回关键数据和标准。","analyst"],["记录要点，会后整理成清晰结论。","listener"]]},
+  {q:"发现自己被误解时，你会？",o:[["立刻澄清真实意思。","direct"],["先修复对方的情绪。","empath"],["检查自己的表述哪里产生歧义。","analyst"],["等双方冷静后再慢慢解释。","listener"]]},
+  {q:"你最舒服的对话状态是？",o:[["目标明确，能快速得到结论。","direct"],["彼此关心，氛围轻松信任。","empath"],["观点有依据，讨论有深度。","analyst"],["节奏从容，不会被打断。","listener"]]}
+ ]},
+ weekend:{name:"周末能量恢复测试",types:{
+  social:{name:"热闹充电型",code:"SOCIAL",desc:"与人连接、笑声和共同活动能让你重新充满能量。",good:"支持系统强，容易获得积极情绪。",care:"给社交安排留白，避免把周末排得太满。"},
+  nature:{name:"自然漫游型",code:"NATURE",desc:"阳光、风、绿色环境和身体活动能帮你恢复节奏。",good:"有助于放松身体和清理思绪。",care:"不必追求高强度运动，轻松散步也有效。"},
+  home:{name:"居家松弛型",code:"HOME",desc:"熟悉、整洁、低刺激的居家环境是你的充电站。",good:"能稳定情绪，按自己的节奏休息。",care:"适当安排出门或活动，避免久待后更加昏沉。"},
+  hobby:{name:"兴趣沉浸型",code:"HOBBY",desc:"投入喜欢的创作、游戏或爱好时，你会进入忘我的恢复状态。",good:"专注、快乐，能获得成就感。",care:"注意休息和睡眠，避免用爱好继续透支精力。"}
+ },questions:[
+  {q:"理想的周六早晨更接近？",o:[["和朋友约早午餐。","social"],["去公园散步或骑行。","nature"],["慢慢吃早餐，不设闹钟。","home"],["继续做自己的爱好项目。","hobby"]]},
+  {q:"这周特别累时，你更想用哪种方式恢复？",o:[["和让我放松的人待一会儿。","social"],["到有树有水的地方走走。","nature"],["在家看片、睡觉、吃熟悉的食物。","home"],["打游戏、画画、拼东西或听音乐。","hobby"]]},
+  {q:"忙碌一周后，你最需要的是？",o:[["被朋友的笑声包围。","social"],["晒太阳和轻度运动。","nature"],["把房间收拾舒服后独处。","home"],["有一段不被打断的兴趣时间。","hobby"]]},
+  {q:"突然多出一个自由下午，你会？",o:[["约人临时见面。","social"],["出门随机走走。","nature"],["点喜欢的外卖并放松。","home"],["继续完成感兴趣的小作品。","hobby"]]},
+  {q:"怎样的周日夜晚会让你觉得周末完整？",o:[["和朋友完成一次轻松聚会。","social"],["散步后带着微倦回家。","nature"],["整理房间并早点休息。","home"],["沉浸在爱好里直到心满意足。","hobby"]]}
+ ]},
+ creature:{name:"神秘生物测试",types:{
+  fox:{name:"机敏小狐",code:"FOX",desc:"你反应快、主意多，擅长在复杂环境里找到捷径。",good:"聪明、灵活，有很强的应变能力。",care:"不必时刻保持机警，信任也可以慢慢建立。"},
+  cat:{name:"慵懒黑猫",code:"CAT",desc:"你重视边界和舒适，安静独立，只向信任的人展现柔软。",good:"自洽、从容，有清晰的个人空间。",care:"适当表达需求，别让别人靠猜来理解你。"},
+  deer:{name:"森林灵鹿",code:"DEER",desc:"你温和敏感，能感知环境和他人情绪，偏好善意的连接。",good:"温柔、可靠，有很强的共情力。",care:"敏感不是负担，但要避免被外界噪音牵着走。"},
+  dragon:{name:"云端小龙",code:"DRAGON",desc:"你有丰富想象和强烈热情，喜欢把想法变成耀眼的创造。",good:"有能量、有创造力，愿意追求更大的目标。",care:"把大目标拆成小步骤，避免热情来得快去得也快。"}
+ },questions:[
+  {q:"如果在魔法森林收到一份礼物，你希望是？",o:[["一张会变化的捷径地图。","fox"],["一条柔软到不想离开的毯子。","cat"],["一个永远开花的花环。","deer"],["一枚会发光的神秘鳞片。","dragon"]]},
+  {q:"遇到陌生访客时，你更像？",o:[["先出个问题试探对方。","fox"],["保持距离，在一旁观察。","cat"],["温和靠近，确认对方没有恶意。","deer"],["守住自己的领地，同时判断来意。","dragon"]]},
+  {q:"你最喜欢的天气是？",o:[["适合冒险的大风天。","fox"],["适合靠窗睡觉的雨天。","cat"],["薄雾笼罩森林的清晨。","deer"],["能在云层里飞行的雷雨天。","dragon"]]},
+  {q:"朋友最常用哪个词形容你？",o:[["机灵。","fox"],["松弛。","cat"],["温柔。","deer"],["有创造力。","dragon"]]},
+  {q:"你最想拥有的隐藏能力是？",o:[["快速找到解决问题的捷径。","fox"],["随时建立舒适边界。","cat"],["感知并安抚他人的情绪。","deer"],["把想象变成真正的作品。","dragon"]]}
+ ]},
+ attachment:{
+  name:"成人依恋 ECR-R 量表",
+  scoreMode:"dimensionScale",
+  profileMode:"ecr",
+  scoreTitle:"依恋焦虑 / 回避均分",
+  goodTitle:"维度解读",
+  careTitle:"后续建议",
+  instruction:"以下陈述涉及你在亲密关系中的一般感受，不限于当前某一段关系。请按真实情况选择，没有对错之分。",
+  responseScale:{min:1,max:7,values:[1,2,3,4,5,6,7],leftLabel:"非常不同意",rightLabel:"非常同意",hint:"1 = 非常不同意，7 = 非常同意"},
+  scoreConfig:{method:"mean",min:1,max:7,decimals:2},
+  dimensions:{
+  "ANX": {
+    "name": "依恋焦虑",
+    "code": "ANX",
+    "desc": "反映你对伴侣是否稳定回应、是否可能离开的担忧程度。分数越高，越容易反复寻求确认或担心被抛弃。",
+    "good": "焦虑较高并不代表你“太作”，它往往意味着你对关系连接和回应有较强需求。",
+    "care": "尝试把“对方没有及时回应”和“我会被抛弃”分开，用具体沟通替代反复猜测；若痛苦持续，可寻求专业咨询。"
+  },
+  "AVO": {
+    "name": "依恋回避",
+    "code": "AVO",
+    "desc": "反映你对亲密、依赖和情绪暴露的不适程度。分数越高，越重视独立、空间和自我依靠。",
+    "good": "回避较高并不代表你冷漠，它可能是你长期使用的自我保护方式。",
+    "care": "需要撤退时，可以告诉对方“我需要一点时间”，减少沉默被解读为拒绝；若愿意，可逐步练习低强度的依赖与表达。"
+  }
+},
+  types:{
+  "ANX": {
+    "name": "依恋焦虑",
+    "code": "ANX",
+    "desc": "反映你对伴侣是否稳定回应、是否可能离开的担忧程度。分数越高，越容易反复寻求确认或担心被抛弃。",
+    "good": "焦虑较高并不代表你“太作”，它往往意味着你对关系连接和回应有较强需求。",
+    "care": "尝试把“对方没有及时回应”和“我会被抛弃”分开，用具体沟通替代反复猜测；若痛苦持续，可寻求专业咨询。"
+  },
+  "AVO": {
+    "name": "依恋回避",
+    "code": "AVO",
+    "desc": "反映你对亲密、依赖和情绪暴露的不适程度。分数越高，越重视独立、空间和自我依靠。",
+    "good": "回避较高并不代表你冷漠，它可能是你长期使用的自我保护方式。",
+    "care": "需要撤退时，可以告诉对方“我需要一点时间”，减少沉默被解读为拒绝；若愿意，可逐步练习低强度的依赖与表达。"
+  }
+},
+  profiles:{
+  "secure": {
+    "name": "低焦虑—低回避倾向",
+    "code": "SECURE TENDENCY",
+    "desc": "在这次自我报告中，你对被抛弃的担忧和对亲密依赖的不适都相对较低，更可能在连接与独立之间保持灵活。这是一种连续维度上的描述，而不是永久人格标签。",
+    "good": "通常更容易直接表达需求、信任对方，也能在关系中保留自己的空间。",
+    "care": "继续用明确沟通和共同约定维护关系；遇到冲突时，把问题看作双方可以一起处理的事项。"
+  },
+  "preoccupied": {
+    "name": "高焦虑—低回避倾向",
+    "code": "ANXIOUS TENDENCY",
+    "desc": "你较渴望亲密和确认，对关系中的距离、延迟回应或态度变化更敏感。该结果只描述当前自我报告中的焦虑维度，不代表你一定是“焦虑型人格”。",
+    "good": "你通常投入、细腻，能敏锐察觉关系中的变化，也愿意为连接付出努力。",
+    "care": "减少用反复试探换取安全感，尝试直接说明需求；若焦虑明显影响睡眠、工作或关系，建议寻求专业心理咨询。"
+  },
+  "dismissing": {
+    "name": "低焦虑—高回避倾向",
+    "code": "AVOIDANT TENDENCY",
+    "desc": "你更重视独立和自我依靠，在关系过于靠近或需要强烈情绪暴露时可能需要更多空间。该结果是维度倾向，不是对“是否在乎”的道德评价。",
+    "good": "你通常边界清晰、自主、稳定，能在压力下先自己整理状态。",
+    "care": "在需要独处时给对方一个可预期的回应，例如说明恢复时间；逐步表达少量真实感受，有助于减少误解。"
+  },
+  "fearful": {
+    "name": "高焦虑—高回避倾向",
+    "code": "HIGH ANX + AVO",
+    "desc": "你可能同时渴望靠近、又在靠近后感到不安，在寻求确认和拉开距离之间摇摆。ECR-R 作者强调依恋更适合用连续维度理解，而不是把人永久归入某个类型。",
+    "good": "这种矛盾体验也可能带来较强的自我觉察；你可以从稳定的小步骤开始建立安全体验。",
+    "care": "如果关系焦虑、回避或情绪波动反复影响生活，建议寻求有依恋或伴侣咨询经验的专业人员支持。"
+  }
+},
+  questions:[
+  {
+  "q": "我害怕自己会失去伴侣的爱。",
+  "d": "ANX"
+},
+  {
+  "q": "我常担心伴侣不想继续和我在一起。",
+  "d": "ANX"
+},
+  {
+  "q": "我常担心伴侣并不是真的爱我。",
+  "d": "ANX"
+},
+  {
+  "q": "我担心伴侣不会像我在乎他/她那样在乎我。",
+  "d": "ANX"
+},
+  {
+  "q": "我常希望伴侣对我的感情能和我对他/她的感情一样强烈。",
+  "d": "ANX"
+},
+  {
+  "q": "我对自己的关系有很多担忧。",
+  "d": "ANX"
+},
+  {
+  "q": "伴侣不在视线内时，我会担心他/她可能对别人产生兴趣。",
+  "d": "ANX"
+},
+  {
+  "q": "当我向伴侣表达感情时，我害怕对方不会有同样的感受。",
+  "d": "ANX"
+},
+  {
+  "q": "我很少担心伴侣会离开我。",
+  "d": "ANX",
+  "r": 1
+},
+  {
+  "q": "我的伴侣让我怀疑自己。",
+  "d": "ANX"
+},
+  {
+  "q": "我不常担心自己会被抛弃。",
+  "d": "ANX",
+  "r": 1
+},
+  {
+  "q": "我发现伴侣不想像我希望的那样亲近。",
+  "d": "ANX"
+},
+  {
+  "q": "有时伴侣会毫无明显理由地改变对我的感情。",
+  "d": "ANX"
+},
+  {
+  "q": "我非常想变得亲密，这有时会把别人吓跑。",
+  "d": "ANX"
+},
+  {
+  "q": "我害怕伴侣一旦真正了解我，就不会喜欢真实的我。",
+  "d": "ANX"
+},
+  {
+  "q": "没有从伴侣那里得到我需要的爱与支持时，我会感到生气。",
+  "d": "ANX"
+},
+  {
+  "q": "我担心自己比不上别人。",
+  "d": "ANX"
+},
+  {
+  "q": "伴侣似乎只有在我生气时才会注意到我。",
+  "d": "ANX"
+},
+  {
+  "q": "我宁愿不向伴侣表露内心深处的感受。",
+  "d": "AVO"
+},
+  {
+  "q": "我能自在地与伴侣分享自己的私密想法和感受。",
+  "d": "AVO",
+  "r": 1
+},
+  {
+  "q": "我发现自己很难允许自己依赖伴侣。",
+  "d": "AVO"
+},
+  {
+  "q": "和伴侣亲近让我感到很自在。",
+  "d": "AVO",
+  "r": 1
+},
+  {
+  "q": "我对向伴侣敞开心扉感到不自在。",
+  "d": "AVO"
+},
+  {
+  "q": "我宁愿不要和伴侣太过亲近。",
+  "d": "AVO"
+},
+  {
+  "q": "当伴侣想要非常亲近时，我会感到不舒服。",
+  "d": "AVO"
+},
+  {
+  "q": "我发现和伴侣亲近相对容易。",
+  "d": "AVO",
+  "r": 1
+},
+  {
+  "q": "对我来说，和伴侣亲近并不困难。",
+  "d": "AVO",
+  "r": 1
+},
+  {
+  "q": "我通常会和伴侣讨论自己的问题和担忧。",
+  "d": "AVO",
+  "r": 1
+},
+  {
+  "q": "在需要的时候求助于伴侣对我有帮助。",
+  "d": "AVO",
+  "r": 1
+},
+  {
+  "q": "我几乎什么事情都会告诉伴侣。",
+  "d": "AVO",
+  "r": 1
+},
+  {
+  "q": "我会和伴侣把事情谈清楚。",
+  "d": "AVO",
+  "r": 1
+},
+  {
+  "q": "伴侣靠得太近时，我会感到紧张。",
+  "d": "AVO"
+},
+  {
+  "q": "我能自在地依赖伴侣。",
+  "d": "AVO",
+  "r": 1
+},
+  {
+  "q": "我发现依赖伴侣并不难。",
+  "d": "AVO",
+  "r": 1
+},
+  {
+  "q": "我很容易对伴侣表达亲昵。",
+  "d": "AVO",
+  "r": 1
+},
+  {
+  "q": "伴侣真的理解我和我的需求。",
+  "d": "AVO",
+  "r": 1
+}
+ ],
+  disclaimer:"题项来自 Fraley、Waller 与 Brennan（2000）的 ECR-R，共 36 题；第 9、11、20、22、26–31、33–36 题按作者规则反向计分。作者说明该量表可用于非商业研究，商业使用需获得许可；本页为中文译写，不构成临床诊断。ECR-R 作者不认为存在自然或绝对的依恋分类分界，这里的四象限仅以量表中点作描述性提示。"
+ },
+ holland:{
+  name:"霍兰德职业兴趣 O*NET 60 题",
+  scoreMode:"dimensionScale",
+  scoreTitle:"RIASEC 活动兴趣得分",
+  goodTitle:"兴趣特征",
+  careTitle:"探索建议",
+  instruction:"请选择你是否愿意做以下活动。不必考虑所需教育、培训、薪资或他人期待，只看你是否愿意参与。",
+  responseScale:{min:0,max:1,values:[1,0],optionLabels:["想做","不想做"],leftLabel:"想做",rightLabel:"不想做",hint:"选择你愿意参与的活动"},
+  scoreConfig:{method:"sum",min:0,max:10,decimals:0},
+  dimensions:{
+  "R": {
+    "name": "现实型 R",
+    "code": "R",
+    "desc": "你可能偏好具体、动手、机械、户外或能看到实体成果的活动。兴趣高分只代表你更愿意参与这类活动，不代表你已经具备相应能力。",
+    "good": "常见活动偏好包括操作工具、设备维护、制作修理、户外作业、烹饪种植或实体项目实践。",
+    "care": "可在职业探索中关注工程技术、设备运维、制造建造、农业环境、运动健康和实操型岗位；建议通过实习、项目或兼职验证真实喜好。"
+  },
+  "I": {
+    "name": "研究型 I",
+    "code": "I",
+    "desc": "你可能偏好观察、分析、实验、研究和解决抽象问题。",
+    "good": "常见活动偏好包括数据分析、科学实验、编程建模、文献研究、诊断排查和探索事物原理。",
+    "care": "可关注科研、数据分析、算法、工程研发、医药健康、咨询研究等方向，并用真实课题检验研究兴趣。"
+  },
+  "A": {
+    "name": "艺术型 A",
+    "code": "A",
+    "desc": "你可能偏好写作、设计、音乐、影像、表演或其他自由表达活动。",
+    "good": "常见活动偏好包括创作、审美表达、内容策划、空间或视觉设计、故事构建和艺术表演。",
+    "care": "可关注设计、内容创作、品牌传播、影视音乐、新媒体和创意策划等方向，同时积累可展示的作品。"
+  },
+  "S": {
+    "name": "社会型 S",
+    "code": "S",
+    "desc": "你可能偏好帮助、教学、陪伴、照护和支持他人成长。",
+    "good": "常见活动偏好包括教学培训、咨询陪伴、医护服务、社区协作、客户成功和公益志愿。",
+    "care": "可关注教育、人力资源、医护健康、社会工作、客户成功和公共服务等方向，并留意情绪劳动与边界。"
+  },
+  "E": {
+    "name": "企业型 E",
+    "code": "E",
+    "desc": "你可能偏好说服、组织、经营、谈判和推动目标达成。",
+    "good": "常见活动偏好包括销售、管理、创业、商务拓展、项目推进和资源整合。",
+    "care": "可关注经营管理、市场营销、商务拓展、项目管理、创业和商业分析等方向，用实际结果验证领导与说服兴趣。"
+  },
+  "C": {
+    "name": "常规型 C",
+    "code": "C",
+    "desc": "你可能偏好结构化流程、数据整理、规则执行和细节核对。",
+    "good": "常见活动偏好包括表格处理、流程管理、财务核算、档案管理、质量控制和供应链协调。",
+    "care": "可关注财务审计、行政运营、数据分析运营、供应链、质量管理和合规流程等方向。"
+  }
+},
+  types:{
+  "R": {
+    "name": "现实型 R",
+    "code": "R",
+    "desc": "你可能偏好具体、动手、机械、户外或能看到实体成果的活动。兴趣高分只代表你更愿意参与这类活动，不代表你已经具备相应能力。",
+    "good": "常见活动偏好包括操作工具、设备维护、制作修理、户外作业、烹饪种植或实体项目实践。",
+    "care": "可在职业探索中关注工程技术、设备运维、制造建造、农业环境、运动健康和实操型岗位；建议通过实习、项目或兼职验证真实喜好。"
+  },
+  "I": {
+    "name": "研究型 I",
+    "code": "I",
+    "desc": "你可能偏好观察、分析、实验、研究和解决抽象问题。",
+    "good": "常见活动偏好包括数据分析、科学实验、编程建模、文献研究、诊断排查和探索事物原理。",
+    "care": "可关注科研、数据分析、算法、工程研发、医药健康、咨询研究等方向，并用真实课题检验研究兴趣。"
+  },
+  "A": {
+    "name": "艺术型 A",
+    "code": "A",
+    "desc": "你可能偏好写作、设计、音乐、影像、表演或其他自由表达活动。",
+    "good": "常见活动偏好包括创作、审美表达、内容策划、空间或视觉设计、故事构建和艺术表演。",
+    "care": "可关注设计、内容创作、品牌传播、影视音乐、新媒体和创意策划等方向，同时积累可展示的作品。"
+  },
+  "S": {
+    "name": "社会型 S",
+    "code": "S",
+    "desc": "你可能偏好帮助、教学、陪伴、照护和支持他人成长。",
+    "good": "常见活动偏好包括教学培训、咨询陪伴、医护服务、社区协作、客户成功和公益志愿。",
+    "care": "可关注教育、人力资源、医护健康、社会工作、客户成功和公共服务等方向，并留意情绪劳动与边界。"
+  },
+  "E": {
+    "name": "企业型 E",
+    "code": "E",
+    "desc": "你可能偏好说服、组织、经营、谈判和推动目标达成。",
+    "good": "常见活动偏好包括销售、管理、创业、商务拓展、项目推进和资源整合。",
+    "care": "可关注经营管理、市场营销、商务拓展、项目管理、创业和商业分析等方向，用实际结果验证领导与说服兴趣。"
+  },
+  "C": {
+    "name": "常规型 C",
+    "code": "C",
+    "desc": "你可能偏好结构化流程、数据整理、规则执行和细节核对。",
+    "good": "常见活动偏好包括表格处理、流程管理、财务核算、档案管理、质量控制和供应链协调。",
+    "care": "可关注财务审计、行政运营、数据分析运营、供应链、质量管理和合规流程等方向。"
+  }
+},
+  questions:[
+  {
+  "q": "制作厨房橱柜。",
+  "d": "R"
+},
+  {
+  "q": "铺砖或贴瓷砖。",
+  "d": "R"
+},
+  {
+  "q": "修理家用电器。",
+  "d": "R"
+},
+  {
+  "q": "在养鱼场养鱼。",
+  "d": "R"
+},
+  {
+  "q": "组装电子零件。",
+  "d": "R"
+},
+  {
+  "q": "开卡车把包裹送到办公室或住宅。",
+  "d": "R"
+},
+  {
+  "q": "在出货前检测零件质量。",
+  "d": "R"
+},
+  {
+  "q": "修理并安装锁具。",
+  "d": "R"
+},
+  {
+  "q": "操作机器生产产品。",
+  "d": "R"
+},
+  {
+  "q": "扑灭森林火灾。",
+  "d": "R"
+},
+  {
+  "q": "研发一种新药。",
+  "d": "I"
+},
+  {
+  "q": "调查火灾原因。",
+  "d": "I"
+},
+  {
+  "q": "研究减少水污染的方法。",
+  "d": "I"
+},
+  {
+  "q": "找到更好预测天气的方法。",
+  "d": "I"
+},
+  {
+  "q": "做化学实验。",
+  "d": "I"
+},
+  {
+  "q": "在生物实验室工作。",
+  "d": "I"
+},
+  {
+  "q": "研究行星的运动。",
+  "d": "I"
+},
+  {
+  "q": "发明糖的替代品。",
+  "d": "I"
+},
+  {
+  "q": "用显微镜检查血液样本。",
+  "d": "I"
+},
+  {
+  "q": "做实验室检测以识别疾病。",
+  "d": "I"
+},
+  {
+  "q": "写书或剧本。",
+  "d": "A"
+},
+  {
+  "q": "为戏剧绘制布景。",
+  "d": "A"
+},
+  {
+  "q": "演奏乐器。",
+  "d": "A"
+},
+  {
+  "q": "为电影或电视节目写剧本。",
+  "d": "A"
+},
+  {
+  "q": "作曲或编曲。",
+  "d": "A"
+},
+  {
+  "q": "表演爵士舞或踢踏舞。",
+  "d": "A"
+},
+  {
+  "q": "画画。",
+  "d": "A"
+},
+  {
+  "q": "在乐队中唱歌。",
+  "d": "A"
+},
+  {
+  "q": "制作电影特效。",
+  "d": "A"
+},
+  {
+  "q": "剪辑电影。",
+  "d": "A"
+},
+  {
+  "q": "教一个人锻炼动作。",
+  "d": "S"
+},
+  {
+  "q": "教儿童做运动。",
+  "d": "S"
+},
+  {
+  "q": "帮助人们处理个人或情绪问题。",
+  "d": "S"
+},
+  {
+  "q": "教听障或重听人士学习手语。",
+  "d": "S"
+},
+  {
+  "q": "为人们提供职业指导。",
+  "d": "S"
+},
+  {
+  "q": "协助开展团体治疗。",
+  "d": "S"
+},
+  {
+  "q": "进行康复治疗。",
+  "d": "S"
+},
+  {
+  "q": "在日托中心照顾儿童。",
+  "d": "S"
+},
+  {
+  "q": "在非营利组织做志愿者。",
+  "d": "S"
+},
+  {
+  "q": "给高中班级上课。",
+  "d": "S"
+},
+  {
+  "q": "买卖股票和债券。",
+  "d": "E"
+},
+  {
+  "q": "谈判商业合同。",
+  "d": "E"
+},
+  {
+  "q": "管理一家零售店。",
+  "d": "E"
+},
+  {
+  "q": "在诉讼中代理客户。",
+  "d": "E"
+},
+  {
+  "q": "经营美容院或理发店。",
+  "d": "E"
+},
+  {
+  "q": "为新系列服装做营销。",
+  "d": "E"
+},
+  {
+  "q": "管理大公司里的一个部门。",
+  "d": "E"
+},
+  {
+  "q": "在百货商店销售商品。",
+  "d": "E"
+},
+  {
+  "q": "创办自己的企业。",
+  "d": "E"
+},
+  {
+  "q": "管理一家服装店。",
+  "d": "E"
+},
+  {
+  "q": "用电脑软件制作电子表格。",
+  "d": "C"
+},
+  {
+  "q": "计算员工工资。",
+  "d": "C"
+},
+  {
+  "q": "校对记录或表格。",
+  "d": "C"
+},
+  {
+  "q": "用手持设备盘点物资。",
+  "d": "C"
+},
+  {
+  "q": "在大型网络中为多台电脑安装软件。",
+  "d": "C"
+},
+  {
+  "q": "记录租金付款。",
+  "d": "C"
+},
+  {
+  "q": "操作计算器。",
+  "d": "C"
+},
+  {
+  "q": "保存库存记录。",
+  "d": "C"
+},
+  {
+  "q": "保存货运和收货记录。",
+  "d": "C"
+},
+  {
+  "q": "为机构盖章、分类和分发邮件。",
+  "d": "C"
+}
+ ],
+  disclaimer:"题项来自美国 O*NET Interest Profiler Short Form（60 题，RIASEC 每类 10 题）的中文译写；O*NET 由美国劳工部就业与培训管理局资助开发。本结果用于职业探索与自我了解，不代表能力评估，也不构成招聘、录用或职业决策依据。"
+ },
+ bigfive:{
+  name:"大五人格 IPIP-50 量表",
+  scoreMode:"dimensionScale",
+  scoreTitle:"五维特质均分",
+  goodTitle:"特质解读",
+  careTitle:"生活建议",
+  instruction:"请根据你现在的一般状态作答，而不是你希望成为的样子；答案没有好坏之分。",
+  responseScale:{min:1,max:5,values:[1,2,3,4,5],leftLabel:"非常不准确",rightLabel:"非常准确",hint:"1 = 非常不准确，5 = 非常准确"},
+  scoreConfig:{method:"mean",min:1,max:5,decimals:2},
+  dimensions:{
+  "O": {
+    "name": "开放性",
+    "code": "O",
+    "desc": "反映你对新体验、想象、审美、抽象思考和不同观点的开放程度。",
+    "good": "较高分通常表现为好奇、有创意、愿意尝试新方法；较低分通常更偏好熟悉、具体和可落地的方案。",
+    "care": "特质没有绝对好坏，关键是找到与你的工作方式和生活节奏匹配的环境。"
+  },
+  "C": {
+    "name": "尽责性",
+    "code": "C",
+    "desc": "反映你的计划性、自律、条理性、责任感和目标执行倾向。",
+    "good": "较高分通常更有条理、可靠、能持续推进；较低分可能更灵活，但也更容易受环境和状态影响。",
+    "care": "不必只用“懒”评价自己；任务拆解、外部提醒和减少干扰比单纯自责更有效。"
+  },
+  "E": {
+    "name": "外向性",
+    "code": "E",
+    "desc": "反映你从社交、外部刺激、表达和互动中获得能量的倾向。",
+    "good": "较高分通常更外放、主动、善于破冰；较低分通常更安静、深入，并需要独处恢复。",
+    "care": "内向不是社交缺陷，可以按自己的电量安排交流频率和恢复时间。"
+  },
+  "A": {
+    "name": "宜人性",
+    "code": "A",
+    "desc": "反映你在合作中的信任、利他、共情、礼貌和妥协倾向。",
+    "good": "较高分通常更友善、合作、愿意体谅他人；较低分可能更直接、重规则或更愿意竞争。",
+    "care": "友善不等于牺牲边界，清晰表达需求同样是合作的一部分。"
+  },
+  "ES": {
+    "name": "情绪稳定性",
+    "code": "ES",
+    "desc": "反映你面对压力、担忧和情绪波动时的稳定程度。高分代表更放松、恢复较快；低分代表情绪反应更敏感、更容易焦虑或波动。",
+    "good": "较高稳定性通常有助于在压力下保持平稳；较低稳定性则可能带来更强的风险觉察、共情和细节敏感。",
+    "care": "如果焦虑、失眠或情绪波动明显影响学习、工作、睡眠或关系，建议寻求专业心理或医疗支持。"
+  }
+},
+  types:{
+  "O": {
+    "name": "开放性",
+    "code": "O",
+    "desc": "反映你对新体验、想象、审美、抽象思考和不同观点的开放程度。",
+    "good": "较高分通常表现为好奇、有创意、愿意尝试新方法；较低分通常更偏好熟悉、具体和可落地的方案。",
+    "care": "特质没有绝对好坏，关键是找到与你的工作方式和生活节奏匹配的环境。"
+  },
+  "C": {
+    "name": "尽责性",
+    "code": "C",
+    "desc": "反映你的计划性、自律、条理性、责任感和目标执行倾向。",
+    "good": "较高分通常更有条理、可靠、能持续推进；较低分可能更灵活，但也更容易受环境和状态影响。",
+    "care": "不必只用“懒”评价自己；任务拆解、外部提醒和减少干扰比单纯自责更有效。"
+  },
+  "E": {
+    "name": "外向性",
+    "code": "E",
+    "desc": "反映你从社交、外部刺激、表达和互动中获得能量的倾向。",
+    "good": "较高分通常更外放、主动、善于破冰；较低分通常更安静、深入，并需要独处恢复。",
+    "care": "内向不是社交缺陷，可以按自己的电量安排交流频率和恢复时间。"
+  },
+  "A": {
+    "name": "宜人性",
+    "code": "A",
+    "desc": "反映你在合作中的信任、利他、共情、礼貌和妥协倾向。",
+    "good": "较高分通常更友善、合作、愿意体谅他人；较低分可能更直接、重规则或更愿意竞争。",
+    "care": "友善不等于牺牲边界，清晰表达需求同样是合作的一部分。"
+  },
+  "ES": {
+    "name": "情绪稳定性",
+    "code": "ES",
+    "desc": "反映你面对压力、担忧和情绪波动时的稳定程度。高分代表更放松、恢复较快；低分代表情绪反应更敏感、更容易焦虑或波动。",
+    "good": "较高稳定性通常有助于在压力下保持平稳；较低稳定性则可能带来更强的风险觉察、共情和细节敏感。",
+    "care": "如果焦虑、失眠或情绪波动明显影响学习、工作、睡眠或关系，建议寻求专业心理或医疗支持。"
+  }
+},
+  questions:[
+  {
+  "q": "我是派对中的焦点。",
+  "d": "E"
+},
+  {
+  "q": "我很少关心别人。",
+  "d": "A",
+  "r": 1
+},
+  {
+  "q": "我总是做好准备。",
+  "d": "C"
+},
+  {
+  "q": "我很容易感到压力。",
+  "d": "ES",
+  "r": 1
+},
+  {
+  "q": "我有丰富的词汇量。",
+  "d": "O"
+},
+  {
+  "q": "我话不多。",
+  "d": "E",
+  "r": 1
+},
+  {
+  "q": "我对人很感兴趣。",
+  "d": "A"
+},
+  {
+  "q": "我常把自己的东西乱放。",
+  "d": "C",
+  "r": 1
+},
+  {
+  "q": "我大多数时候都很放松。",
+  "d": "ES"
+},
+  {
+  "q": "我很难理解抽象概念。",
+  "d": "O",
+  "r": 1
+},
+  {
+  "q": "和人相处时我感到自在。",
+  "d": "E"
+},
+  {
+  "q": "我会侮辱别人。",
+  "d": "A",
+  "r": 1
+},
+  {
+  "q": "我注重细节。",
+  "d": "C"
+},
+  {
+  "q": "我会担心很多事情。",
+  "d": "ES",
+  "r": 1
+},
+  {
+  "q": "我有生动的想象力。",
+  "d": "O"
+},
+  {
+  "q": "我常待在人群的背景里。",
+  "d": "E",
+  "r": 1
+},
+  {
+  "q": "我会同情他人的感受。",
+  "d": "A"
+},
+  {
+  "q": "我常把事情搞砸。",
+  "d": "C",
+  "r": 1
+},
+  {
+  "q": "我很少感到情绪低落。",
+  "d": "ES"
+},
+  {
+  "q": "我对抽象概念不感兴趣。",
+  "d": "O",
+  "r": 1
+},
+  {
+  "q": "我会主动开启对话。",
+  "d": "E"
+},
+  {
+  "q": "我对别人的问题不感兴趣。",
+  "d": "A",
+  "r": 1
+},
+  {
+  "q": "我会立刻完成该做的杂务。",
+  "d": "C"
+},
+  {
+  "q": "我容易被打扰。",
+  "d": "ES",
+  "r": 1
+},
+  {
+  "q": "我常有很棒的点子。",
+  "d": "O"
+},
+  {
+  "q": "我没什么话要说。",
+  "d": "E",
+  "r": 1
+},
+  {
+  "q": "我心肠柔软。",
+  "d": "A"
+},
+  {
+  "q": "我常忘记把东西放回正确的位置。",
+  "d": "C",
+  "r": 1
+},
+  {
+  "q": "我容易心烦。",
+  "d": "ES",
+  "r": 1
+},
+  {
+  "q": "我没有丰富的想象力。",
+  "d": "O",
+  "r": 1
+},
+  {
+  "q": "我会在派对上和很多不同的人交谈。",
+  "d": "E"
+},
+  {
+  "q": "我其实对别人不太感兴趣。",
+  "d": "A",
+  "r": 1
+},
+  {
+  "q": "我喜欢秩序。",
+  "d": "C"
+},
+  {
+  "q": "我的情绪变化很大。",
+  "d": "ES",
+  "r": 1
+},
+  {
+  "q": "我能很快理解事物。",
+  "d": "O"
+},
+  {
+  "q": "我不喜欢吸引别人注意。",
+  "d": "E",
+  "r": 1
+},
+  {
+  "q": "我会抽出时间帮助别人。",
+  "d": "A"
+},
+  {
+  "q": "我会逃避自己的责任。",
+  "d": "C",
+  "r": 1
+},
+  {
+  "q": "我经常情绪波动。",
+  "d": "ES",
+  "r": 1
+},
+  {
+  "q": "我会使用有难度的词语。",
+  "d": "O"
+},
+  {
+  "q": "我不介意成为关注的焦点。",
+  "d": "E"
+},
+  {
+  "q": "我能感受他人的情绪。",
+  "d": "A"
+},
+  {
+  "q": "我会按计划行事。",
+  "d": "C"
+},
+  {
+  "q": "我容易被激怒。",
+  "d": "ES",
+  "r": 1
+},
+  {
+  "q": "我会花时间反思事情。",
+  "d": "O"
+},
+  {
+  "q": "在陌生人面前我很安静。",
+  "d": "E",
+  "r": 1
+},
+  {
+  "q": "我能让别人感到自在。",
+  "d": "A"
+},
+  {
+  "q": "我对自己的工作要求精确。",
+  "d": "C"
+},
+  {
+  "q": "我经常感到沮丧。",
+  "d": "ES",
+  "r": 1
+},
+  {
+  "q": "我充满想法。",
+  "d": "O"
+}
+ ],
+  disclaimer:"题项来自 IPIP-50 Big Five Markers（Goldberg 等）的中文译写；IPIP 题项属于公共领域，可翻译、修改和管理。第 2、4、6、8、10、12、14、16、18、20、22、24、26、28、29、30、32、34、36、38、39、44、46、49 题按 IPIP 计分键反向处理，其中第 4 个维度为情绪稳定性。结果仅用于自我了解，不用于临床诊断或招聘筛选。"
+ }
+
+};
+
+let active="全部";
+let searchQuery="";
+const quizState={id:null,index:0,answers:[],result:null};
+const grid=document.getElementById('grid');
+const quizOverlay=document.getElementById('quizOverlay');
+const quizBox=document.getElementById('quizBox');
+const quizToast=document.getElementById('quizToast');
+let toastTimer;
+const STORAGE_KEYS={draft:'cejian_quiz_draft_v2',history:'cejian_quiz_history_v2',stats:'cejian_local_stats_v1'};
+function getStats(){return Object.assign({starts:0,completes:0,shares:0},readLocal(STORAGE_KEYS.stats,{}));}
+function bumpStat(key){const stats=getStats();stats[key]=(stats[key]||0)+1;writeLocal(STORAGE_KEYS.stats,stats);return stats;}
+function readLocal(key,fallback){
+ try{const value=localStorage.getItem(key);return value?JSON.parse(value):fallback}catch(e){return fallback}
+}
+function writeLocal(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}
+}
+function saveDraft(){
+ if(!quizState.id)return;
+ writeLocal(STORAGE_KEYS.draft,{id:quizState.id,index:quizState.index,answers:quizState.answers,updatedAt:Date.now()});
+}
+function clearDraft(){try{localStorage.removeItem(STORAGE_KEYS.draft)}catch(e){}}
+function formatDate(timestamp){
+ try{return new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(timestamp))}catch(e){return '最近完成'}
+}
+function openHistory(){
+ const history=readLocal(STORAGE_KEYS.history,[]),stats=getStats();
+ const statHtml=`本地数据统计\n开始答题：${stats.starts} 次\n完成测评：${stats.completes} 次\n生成分享图：${stats.shares} 次`;
+ const draft=readLocal(STORAGE_KEYS.draft,null);
+ const draftText=draft&&QUIZZES[draft.id]?`\n\n未完成：${QUIZZES[draft.id].name}`:'';
+ const lines=Array.isArray(history)&&history.length?history.slice(0,8).map((item,index)=>`${index+1}. ${item.name}\n   结果：${item.result}\n   时间：${formatDate(item.createdAt)}`).join('\n\n'):'暂时还没有已完成的测评记录。';
+ showModal('我的记录',statHtml+'\n\n最近完成\n'+lines+draftText+'\n\n数据只保存在当前浏览器，不会自动同步；清理浏览器数据可能导致记录丢失。');
+}
+function saveResultToHistory(quiz,result,top){
+ const history=readLocal(STORAGE_KEYS.history,[]);
+ const dimensions=quiz.dimensions||quiz.types;
+ const scores=Object.entries(dimensions).map(([id,item])=>({name:item.name,value:result.display&&result.display[id]?result.display[id]:`${result.percents[id]||0}%`}));
+ const next=[{id:quizState.id,name:quiz.name,result:top.name,createdAt:Date.now(),scores},...(Array.isArray(history)?history:[])].slice(0,20);
+ writeLocal(STORAGE_KEYS.history,next);
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+
+function setCategory(cat){
+ const target=document.querySelector(`#filters button[data-cat="${cat}"]`);
+ if(target){target.click();scrollToTests();}
+}
+
+function scrollToTests(){
+ const el=document.getElementById('tests');
+ const top=el.getBoundingClientRect().top+window.scrollY-70;
+ window.scrollTo({top,behavior:'smooth'});
+}
+function render(){
+ const list=tests.filter(t=>(active==="全部"||t.cat===active)&&(`${t.title}${t.cat}${t.desc}`).toLowerCase().includes(searchQuery));
+ grid.innerHTML=list.length?list.map(t=>`<article class="test-card" tabindex="0" role="button" data-quiz="${t.quiz||""}" data-title="${escapeHTML(t.title)}" data-desc="${escapeHTML(t.desc)}" aria-label="查看${escapeHTML(t.title)}"><div class="card-top"><div class="iconbox">${t.icon}</div><span class="pill">${t.tag}</span></div><h3>${escapeHTML(t.title)}</h3><p>${escapeHTML(t.desc)}</p><div class="card-bottom"><span>${escapeHTML(t.cat)}　·　${escapeHTML(t.time)}　·　${escapeHTML(t.count)}</span><span class="arrow">↗</span></div></article>`).join(''):'<div class="empty">没有找到相关测评，试试其他关键词吧。</div>';
+}
+document.getElementById('search').addEventListener('input',e=>{searchQuery=e.target.value.trim().toLowerCase();render()});
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;active=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});
+grid.addEventListener('click',e=>{const card=e.target.closest('.test-card');if(!card)return;if(card.dataset.quiz)startQuiz(card.dataset.quiz);else showModal(card.dataset.title,`${card.dataset.desc} 这项测评正在制作中，后续版本将开放答题、结果分析和报告功能。`)});
+grid.addEventListener('keydown',e=>{if(e.key!=="Enter"&&e.key!==" ")return;const card=e.target.closest('.test-card');if(card){e.preventDefault();card.click()}});
+
+function showModal(title,text){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+
+function startQuiz(id){
+ const quiz=QUIZZES[id];if(!quiz)return;
+ bumpStat("starts");quizState.completedTracked=false;
+ const draft=readLocal(STORAGE_KEYS.draft,null);
+ if(draft&&draft.id===id&&Array.isArray(draft.answers)&&draft.answers.length===quiz.questions.length&&draft.answers.some(value=>value!==null&&value!==undefined)){
+  const resume=window.confirm(`检测到你上次未完成「${quiz.name}」的答题进度。
+
+选择“确定”继续上次进度，选择“取消”重新开始。`);
+  if(resume){quizState.id=id;quizState.index=Math.max(0,Math.min(Number(draft.index)||0,quiz.questions.length-1));quizState.answers=draft.answers;quizState.result=null;}
+  else{quizState.id=id;quizState.index=0;quizState.answers=new Array(quiz.questions.length).fill(null);quizState.result=null;}
+ }else{
+  quizState.id=id;quizState.index=0;quizState.answers=new Array(quiz.questions.length).fill(null);quizState.result=null;
+ }
+ saveDraft();quizOverlay.classList.add('show');document.body.style.overflow='hidden';renderQuiz();
+}
+function closeQuiz(){quizOverlay.classList.remove('show');document.body.style.overflow='';}
+function renderLikert(quiz,q,selected){
+ const scale=quiz.responseScale;
+ const showEndpoints=scale.values.length>2;
+ return `
+  ${showEndpoints?`<div class="likert-endpoints"><span>${escapeHTML(scale.leftLabel||"")}</span><span>${escapeHTML(scale.rightLabel||"")}</span></div>`:""}
+  <div class="likert-options" style="--cols:${scale.values.length}">
+   ${scale.values.map((value,j)=>{
+    const label=scale.optionLabels&&scale.optionLabels[j]?scale.optionLabels[j]:String(value);
+    return `<button class="likert-option ${selected===j?'selected':''}" type="button" data-action="option" data-index="${j}" aria-pressed="${selected===j}">${escapeHTML(label)}</button>`;
+   }).join("")}
+  </div>
+  <p class="likert-hint">${escapeHTML(scale.hint||"")}</p>`;
+}
+function renderQuiz(){
+ const quiz=QUIZZES[quizState.id];if(!quiz)return;
+ const i=quizState.index,q=quiz.questions[i],total=quiz.questions.length,selected=quizState.answers[i];
+ const answered=quizState.answers.filter(value=>value!==null&&value!==undefined).length;
+ const percent=Math.round((answered/total)*100);
+ const answerControl=(quiz.responseScale&&q.d)?renderLikert(quiz,q,selected):`<div class="quiz-options">${q.o.map((o,j)=>`<button class="quiz-option ${selected===j?'selected':''}" type="button" data-action="option" data-index="${j}"><span class="quiz-key">${String.fromCharCode(65+j)}</span><span>${escapeHTML(o[0])}</span></button>`).join("")}</div>`;
+ quizBox.innerHTML=`
+  <div class="quiz-top"><div class="quiz-title">${escapeHTML(quiz.name)} · ${i+1}/${total}</div><button class="quiz-close" type="button" data-action="close">关闭</button></div>
+  <div class="quiz-progress"><em style="width:${percent}%"></em></div>
+  <div class="quiz-progress-meta"><span>已完成 ${answered}/${total} 题</span><span>${Math.round((i+1)/total*100)}% · 当前进度</span></div>
+  ${quiz.instruction?`<p class="quiz-instruction">${escapeHTML(quiz.instruction)}</p>`:""}
+  <h2 class="quiz-question">${escapeHTML(q.q)}</h2>
+  ${answerControl}
+  <div class="quiz-nav"><button class="secondary" type="button" data-action="prev" ${i===0?'disabled':''}>上一题</button><button class="primary" type="button" data-action="next" ${selected===null?'disabled':''}>${i===total-1?'生成结果':'下一题'}</button></div>`;
+}
+function optionWeight(option){
+ const weight=Number(option[2]);
+ return Number.isFinite(weight)?weight:2;
+}
+function ecrProfileId(means){
+ const anxious=means.ANX>=4,avoidant=means.AVO>=4;
+ if(anxious&&avoidant)return "fearful";
+ if(anxious)return "preoccupied";
+ if(avoidant)return "dismissing";
+ return "secure";
+}
+function calculateDimensionScale(quiz){
+ const dimensions=quiz.dimensions||quiz.types;
+ const cfg=quiz.scoreConfig;
+ const scores={},counts={},means={},maxScores={},percents={},display={};
+ Object.keys(dimensions).forEach(id=>{scores[id]=0;counts[id]=0});
+ quiz.questions.forEach((question,qIndex)=>{
+  const answerIndex=quizState.answers[qIndex];
+  if(answerIndex===null||answerIndex===undefined||!question.d)return;
+  const scale=quiz.responseScale;
+  let value=Number(scale.values[answerIndex]);
+  if(question.r)value=Number(scale.min)+Number(scale.max)-value;
+  scores[question.d]+=value;
+  counts[question.d]+=1;
+ });
+ Object.keys(dimensions).forEach(id=>{
+  const count=counts[id]||1;
+  const value=cfg.method==="sum"?scores[id]:scores[id]/count;
+  const min=Number(cfg.min),max=Number(cfg.max);
+  means[id]=scores[id]/count;
+  maxScores[id]=cfg.method==="sum"?max:(max-min);
+  percents[id]=Math.max(0,Math.min(100,Math.round(((value-min)/(max-min))*100)));
+  display[id]=cfg.method==="sum"
+   ? `${scores[id]} / ${max}`
+   : `${(scores[id]/count).toFixed(cfg.decimals??2)} / ${max}`;
+ });
+ let topId;
+ if(quiz.profileMode==="ecr"){
+  topId=ecrProfileId(means);
+ }else{
+  topId=Object.entries(percents).sort((a,b)=>b[1]-a[1])[0][0];
+ }
+ return {topId,scores,counts,means,maxScores,percents,display};
+}
+function calculateResult(){
+ const quiz=QUIZZES[quizState.id];
+ if(quiz.scoreMode==="dimensionScale")return calculateDimensionScale(quiz);
+ const scores={},maxScores={};
+ Object.keys(quiz.types).forEach(id=>{scores[id]=0;maxScores[id]=0});
+ quiz.questions.forEach((question,qIndex)=>{
+  const answerIndex=quizState.answers[qIndex];
+  if(answerIndex!==null&&answerIndex!==undefined){
+   const option=question.o[answerIndex];
+   scores[option[1]]+=optionWeight(option);
+  }
+  const questionMaxByType={};
+  question.o.forEach(option=>{
+   const type=option[1],weight=optionWeight(option);
+   questionMaxByType[type]=Math.max(questionMaxByType[type]||0,weight);
+  });
+  Object.entries(questionMaxByType).forEach(([type,max])=>{maxScores[type]+=max});
+ });
+ const totalScore=Object.values(scores).reduce((sum,value)=>sum+value,0)||1;
+ const percents={};
+ Object.keys(quiz.types).forEach(id=>{
+  if(quiz.scoreMode==="normalized"&&maxScores[id]>0){
+   percents[id]=Math.round((scores[id]/maxScores[id])*100);
+  }else{
+   percents[id]=Math.round((scores[id]/totalScore)*100);
+  }
+ });
+ const ranked=Object.entries(percents).sort((a,b)=>b[1]-a[1]);
+ return {topId:ranked[0][0],scores,maxScores,percents,total:totalScore};
+}
+function recommendationsFor(currentId){
+ const pools={
+  brain:['social','weekend'], social:['brain','comm','weekend'], work:['learn','social','stress'],
+  stress:['brain','weekend','learn'], learn:['work','brain','planet'], planet:['creature','social','weekend'],
+  comm:['social','work','brain'], weekend:['stress','social','planet'], creature:['planet','brain','social'],
+  attachment:['comm','social','bigfive'], holland:['learn','work','bigfive'], bigfive:['social','work','attachment']
+ };
+ const ids=(pools[currentId]||['brain','social','work']).filter(id=>id!==currentId);
+ return ids.map(id=>{const quiz=QUIZZES[id];const item=tests.find(t=>t.quiz===id);return quiz&&item?{id,title:item.title,desc:`${item.time} · ${item.desc}`} : null}).filter(Boolean).slice(0,3);
+}
+
+function renderBrainDeepReport(top, ranked, result){
+ const profiles={
+  ctrl:{core:"你习惯先把混乱拆成步骤。事情有了顺序，你才容易安心；你不是不累，只是常常先把问题处理完才允许自己休息。",paradox:"你看起来什么都能安排好，心里却可能一直绷着。最怕的不是忙，而是事情突然失控；你替所有人兜底，却忘了自己也需要被照顾。",action:["把今天最重要的事缩成一个可完成的小步骤。","给计划留出一点空白，临时变化不等于失败。","安排一段不带任务的休息，不用把休息也做成计划。"]},
+  haha:{core:"你擅长给糟糕的日子找个出口。一个玩笑、一点自嘲，就能让气氛松下来；你不是没烦恼，只是更愿意先让自己喘口气。",paradox:"大家觉得你乐观好相处，却可能没发现你也会累。你把难过讲成笑话，把委屈说成没事，久了连自己都差点信了。",action:["今天认真说出一次真实感受，不用急着开玩笑。","拒绝一件超出精力的请求，不必解释太多。","留半小时只做让自己开心的事，不负责活跃气氛。"]},
+  ohno:{core:"你的大脑像全天候风险扫描器，总能提前想到哪里可能出问题。你准备充分、细节敏锐，常常比别人早一步发现隐患。",paradox:"你看起来谨慎周全，脑内却可能开着十几个‘万一’窗口。事情还没发生，你已经替未来焦虑了好几轮。",action:["把担心分成事实、能做的事、暂时无法确认三栏。","完成一次必要检查后就停，不无限复盘。","睡前写下明天第一步，然后允许今天结束。"]},
+  molo:{core:"你倾向先保存能量，再决定怎么前进。面对过载，你会降低消耗、减少无效社交，等状态回一点再重新启动。",paradox:"你说自己无所谓，可能只是太累了懒得解释；你说等有状态再做，结果待办却一直在脑海里占位置。",action:["挑一件拖着的事，只做五分钟。","明确安排一次真正的休息，并给它一个结束点。","把‘我无所谓’换成一句具体需求。"]},
+  atm:{core:"你很容易听见别人的需要，也愿意主动接住情绪和麻烦。你可靠、体贴，常常在别人开口前就开始帮忙。",paradox:"你看起来总有余量，实际上可能把别人的事排在自己前面。你怕拒绝让人失望，却很少问自己是不是已经透支。",action:["答应之前先确认自己有没有时间和精力。","练习一次温和拒绝，或把帮助范围说清楚。","主动向一个信任的人提出一个小请求。"]},
+  monk:{core:"你需要先确认安全与空间，再决定投入多少。你习惯观察、筛选和独处，清楚自己的边界，也不愿把精力随便交出去。",paradox:"你心里可能很在意，却因为不擅长表达而显得冷淡。你只是需要一点时间，别人却可能以为你不在乎。",action:["主动向一个信任的人分享一件小事。","把‘我需要一点时间’说出来，而不是突然消失。","保留独处时间，同时给重要关系一个回应。"]}
+ };
+ const p=profiles[result.topId]||profiles.ctrl;
+ return `<section class="result-story"><h3>01 · 核心模式</h3><h3>${escapeHTML(p.core.split('。')[0])}</h3><p>${escapeHTML(p.core)}</p></section>
+ <section class="result-story"><h3>02 · 内在反差</h3><p>${escapeHTML(p.paradox)}</p></section>
+ <section class="result-story"><h3>03 · 七天微行动</h3><ul class="reflection-list">${p.action.map((a,i)=>`<li>第 ${[1,3,7][i]} 天：${escapeHTML(a)}</li>`).join('')}</ul><p>不用一次改变很多，选一个最容易开始的动作就够了。</p></section>`;
+}
+
+function renderAllDeepReport(quizId, top, ranked, result, quiz){
+ const configs={
+ social:{focus:"社交能量不是简单的外向或内向，而是你在不同互动密度、关系深度和自主空间之间如何分配精力。",scene:"在陌生场合、熟人聚会、多人群聊和一对一交流中，你的状态可能并不相同。观察自己什么时候更愿意主动、什么时候更想旁听、什么时候需要离开现场恢复，比给自己贴上“社恐”或“社牛”标签更有帮助。",shadow:"当你过度依赖一种社交方式时，可能错过另一种同样适合自己的连接。喜欢热闹的人也需要安静，慢热的人也可以主动建立关系。真正重要的是能否根据场合调整，而不是强迫自己维持某种人设。",action:"下次参加活动前，先想清楚自己希望获得什么：认识新朋友、陪伴熟人、交换信息，还是单纯放松。给活动设置一个舒服的时长，并允许自己中途调整。"},
+ work:{focus:"团队角色描述的是你在合作任务中比较自然地贡献什么，不等于职位、能力等级或领导潜力。一个团队需要推进、协调、分析和创造等多种功能，角色也会随着任务阶段变化。",scene:"项目刚开始时，你可能关注目标和分工；推进过程中，你可能更在意沟通、质量或新方案；临近交付时，你又可能切换到补位状态。可以回想最近一次小组作业：队友最常因为什么来找你？你在哪个环节最有投入感？",shadow:"当一种角色被过度使用时，优势也会变成盲区。推进太快可能让成员跟不上，协调太多可能模糊责任，分析太久可能延误试错，创意太多则可能让落地变困难。你不必独自承担整个团队的缺口。",action:"下一次合作开始时，主动说清楚自己最擅长贡献的部分，同时问团队还缺哪种支持。给自己设一个互补动作：推进者多做一次倾听，分析者先交付一个初步判断，创意者列出落地步骤，协调者明确责任边界。"},
+ stress:{focus:"压力应对不是固定人格，也不是谁更坚强的排名。它描述的是你在任务密集、意见冲突或时间紧迫时，最容易先调用哪种策略。",scene:"同一个人面对考试、关系冲突和突发任务时，反应可能完全不同。你可以留意压力刚出现时的第一个动作：立刻处理、反复检查、寻找支持，还是先暂停恢复。这个动作通常是你熟悉的应对入口。",shadow:"单一策略无法解决所有压力。行动太快可能忽略情绪和信息，计划太久可能延迟开始，求助太多可能让责任边界不清，暂停太久则可能让任务继续堆积。策略是否有效，要看它有没有帮助你回到可处理的状态。",action:"把压力事件分成三步：先识别当前最紧急的事实，再选择一个适合此情境的应对动作，最后设定复盘时间。练习至少准备两种备用策略，不要求自己每次都用同一种方式。"},
+ learn:{focus:"学习偏好描述的是你更容易进入学习状态的入口，而不是智力、天赋或最终成绩。学习效果还受到基础、练习质量、反馈、睡眠和任务难度影响。",scene:"你可以对照自己学新知识的过程：是先做出一个小成果更有动力，还是每天固定推进更稳定？是案例能迅速点燃兴趣，还是先弄清原理才安心？不同学科也可能需要不同节奏。",shadow:"偏好如果变成唯一方式，就可能限制学习。冲刺型可能忽视长期巩固，稳定型可能过度依赖打卡，兴趣型可能不断换主题，理解型可能一直准备却迟迟不输出。学习策略需要随目标变化。",action:"选择一个正在学的主题，做一周小实验：保留原有节奏，只改变一个变量，例如练习频率、输出方式或反馈速度。记录投入时间、完成成果和理解程度，再决定是否保留新方法。"},
+ planet:{focus:"这是一项想象型趣味测评。星球居民形象是一个轻松的隐喻，用来开启对偏好、兴趣和生活方式的联想，不是严肃人格分类。",scene:"把你的星球想象成一个生活空间：你会把时间花在探索未知、照料环境、搭建系统，还是沉浸故事与想象？这些画面可能映射出你最近更向往的体验，也可能只是你当下喜欢的审美。",shadow:"趣味隐喻最容易让人误以为“测中了就说明我天生如此”。其实你可以同时喜欢冒险和稳定，也可能在不同人生阶段想要不同生活。不要让一个可爱的称号替你决定真实选择。",action:"从结果里挑一个你最喜欢的元素，把它变成现实中的小体验：探索一条新路线、照料一盆植物、整理一个个人系统，或完成一段创作。观察你享受的是过程、成果还是情绪。"},
+ comm:{focus:"沟通偏好描述的是你在表达、倾听、分析和协调时较常使用的方式，不代表你永远只能这样沟通。高质量沟通不仅要表达清楚，也要根据对象和场景调整信息量、语气与时机。",scene:"和朋友聊天、做课堂汇报、处理冲突、参与团队会议时，所需要的沟通方式并不相同。你可以回想一次沟通顺畅和一次沟通卡住的经历：当时你更在意结论、感受、事实，还是先把信息听完整？",shadow:"一种沟通优势用得太多，也可能产生误会。直接可能被听成强硬，共情可能让重点迟迟说不出来，分析可能让对方觉得情绪没被看见，倾听也可能让别人无法判断你的立场。",action:"练习一个简单顺序：先确认对方现在最在意什么，再说明自己的观察，最后提出一个具体请求。复杂话题可以先问对方更想要建议、情绪支持，还是一起分析问题。"},
+ weekend:{focus:"恢复方式没有统一答案。有人通过连接获得能量，有人需要自然环境，有人依靠熟悉空间，也有人通过兴趣沉浸重新找回状态。真正有效的休息，通常会让你恢复选择能力，而不是只把时间填满。",scene:"你可以对照周末结束时的感觉：哪种安排让你周一更轻松？哪种活动虽然当下开心，却让你更疲惫？有时你需要的不是更多娱乐，而是减少切换、补足睡眠或处理一直悬着的小事。",shadow:"恢复方式也可能被过度使用。社交排太满会透支，宅在家太久可能让人迟钝，户外活动若变成打卡任务也会失去放松感，兴趣沉浸也可能挤压睡眠。",action:"安排一个有结构但不紧绷的半天：一段真正休息、一段轻度活动、一件自己愿意做的小事。结束后给精力打分，记录什么最有效，而不是照搬别人的周末模板。"},
+ creature:{focus:"神秘生物是一种象征性角色，不是心理学诊断或固定人格。它把机敏、边界、温柔和创造等特征变成容易记住的故事入口。",scene:"你可以把结果想象成一个故事角色：它在陌生环境里如何行动，怎样选择伙伴，遇到困难时依靠什么？这些答案能帮助你思考自己欣赏什么样的品质，以及最近希望增加哪一种体验。",shadow:"角色标签可能很有趣，但不要把它当成限制。机敏的人也可以慢下来，独立的人也需要支持，温柔的人也能坚定，创造型的人也可以重视规则。你不必为了符合角色而表演。",action:"从角色象征里挑一个品质，设计一个现实中的微行动：机敏可以尝试解决一个小难题，边界可以表达一个偏好，温柔可以主动关心一个人，创造可以完成一个小作品。"}
+ };
+ const cfg=configs[quizId]||{};
+ const isLong=["attachment","holland","bigfive"].includes(quizId);
+ const topName=top?.name||ranked[0]?.name||"本次主要倾向";
+ const topDesc=top?.desc||ranked[0]?.item?.desc||"这项结果呈现了你在本次题目中的相对倾向。";
+ const topGood=top?.good||ranked[0]?.item?.good||"可以把这项倾向视为一种可观察的资源，而不是能力等级。";
+ const topCare=top?.care||ranked[0]?.item?.care||"结合真实生活场景理解结果，不必把一次测评当成固定定义。";
+ const secondary=ranked[1], low=ranked[ranked.length-1];
+ const scoreExplain=isLong
+  ? "这里呈现的是本次自我报告在各维度上的得分位置，不是与全国人群比较后的百分位，也不是能力或健康排名。分数需要结合量表说明、题目版本与适用范围理解。"
+  : "这里的比例反映本次回答中各类选择的相对分布，不代表能力强弱、人格价值或心理健康程度。";
+ const context=cfg.focus||"这项结果是帮助你观察近期偏好的一种视角。";
+ let special="";
+ if(quizId==="attachment"){
+  special=`<p>依恋焦虑与依恋回避是两个相对独立的连续维度。焦虑维度更多涉及对关系回应、稳定性和失去连接的担忧；回避维度更多涉及对亲密、依赖和情绪暴露的舒适程度。两项分数可以同时高、同时低，也可能一高一低。它们不应被简化成永久类型，更不能单独用于诊断。</p><p>理解关系模式时，请把注意力放在具体互动：当对方没有及时回应时，你如何解释？发生分歧时，你倾向追问、沉默、暂时离开，还是直接沟通？同一个人也可能因伴侣、关系阶段和现实压力而表现不同。</p>`;
+ }else if(quizId==="holland"){
+  special=`<p>霍兰德 RIASEC 六类兴趣分别代表现实型、研究型、艺术型、社会型、企业型和常规型活动偏好。报告中的前三项组合比单独最高项更值得关注，因为职业兴趣通常由多个方向共同构成。兴趣不等于能力、资格或就业保证；一个方向分数较低，也不代表你无法胜任相关工作。</p><p>把代码转成职业探索时，不要只看职业名称。进一步比较日常任务、工作环境、协作方式、训练成本和实际体验。可以用课程项目、社团任务、短期实践或访谈来验证，而不是直接凭测评决定专业和职业。</p>`;
+ }else if(quizId==="bigfive"){
+  special=`<p>大五人格是五个连续特质维度的组合，不是五种互斥类型。开放性、尽责性、外向性、宜人性和情绪稳定性可以同时呈现不同水平；没有一种组合天然优于其他组合。结果反映的是你对陈述的自我评价，可能受近期状态、理解方式和作答情境影响。</p><p>阅读报告时，优先观察维度之间如何共同作用。例如，较高的开放性与尽责性可能让探索更容易转化为计划；较高的宜人性与较低的边界表达可能让合作变成过度承担。这里只提供理解角度，不能据此推断你的全部行为。</p>`;
+ }
+ const contextBlock=isLong?special:`
+ <section class="result-story"><h3>02 · 这项倾向在生活里意味着什么</h3><p>${cfg.focus}</p><p>${cfg.scene}</p></section>
+ <section class="result-story"><h3>03 · 它可能带来的反差</h3><p>${cfg.shadow}</p></section>`;
+ const rankedRows=ranked.map((x,i)=>`<div class="story-item"><b>${i===0?"最突出":i===1?"第二突出":i===ranked.length-1?"相对较低":"其他维度"} · ${escapeHTML(x.name)}</b><p>${escapeHTML(x.item?.desc||"本维度用于描述一类倾向。")} ${escapeHTML(x.item?.good||"")}</p></div>`).join("");
+ return `
+ <section class="result-story"><h3>01 · 先理解这份结果</h3><h3>${escapeHTML(topName)}：它描述了什么</h3><p>${escapeHTML(topDesc)}</p><p>${escapeHTML(topGood)}</p><p>${context}</p><p>请把这份报告当作一次自我观察的起点，而不是对你整个人的最终结论。你在不同关系、任务和生活阶段里，可能展现出不同侧面。</p></section>
+ ${contextBlock}
+ <section class="result-story"><h3>${isLong?"03":"04"} · 你的优势与需要留意的地方</h3><p>${escapeHTML(topGood)}</p><p>${escapeHTML(topCare)}</p><p>优势不是永远适用的万能工具。一个特点在合适的环境里能帮助你，在不合适的环境里也可能带来额外成本。更成熟的做法不是压掉自己的特点，而是判断什么时候使用、什么时候换一种策略。</p></section>
+ <section class="result-story"><h3>${isLong?"04":"05"} · 维度之间如何一起作用</h3><p>${secondary?`第二突出维度是「${escapeHTML(secondary.name)}」。它可能补充主要倾向，让你在不同情境里拥有另一种应对入口。`:"本次维度没有明显的第二突出项，可以结合具体题目观察不同场景下的变化。"}</p><p>${low?`相对不突出的维度是「${escapeHTML(low.name)}」。这不代表你缺乏这方面能力，只表示它在本次回答中没有那么突出。`:""}</p>${rankedRows}</section>
+ <section class="result-story"><h3>${isLong?"05":"06"} · 把结果带回真实生活</h3><p>${isLong? "不要仅凭一次量表结果作出重大决定。选择一个具体场景，观察该维度是否真的影响了你的体验、选择或行动。":cfg.action}</p><p>可以给自己做一个小记录：发生了什么？我当时怎么想？我做了什么？结果如何？如果下次再遇到类似情境，我想保留什么、调整什么？记录真实事件，比反复对照人格描述更可靠。</p></section>
+ <section class="result-story"><h3>${isLong?"06":"07"} · 给你的七天探索练习</h3><p>${isLong?topCare:cfg.action}</p><p>七天内只做一个小实验，不追求立刻改变。每天用两三句话记录一次相关情境；一周后回看，找出真正重复出现的模式。若结果与你的现实经验不一致，也请相信长期、具体的生活观察，而不是勉强接受测评标签。</p></section>
+ <section class="result-story"><h3>${isLong?"07":"08"} · 写给正在认识自己的你</h3><p>你不是一组分数，也不是一个类型名称。测评能做的，是把一些平时不容易注意的偏好暂时照亮，让你有机会重新观察自己的选择。你可以认同其中一部分，也可以质疑另一部分；你可以保留有效的习惯，也可以在需要时尝试新的方式。</p><p>真正有价值的自我认识，不是找到一个标签后停止探索，而是越来越清楚：什么环境让我发挥得更好，什么关系让我感到自在，什么事情值得投入，以及当生活变化时，我还能怎样调整。</p></section>`;
+}
+
+function renderResult(){
+ const quiz=QUIZZES[quizState.id],result=calculateResult();
+ const dimensions=quiz.dimensions||quiz.types;
+ const top=(quiz.profiles&&quiz.profiles[result.topId])||quiz.types[result.topId];
+ quizState.result=result;
+ if(!quizState.completedTracked){bumpStat("completes");quizState.completedTracked=true;}
+ saveResultToHistory(quiz,result,top);clearDraft();
+ const ranked=Object.entries(dimensions).map(([id,item])=>({id,name:item.name,value:result.percents[id]||0,item})).sort((a,b)=>b.value-a.value);
+ const first=ranked[0],second=ranked[1],last=ranked[ranked.length-1];
+ const recs=recommendationsFor(quizState.id);
+ const intro=top.desc||"这是一种帮助你观察自身偏好的角度。";
+ const good=top.good||"你有值得继续发挥的特点，可以在真实生活中观察它如何帮助自己。";
+ const care=top.care||"不同情境会带来不同反应，不必把一次结果当成固定标签。";
+ const balanced=second?`除了最突出的「${second.name}」，你的回答也呈现出这方面的倾向。它可能在不同场景里与主要特点互相补充。`:"你的表现可能会随着场景变化，不必急着给自己贴标签。";
+ const lowInsight=last?`相较之下，「${last.name}」在本次回答中没有那么突出。这不代表你不具备这方面能力，只说明它不是这次回答里最常出现的选择。`:"";
+ const prompts={
+  brain:["最近一次让你觉得“电量见底”的事情是什么？","当时你用了哪种方式恢复？它真的有效吗？","下次能否提前给自己留一个小小的缓冲？"],
+  social:["和别人相处后，你通常是更有精神，还是需要安静一会儿？","你更享受热闹互动，还是少数人的深入交流？","下次社交前，试着给自己安排一个舒服的退出或休息方式。"],
+  work:["遇到任务时，你更习惯先行动、先规划，还是先确认目标？","什么样的反馈最能帮助你进入状态？","下一次任务开始前，先把第一步缩小到十分钟内能完成。"],
+  learn:["你在哪种环境里最容易进入专注？","你更需要明确计划、即时反馈，还是自主探索？","下次学习时只调整一个变量，观察效率有没有变化。"],
+  stress:["压力出现时，你最先注意到的是身体、情绪，还是待办事项？","哪一种应对方式能带来短暂缓解，哪一种能解决问题？","试着把当前最困扰你的事写成一个可执行的小步骤。"],
+  attachment:["当关系里出现不确定时，你通常会怎样理解和回应？","什么样的沟通能让你感到被尊重和理解？","可以尝试用具体需求表达感受，而不是猜测对方的想法。"],
+  holland:["哪些活动会让你忘记时间？","你更喜欢处理人、信息、工具，还是创意？","找一个低成本的小任务，体验自己感兴趣的活动类型。"],
+  bigfive:["你的行为倾向是否会因环境、角色和压力而变化？","哪些特点在学习或合作中帮助了你？","选择一个真实场景，观察自己如何运用这些特点。"]
+ };
+ const qs=prompts[quizState.id]||["这份结果里，哪一点最像你？","有没有某个场景会让你的表现不一样？","下次遇到类似情境，你想尝试哪一种新做法？"];
+ const scoreRows=ranked.map((item)=>{
+  const pct=item.value;
+  const value=result.display&&result.display[item.id]?result.display[item.id]:`${pct}%`;
+  return `<div><div class="score-label"><span>${escapeHTML(item.name)}</span><b>${escapeHTML(value)}</b></div><div class="score-track"><em style="width:${Math.max(0,Math.min(100,pct))}%"></em></div></div>`;
+ }).join("");
+ const interpretation=quiz.scoreMode==="dimensionScale"
+  ?"各维度分数按照本测评的计分规则计算，建议结合每个维度的文字说明理解；不同量表的分数不能直接互相比较。"
+  :"百分比表示本次回答中各类选择的相对分布，不是能力、价值或心理健康排名。";
+ quizBox.innerHTML=`
+  <div class="quiz-top"><div class="quiz-title">${escapeHTML(quiz.name)} · 深度探索报告</div><button class="quiz-close" type="button" data-action="close">关闭</button></div>
+  <div class="result-highlight">✦ YOUR PERSONAL DISCOVERY · 本次探索结果</div>
+  <span class="result-code">${escapeHTML(top.code||"DISCOVERY")}</span>
+  <h2 class="quiz-question">${escapeHTML(top.name)}</h2>
+  <div class="result-intro"><p>${escapeHTML(intro)}</p></div>
+  ${quizState.id==="brain"?renderBrainDeepReport(top,ranked,result):renderAllDeepReport(quizState.id,top,ranked,result,quiz)}
+  ${quizState.id==="brain"?"":`<section class="result-story">
+   <h3>${quizState.id==="brain"?"08":(["attachment","holland","bigfive"].includes(quizState.id)?"08":"09")} · 你的倾向分布</h3>
+   <p>${escapeHTML(interpretation)}</p><div class="score-list">${scoreRows}</div>
+   <p class="quiz-instruction">最突出的维度是「${escapeHTML(first?.name||"综合倾向")}」。分数用于帮助你回顾回答，不代表好坏。</p>
+  </section>`}
+  <section class="result-next-priority">
+   <h3>✦ 下一站，继续认识自己的电量</h3>
+   <p>先看看你的社交电量，再找到适合自己的周末恢复方式。</p>
+   <div class="next-grid">${recs.map((item,index)=>`<button class="next-card" type="button" data-action="recommend" data-quiz="${item.id}"><b>${index===0?"推荐继续 · ":""}${escapeHTML(item.title)} ↗</b><span>${escapeHTML(item.desc)}</span></button>`).join("")}</div>
+  </section>
+  <div class="result-actions"><button class="primary" type="button" data-action="share-image">生成分享图</button><button class="secondary" type="button" data-action="copy">复制结果文案</button><button class="secondary" type="button" data-action="restart">再测一次</button><button class="secondary" type="button" data-action="hall">返回测评大厅</button></div>
+  <div id="sharePanel" class="share-panel" hidden><h3>你的测见专属结果卡</h3><p>长按图片即可保存，分享给朋友一起测。</p><img id="sharePoster" class="share-poster" alt="测见测试结果分享图"/><div class="share-actions"><a id="shareDownload" class="primary" style="text-decoration:none;display:inline-block" download="测见-我的测试结果.png">保存图片</a></div><p class="share-hint">二维码可扫码打开当前测见页面；如浏览器不支持长按保存，请点击“保存图片”。</p></div>
+  <p class="result-note">${escapeHTML(quiz.disclaimer||"结果仅供娱乐与自我探索，不构成心理诊断或专业建议。")}${quiz.profileMode==="ecr"?" 本报告不用于判断依恋障碍或诊断心理状况。":""}</p>
+  <p class="save-hint">结果已保存到当前浏览器的「我的记录」。清理浏览器数据可能导致记录丢失。</p>`;
+}
+async function generateShareImage(){
+ if(quizState.id!=="brain"){showToast("分享图功能先为赛博精神状态测试开放");return;}
+ const quiz=QUIZZES[quizState.id],result=quizState.result,top=(quiz.profiles&&quiz.profiles[result.topId])||quiz.types[result.topId];
+ const paradox={ctrl:"你把一切安排得明明白白，却很少给自己留余地。",haha:"你负责让大家开心，却常把自己的疲惫藏起来。",ohno:"你总能预判风险，却很难让脑子真正下班。",molo:"你说自己无所谓，可能只是电量真的见底了。",atm:"你总能接住别人，却忘了自己也需要被接住。",monk:"你不是不在乎，只是习惯把在意藏得很深。"};
+ const canvas=document.createElement('canvas');canvas.width=900;canvas.height=1200;const ctx=canvas.getContext('2d');
+ const grad=ctx.createLinearGradient(0,0,900,1200);grad.addColorStop(0,'#30204f');grad.addColorStop(.55,'#171126');grad.addColorStop(1,'#090714');ctx.fillStyle=grad;ctx.fillRect(0,0,900,1200);
+ ctx.strokeStyle='rgba(211,185,255,.28)';ctx.lineWidth=2;ctx.strokeRect(34,34,832,1132);
+ ctx.fillStyle='#d6c4ff';ctx.font='28px sans-serif';ctx.fillText('✦ 测见 · MEET YOUR MOOD',78,110);
+ ctx.fillStyle='#a99fba';ctx.font='24px sans-serif';ctx.fillText('3分钟赛博精神状态测试',78,185);
+ ctx.fillStyle='#f7f1ff';ctx.font='bold 76px sans-serif';ctx.fillText(top.name,78,330);
+ ctx.fillStyle='#f0d39b';ctx.font='bold 31px sans-serif';wrapCanvasText(ctx,paradox[result.topId]||top.care||top.desc,78,425,735,52);
+ ctx.fillStyle='#c9bfd9';ctx.font='27px sans-serif';ctx.fillText('你的日常续航模式，测出来了。',78,660);
+ ctx.fillStyle='#a99fba';ctx.font='22px sans-serif';ctx.fillText('仅供娱乐与自我探索，不作心理诊断。',78,715);
+ // 生成二维码：依赖轻量 CDN 库；库不可用时保留可读链接区域
+ const qrHost=document.createElement('div');
+ if(window.QRCode){new QRCode(qrHost,{text:location.href.split('#')[0],width:160,height:160,colorDark:'#160e26',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});await new Promise(r=>setTimeout(r,80));const qrc=qrHost.querySelector('canvas')||qrHost.querySelector('img');if(qrc){if(qrc.tagName==='IMG'&&!qrc.complete)await new Promise(res=>{qrc.onload=res;qrc.onerror=res});ctx.fillStyle='#fff';ctx.fillRect(78,830,190,190);ctx.drawImage(qrc,93,845,160,160);}}
+ else{ctx.fillStyle='#fff';ctx.fillRect(78,830,190,190);ctx.fillStyle='#241735';ctx.font='20px sans-serif';ctx.fillText('扫码打开测见',92,935);}
+ ctx.fillStyle='#e8dcfa';ctx.font='24px sans-serif';ctx.fillText('扫码继续探索',300,890);ctx.fillStyle='#a99fba';ctx.font='18px sans-serif';wrapCanvasText(ctx,location.href.split('#')[0],300,940,490,30);
+ ctx.fillStyle='#b99aff';ctx.font='22px sans-serif';ctx.fillText('MEET YOURSELF · 测见',78,1100);
+ const url=canvas.toDataURL('image/png');const img=document.getElementById('sharePoster');img.src=url;document.getElementById('shareDownload').href=url;document.getElementById('sharePanel').hidden=false;document.getElementById('sharePanel').scrollIntoView({behavior:'smooth',block:'center'});bumpStat('shares');
+}
+function wrapCanvasText(ctx,text,x,y,maxWidth,lineHeight){let line='',yy=y;for(const ch of String(text)){const test=line+ch;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,yy);line=ch;yy+=lineHeight;}else line=test;}if(line)ctx.fillText(line,x,yy);}
+
+function copyResult(){
+ const quiz=QUIZZES[quizState.id],result=quizState.result;
+ const dimensions=quiz.dimensions||quiz.types;
+ const top=(quiz.profiles&&quiz.profiles[result.topId])||quiz.types[result.topId];
+ let text;
+ if(result.display){
+  const scoreText=Object.entries(dimensions).map(([id,dimension])=>`${dimension.name} ${result.display[id]}`).join("；");
+  text=`我在「测见」完成了${quiz.name}，当前结果为「${top.name}」。${scoreText}。${top.desc}`;
+ }else{
+  text=`我在「测见」完成了${quiz.name}，结果是「${top.name} ${top.code}」——${top.desc}`;
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>showToast('结果文案已复制')).catch(()=>fallbackCopy(text))}else fallbackCopy(text);
+}
+function fallbackCopy(text){
+ const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();
+ try{document.execCommand('copy');showToast('结果文案已复制')}catch(e){showToast('复制失败，请手动选择文案')}
+ document.body.removeChild(area);
+}
+function showToast(text){quizToast.textContent=text;quizToast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>quizToast.classList.remove('show'),2200)}
+quizBox.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-action]');if(!btn)return;
+ const action=btn.dataset.action;
+ if(action==='close')closeQuiz();
+ if(action==='hall'){closeQuiz();scrollToTests()}
+ if(action==='recommend'&&btn.dataset.quiz){startQuiz(btn.dataset.quiz)}
+ if(action==='restart')startQuiz(quizState.id);
+ if(action==='share-image')generateShareImage();
+ if(action==='copy')copyResult();
+ if(action==='option'){quizState.answers[quizState.index]=Number(btn.dataset.index);saveDraft();renderQuiz()}
+ if(action==='prev'&&quizState.index>0){quizState.index--;saveDraft();renderQuiz()}
+ if(action==='next'){
+  if(quizState.answers[quizState.index]===null)return;
+  if(quizState.index<QUIZZES[quizState.id].questions.length-1){quizState.index++;saveDraft();renderQuiz()}else renderResult();
+ }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeQuiz()}});
+render();
+</script>
+<div aria-label="Doubao AI" data-html-page-server-download-watermark="true" style="position:fixed!important;right:12px!important;bottom:12px!important;z-index:2147483647!important;pointer-events:none!important;user-select:none!important;display:block!important;margin:0!important;padding:0!important;line-height:0!important;"><svg fill="none" height="14" viewbox="0 0 60 14" width="60" xmlns="http://www.w3.org/2000/svg">
+<mask fill="black" height="15" id="path-1-outside-1_266_2481" maskunits="userSpaceOnUse" width="61" x="-0.700195" y="-0.630371">
+<rect fill="white" height="15" width="61" x="-0.700195" y="-0.630371"></rect>
+<path d="M57.0182 0.441895C57.3333 0.659082 57.6573 0.911491 57.9889 1.19971L58.2242 1.40479C58.4455 1.60348 58.6264 1.78543 58.7643 1.95166L58.8297 2.03076L58.2526 2.61084H59.3912V4.12256H56.0709C56.1061 4.7453 56.152 5.35798 56.2115 5.95947L56.2819 6.58057C56.3183 6.88468 56.3573 7.17719 56.3981 7.45752C56.727 6.66033 56.9985 5.79447 57.2076 4.85889L57.233 4.74951L57.3414 4.77393L58.7438 5.09619L58.8541 5.12256L58.8258 5.23389C58.3784 6.98747 57.7658 8.52884 56.985 9.85498L56.984 9.854C56.96 9.89517 56.934 9.93538 56.9098 9.97607C56.9166 10 56.9224 10.0248 56.9293 10.0483C57.0839 10.5586 57.2379 10.9335 57.3903 11.1782C57.5466 11.4291 57.6808 11.5112 57.7838 11.5112C57.7907 11.5074 57.8097 11.4914 57.8365 11.4351C57.8743 11.3554 57.9104 11.2259 57.941 11.0415V11.0396C58.0105 10.6731 58.0598 10.0574 58.0866 9.18994L58.0944 8.94092L58.274 9.11182C58.4278 9.25772 58.6086 9.39638 58.816 9.52686L59.1315 9.70068C59.2328 9.75054 59.3316 9.79235 59.4254 9.82666L59.5055 9.85693L59.4967 9.94287C59.4163 10.7509 59.3092 11.3826 59.1725 11.8315C59.0366 12.2685 58.8492 12.5921 58.6022 12.7827C58.363 12.983 58.0455 13.0776 57.6627 13.0776C56.9083 13.0772 56.3033 12.5293 55.8317 11.5181C55.3409 12.1153 54.8096 12.6423 54.233 13.0942L54.1393 13.1675L54.0729 13.0698C53.9795 12.9333 53.827 12.7491 53.6149 12.5181C53.4122 12.2967 53.2372 12.1261 53.0914 12.0054L52.9781 11.9116L53.0992 11.8267C53.8954 11.267 54.5939 10.5509 55.1998 9.68115C54.9778 8.82956 54.7999 7.85637 54.6686 6.76318C54.568 5.92225 54.4912 5.04131 54.4342 4.12256H51.6852V5.51025H54.3317L54.3297 5.62549L54.3151 6.13525C54.2973 7.68185 54.266 8.77176 54.2213 9.40186C54.1989 9.71777 54.1664 9.98357 54.1227 10.1938C54.0796 10.4009 54.0239 10.5664 53.9498 10.6782L53.9489 10.6792C53.8435 10.8332 53.7204 10.9542 53.5787 11.0356L53.5758 11.0366C53.4472 11.1062 53.2969 11.1547 53.1276 11.1831L53.1237 11.1841C52.7849 11.2301 52.3591 11.2384 51.8483 11.2114L51.7467 11.2065L51.7428 11.105C51.7344 10.9197 51.6965 10.714 51.6276 10.4888L51.6266 10.4839C51.581 10.3139 51.523 10.166 51.4547 10.0396C51.4456 10.1073 51.439 10.1761 51.4293 10.2437C51.2677 11.425 50.9663 12.4236 50.5221 13.2349L50.4479 13.3696L50.3424 13.2573C50.225 13.1309 50.0404 12.9746 49.7848 12.7886L49.7838 12.7876C49.5362 12.6009 49.3405 12.4705 49.1969 12.394L49.1012 12.3423L49.1491 12.2456C49.4985 11.5343 49.7269 10.7089 49.8326 9.771C49.9477 8.81881 50.0055 7.75333 50.0055 6.57568V2.61084H54.36C54.337 1.95497 54.3227 1.2805 54.3199 0.588379V0.476074H55.9996L55.9987 0.589355C55.9952 0.832129 55.9939 1.07405 55.9938 1.31396L56.0504 1.25928L56.8785 0.452637L56.944 0.38916L57.0182 0.441895ZM32.4472 12.6278H30.5004L29.8159 10.2732L29.5274 9.26838H26.4192L26.1216 10.2732L25.4517 12.6278H23.5058L27.1701 1.39372H28.7665L32.4472 12.6278ZM35.3897 12.6278H33.5348V1.39372H35.3897V12.6278ZM54.1647 13.0054C54.1157 12.9338 54.052 12.8512 53.9742 12.7573C54.0521 12.8515 54.1157 12.9357 54.1647 13.0073C54.2879 12.9108 54.4079 12.8091 54.527 12.7056C54.408 12.8087 54.2876 12.909 54.1647 13.0054ZM57.526 12.9595C57.571 12.9639 57.6167 12.9663 57.6627 12.9663C57.571 12.9663 57.4809 12.9567 57.3932 12.939C57.4369 12.9478 57.4813 12.955 57.526 12.9595ZM13.6611 0.397949L15.0898 0.80127L15.2051 0.834473L15.1641 0.947754C15.0032 1.38945 14.8229 1.82213 14.626 2.24658H20.252L20.2461 2.36475L20.2197 2.92334L20.2207 2.92432C20.1851 5.14363 20.1311 6.71829 20.0596 7.64404C20.0283 8.10199 19.9861 8.47969 19.9316 8.77393C19.8778 9.0645 19.8091 9.28746 19.7217 9.42725C19.6092 9.60614 19.4827 9.74555 19.3408 9.8374C19.2007 9.92788 19.0336 9.98543 18.8438 10.0142L18.8447 10.0151C18.5653 10.0619 18.1451 10.0694 17.5918 10.0425L17.4951 10.0386L17.4863 9.94092C17.4693 9.75349 17.4268 9.54543 17.3574 9.31885L17.3564 9.31494C17.3315 9.21808 17.3027 9.12955 17.2725 9.04932H14.0625V10.6421C14.0625 10.904 14.094 11.0795 14.1436 11.1812L14.1836 11.2378C14.2327 11.2924 14.3086 11.337 14.4209 11.3667H14.4189C14.583 11.4079 14.8523 11.4302 15.2334 11.4302H18.4922C18.7895 11.4302 18.9895 11.3908 19.1064 11.3247L19.1084 11.3228C19.2257 11.2603 19.3175 11.1423 19.374 10.9478L19.375 10.9429C19.4419 10.7409 19.4986 10.4067 19.543 9.93408L19.5605 9.75049L19.7148 9.8501C19.8554 9.94152 20.0503 10.033 20.3027 10.1206C20.566 10.2088 20.7975 10.2706 20.9951 10.3052L21.1006 10.3228L21.0869 10.4282C21.0065 11.0663 20.8831 11.5624 20.7158 11.9097L20.7168 11.9106C20.5551 12.2644 20.3046 12.5174 19.9668 12.6636C19.6342 12.8163 19.1757 12.8901 18.5996 12.8901H15.2061C14.5 12.8901 13.9483 12.8263 13.5576 12.6958C13.168 12.5716 12.8825 12.3433 12.7158 12.0083C12.5535 11.6897 12.4785 11.2343 12.4785 10.6567V5.68018C12.3344 5.85152 12.188 6.01505 12.041 6.16943L11.9629 6.25146L11.8828 6.17041C11.7426 6.0295 11.5575 5.85574 11.3271 5.65088C11.0974 5.44663 10.9091 5.29955 10.7646 5.20557L10.6465 5.12842L10.75 5.02979C11.3202 4.49181 11.8533 3.81879 12.3477 3.01123C12.8415 2.20435 13.2334 1.35747 13.5244 0.471191L13.5586 0.369629L13.6611 0.397949ZM19.0029 12.7642L19.2734 12.7368C19.2929 12.7341 19.3121 12.729 19.3311 12.7261C19.2285 12.7419 19.1192 12.7559 19.0029 12.7642ZM44.528 2.98682H48.0944V4.48584H44.528V6.93311H47.6803V8.41943H44.528V11.2563H48.6559V12.7554H38.7623V11.2563H42.8629V8.41943H40.0045V6.93311H42.8629V4.48584H40.9742C40.6504 5.28189 40.3084 5.96448 39.942 6.52881L39.8746 6.63232L39.7789 6.55518C39.6505 6.45195 39.4584 6.32075 39.2018 6.16064L39.1998 6.15869C38.9437 5.98999 38.7289 5.86267 38.5563 5.77588L38.4401 5.71729L38.5162 5.61084C38.9186 5.04809 39.284 4.3365 39.611 3.4751C39.9379 2.61342 40.1947 1.70583 40.3805 0.754395L40.402 0.643066L40.5123 0.665527L41.9547 0.960449L42.0651 0.983887L42.0416 1.09521C41.8976 1.74127 41.7221 2.37157 41.5231 2.98682H42.8629V0.462402H44.528V2.98682ZM9.01758 8.29834H7.07715L8.38086 8.5874L8.50879 8.61572L8.46191 8.73779C8.06679 9.75741 7.7148 10.6018 7.41211 11.271H10.2051V12.7163H0.299805V11.271H2.72363C2.68642 10.9554 2.61443 10.5615 2.50586 10.0913C2.39088 9.59348 2.26219 9.13114 2.12109 8.70557L2.08398 8.59131L2.2002 8.56201L3.21387 8.29834H1.43457V3.5376H9.01758V8.29834ZM49.2487 12.2944L49.3776 12.0171C49.3925 11.9826 49.4052 11.9466 49.4196 11.9116C49.3659 12.0421 49.3095 12.1705 49.2487 12.2944ZM14.3926 11.4761C14.4367 11.4871 14.4873 11.4961 14.5439 11.5044L14.3926 11.4761ZM5.86133 11.3823C5.90497 11.2719 5.94952 11.1563 5.99316 11.0356L6.00098 11.0132C5.95431 11.1416 5.90761 11.2652 5.86133 11.3823ZM3.62793 8.29834C3.78892 8.73034 3.93254 9.18956 4.05762 9.67432L4.22949 10.3462C4.27666 10.5517 4.3127 10.7395 4.33984 10.9077L4.35645 11.0063L4.26074 11.0337L3.41406 11.271H5.78613C5.91707 10.9332 6.05 10.5477 6.18164 10.1147C6.38567 9.46378 6.54997 8.86517 6.67383 8.32275L6.67871 8.29834H3.62793ZM59.3864 9.93115C59.3493 10.3035 59.3059 10.6372 59.2574 10.9312C59.2797 10.7962 59.3021 10.6529 59.3219 10.5015L59.3873 9.93213L59.3864 9.93115ZM19.6543 9.9458C19.692 9.97031 19.7339 9.99315 19.7783 10.0171C19.7337 9.99279 19.6922 9.96849 19.6543 9.94385V9.9458ZM51.6783 6.94189C51.666 7.89739 51.6026 8.83469 51.4899 9.75342L51.4957 9.75439C51.8026 9.79844 52.0911 9.81982 52.361 9.81982C52.429 9.81982 52.4731 9.81136 52.4996 9.80225C52.5288 9.7869 52.5584 9.76031 52.5846 9.71436C52.6045 9.67474 52.6291 9.58033 52.651 9.41357C52.6727 9.24802 52.6914 9.02478 52.7047 8.74463C52.7234 8.3434 52.7348 7.74242 52.7448 6.94189H51.6783ZM13.7793 3.83936C13.6048 4.12788 13.4272 4.40308 13.248 4.66357H17.2813V8.58936C17.622 8.62948 17.8792 8.64161 18.0557 8.62549L18.0674 8.62451L18.0791 8.62549C18.1348 8.63245 18.1653 8.62359 18.1816 8.61377L18.1885 8.60889L18.2402 8.56982C18.2592 8.55076 18.2796 8.52419 18.3027 8.48975C18.3358 8.42166 18.3727 8.27122 18.4053 8.02002C18.4381 7.76687 18.4661 7.42653 18.4883 6.99854C18.5316 6.29521 18.568 5.19728 18.5996 3.70654H13.8574C13.8313 3.75066 13.8058 3.79544 13.7793 3.83936ZM26.8889 7.66196H29.055L27.9601 3.97674L26.8889 7.66196ZM14.0625 7.65772H15.71V6.05518H14.0625V7.65772ZM3.09961 6.85303H7.27148V4.99561H3.09961V6.85303ZM55.899 2.66553L55.901 2.72217C55.892 2.38829 55.8861 2.0511 55.8834 1.71143C55.8856 2.03193 55.8909 2.35016 55.899 2.66553ZM57.6315 2.72217L57.484 2.55029C57.4603 2.5243 57.434 2.49974 57.4088 2.47314C57.4909 2.55966 57.5659 2.64213 57.6315 2.72217ZM56.0084 2.61084H57.3864C57.2723 2.48672 57.1389 2.35438 56.9869 2.21436C56.6686 1.92106 56.3598 1.65858 56.0602 1.42822L55.9938 1.37549C55.994 1.79126 55.9984 2.20368 56.0084 2.61084ZM9.89844 2.53857H0.552734V1.10693H9.89844V2.53857Z"></path>
+</mask>
+<path d="M57.0182 0.441895C57.3333 0.659082 57.6573 0.911491 57.9889 1.19971L58.2242 1.40479C58.4455 1.60348 58.6264 1.78543 58.7643 1.95166L58.8297 2.03076L58.2526 2.61084H59.3912V4.12256H56.0709C56.1061 4.7453 56.152 5.35798 56.2115 5.95947L56.2819 6.58057C56.3183 6.88468 56.3573 7.17719 56.3981 7.45752C56.727 6.66033 56.9985 5.79447 57.2076 4.85889L57.233 4.74951L57.3414 4.77393L58.7438 5.09619L58.8541 5.12256L58.8258 5.23389C58.3784 6.98747 57.7658 8.52884 56.985 9.85498L56.984 9.854C56.96 9.89517 56.934 9.93538 56.9098 9.97607C56.9166 10 56.9224 10.0248 56.9293 10.0483C57.0839 10.5586 57.2379 10.9335 57.3903 11.1782C57.5466 11.4291 57.6808 11.5112 57.7838 11.5112C57.7907 11.5074 57.8097 11.4914 57.8365 11.4351C57.8743 11.3554 57.9104 11.2259 57.941 11.0415V11.0396C58.0105 10.6731 58.0598 10.0574 58.0866 9.18994L58.0944 8.94092L58.274 9.11182C58.4278 9.25772 58.6086 9.39638 58.816 9.52686L59.1315 9.70068C59.2328 9.75054 59.3316 9.79235 59.4254 9.82666L59.5055 9.85693L59.4967 9.94287C59.4163 10.7509 59.3092 11.3826 59.1725 11.8315C59.0366 12.2685 58.8492 12.5921 58.6022 12.7827C58.363 12.983 58.0455 13.0776 57.6627 13.0776C56.9083 13.0772 56.3033 12.5293 55.8317 11.5181C55.3409 12.1153 54.8096 12.6423 54.233 13.0942L54.1393 13.1675L54.0729 13.0698C53.9795 12.9333 53.827 12.7491 53.6149 12.5181C53.4122 12.2967 53.2372 12.1261 53.0914 12.0054L52.9781 11.9116L53.0992 11.8267C53.8954 11.267 54.5939 10.5509 55.1998 9.68115C54.9778 8.82956 54.7999 7.85637 54.6686 6.76318C54.568 5.92225 54.4912 5.04131 54.4342 4.12256H51.6852V5.51025H54.3317L54.3297 5.62549L54.3151 6.13525C54.2973 7.68185 54.266 8.77176 54.2213 9.40186C54.1989 9.71777 54.1664 9.98357 54.1227 10.1938C54.0796 10.4009 54.0239 10.5664 53.9498 10.6782L53.9489 10.6792C53.8435 10.8332 53.7204 10.9542 53.5787 11.0356L53.5758 11.0366C53.4472 11.1062 53.2969 11.1547 53.1276 11.1831L53.1237 11.1841C52.7849 11.2301 52.3591 11.2384 51.8483 11.2114L51.7467 11.2065L51.7428 11.105C51.7344 10.9197 51.6965 10.714 51.6276 10.4888L51.6266 10.4839C51.581 10.3139 51.523 10.166 51.4547 10.0396C51.4456 10.1073 51.439 10.1761 51.4293 10.2437C51.2677 11.425 50.9663 12.4236 50.5221 13.2349L50.4479 13.3696L50.3424 13.2573C50.225 13.1309 50.0404 12.9746 49.7848 12.7886L49.7838 12.7876C49.5362 12.6009 49.3405 12.4705 49.1969 12.394L49.1012 12.3423L49.1491 12.2456C49.4985 11.5343 49.7269 10.7089 49.8326 9.771C49.9477 8.81881 50.0055 7.75333 50.0055 6.57568V2.61084H54.36C54.337 1.95497 54.3227 1.2805 54.3199 0.588379V0.476074H55.9996L55.9987 0.589355C55.9952 0.832129 55.9939 1.07405 55.9938 1.31396L56.0504 1.25928L56.8785 0.452637L56.944 0.38916L57.0182 0.441895ZM32.4472 12.6278H30.5004L29.8159 10.2732L29.5274 9.26838H26.4192L26.1216 10.2732L25.4517 12.6278H23.5058L27.1701 1.39372H28.7665L32.4472 12.6278ZM35.3897 12.6278H33.5348V1.39372H35.3897V12.6278ZM54.1647 13.0054C54.1157 12.9338 54.052 12.8512 53.9742 12.7573C54.0521 12.8515 54.1157 12.9357 54.1647 13.0073C54.2879 12.9108 54.4079 12.8091 54.527 12.7056C54.408 12.8087 54.2876 12.909 54.1647 13.0054ZM57.526 12.9595C57.571 12.9639 57.6167 12.9663 57.6627 12.9663C57.571 12.9663 57.4809 12.9567 57.3932 12.939C57.4369 12.9478 57.4813 12.955 57.526 12.9595ZM13.6611 0.397949L15.0898 0.80127L15.2051 0.834473L15.1641 0.947754C15.0032 1.38945 14.8229 1.82213 14.626 2.24658H20.252L20.2461 2.36475L20.2197 2.92334L20.2207 2.92432C20.1851 5.14363 20.1311 6.71829 20.0596 7.64404C20.0283 8.10199 19.9861 8.47969 19.9316 8.77393C19.8778 9.0645 19.8091 9.28746 19.7217 9.42725C19.6092 9.60614 19.4827 9.74555 19.3408 9.8374C19.2007 9.92788 19.0336 9.98543 18.8438 10.0142L18.8447 10.0151C18.5653 10.0619 18.1451 10.0694 17.5918 10.0425L17.4951 10.0386L17.4863 9.94092C17.4693 9.75349 17.4268 9.54543 17.3574 9.31885L17.3564 9.31494C17.3315 9.21808 17.3027 9.12955 17.2725 9.04932H14.0625V10.6421C14.0625 10.904 14.094 11.0795 14.1436 11.1812L14.1836 11.2378C14.2327 11.2924 14.3086 11.337 14.4209 11.3667H14.4189C14.583 11.4079 14.8523 11.4302 15.2334 11.4302H18.4922C18.7895 11.4302 18.9895 11.3908 19.1064 11.3247L19.1084 11.3228C19.2257 11.2603 19.3175 11.1423 19.374 10.9478L19.375 10.9429C19.4419 10.7409 19.4986 10.4067 19.543 9.93408L19.5605 9.75049L19.7148 9.8501C19.8554 9.94152 20.0503 10.033 20.3027 10.1206C20.566 10.2088 20.7975 10.2706 20.9951 10.3052L21.1006 10.3228L21.0869 10.4282C21.0065 11.0663 20.8831 11.5624 20.7158 11.9097L20.7168 11.9106C20.5551 12.2644 20.3046 12.5174 19.9668 12.6636C19.6342 12.8163 19.1757 12.8901 18.5996 12.8901H15.2061C14.5 12.8901 13.9483 12.8263 13.5576 12.6958C13.168 12.5716 12.8825 12.3433 12.7158 12.0083C12.5535 11.6897 12.4785 11.2343 12.4785 10.6567V5.68018C12.3344 5.85152 12.188 6.01505 12.041 6.16943L11.9629 6.25146L11.8828 6.17041C11.7426 6.0295 11.5575 5.85574 11.3271 5.65088C11.0974 5.44663 10.9091 5.29955 10.7646 5.20557L10.6465 5.12842L10.75 5.02979C11.3202 4.49181 11.8533 3.81879 12.3477 3.01123C12.8415 2.20435 13.2334 1.35747 13.5244 0.471191L13.5586 0.369629L13.6611 0.397949ZM19.0029 12.7642L19.2734 12.7368C19.2929 12.7341 19.3121 12.729 19.3311 12.7261C19.2285 12.7419 19.1192 12.7559 19.0029 12.7642ZM44.528 2.98682H48.0944V4.48584H44.528V6.93311H47.6803V8.41943H44.528V11.2563H48.6559V12.7554H38.7623V11.2563H42.8629V8.41943H40.0045V6.93311H42.8629V4.48584H40.9742C40.6504 5.28189 40.3084 5.96448 39.942 6.52881L39.8746 6.63232L39.7789 6.55518C39.6505 6.45195 39.4584 6.32075 39.2018 6.16064L39.1998 6.15869C38.9437 5.98999 38.7289 5.86267 38.5563 5.77588L38.4401 5.71729L38.5162 5.61084C38.9186 5.04809 39.284 4.3365 39.611 3.4751C39.9379 2.61342 40.1947 1.70583 40.3805 0.754395L40.402 0.643066L40.5123 0.665527L41.9547 0.960449L42.0651 0.983887L42.0416 1.09521C41.8976 1.74127 41.7221 2.37157 41.5231 2.98682H42.8629V0.462402H44.528V2.98682ZM9.01758 8.29834H7.07715L8.38086 8.5874L8.50879 8.61572L8.46191 8.73779C8.06679 9.75741 7.7148 10.6018 7.41211 11.271H10.2051V12.7163H0.299805V11.271H2.72363C2.68642 10.9554 2.61443 10.5615 2.50586 10.0913C2.39088 9.59348 2.26219 9.13114 2.12109 8.70557L2.08398 8.59131L2.2002 8.56201L3.21387 8.29834H1.43457V3.5376H9.01758V8.29834ZM49.2487 12.2944L49.3776 12.0171C49.3925 11.9826 49.4052 11.9466 49.4196 11.9116C49.3659 12.0421 49.3095 12.1705 49.2487 12.2944ZM14.3926 11.4761C14.4367 11.4871 14.4873 11.4961 14.5439 11.5044L14.3926 11.4761ZM5.86133 11.3823C5.90497 11.2719 5.94952 11.1563 5.99316 11.0356L6.00098 11.0132C5.95431 11.1416 5.90761 11.2652 5.86133 11.3823ZM3.62793 8.29834C3.78892 8.73034 3.93254 9.18956 4.05762 9.67432L4.22949 10.3462C4.27666 10.5517 4.3127 10.7395 4.33984 10.9077L4.35645 11.0063L4.26074 11.0337L3.41406 11.271H5.78613C5.91707 10.9332 6.05 10.5477 6.18164 10.1147C6.38567 9.46378 6.54997 8.86517 6.67383 8.32275L6.67871 8.29834H3.62793ZM59.3864 9.93115C59.3493 10.3035 59.3059 10.6372 59.2574 10.9312C59.2797 10.7962 59.3021 10.6529 59.3219 10.5015L59.3873 9.93213L59.3864 9.93115ZM19.6543 9.9458C19.692 9.97031 19.7339 9.99315 19.7783 10.0171C19.7337 9.99279 19.6922 9.96849 19.6543 9.94385V9.9458ZM51.6783 6.94189C51.666 7.89739 51.6026 8.83469 51.4899 9.75342L51.4957 9.75439C51.8026 9.79844 52.0911 9.81982 52.361 9.81982C52.429 9.81982 52.4731 9.81136 52.4996 9.80225C52.5288 9.7869 52.5584 9.76031 52.5846 9.71436C52.6045 9.67474 52.6291 9.58033 52.651 9.41357C52.6727 9.24802 52.6914 9.02478 52.7047 8.74463C52.7234 8.3434 52.7348 7.74242 52.7448 6.94189H51.6783ZM13.7793 3.83936C13.6048 4.12788 13.4272 4.40308 13.248 4.66357H17.2813V8.58936C17.622 8.62948 17.8792 8.64161 18.0557 8.62549L18.0674 8.62451L18.0791 8.62549C18.1348 8.63245 18.1653 8.62359 18.1816 8.61377L18.1885 8.60889L18.2402 8.56982C18.2592 8.55076 18.2796 8.52419 18.3027 8.48975C18.3358 8.42166 18.3727 8.27122 18.4053 8.02002C18.4381 7.76687 18.4661 7.42653 18.4883 6.99854C18.5316 6.29521 18.568 5.19728 18.5996 3.70654H13.8574C13.8313 3.75066 13.8058 3.79544 13.7793 3.83936ZM26.8889 7.66196H29.055L27.9601 3.97674L26.8889 7.66196ZM14.0625 7.65772H15.71V6.05518H14.0625V7.65772ZM3.09961 6.85303H7.27148V4.99561H3.09961V6.85303ZM55.899 2.66553L55.901 2.72217C55.892 2.38829 55.8861 2.0511 55.8834 1.71143C55.8856 2.03193 55.8909 2.35016 55.899 2.66553ZM57.6315 2.72217L57.484 2.55029C57.4603 2.5243 57.434 2.49974 57.4088 2.47314C57.4909 2.55966 57.5659 2.64213 57.6315 2.72217ZM56.0084 2.61084H57.3864C57.2723 2.48672 57.1389 2.35438 56.9869 2.21436C56.6686 1.92106 56.3598 1.65858 56.0602 1.42822L55.9938 1.37549C55.994 1.79126 55.9984 2.20368 56.0084 2.61084ZM9.89844 2.53857H0.552734V1.10693H9.89844V2.53857Z" fill="white" fill-opacity="0.8"></path>
+<path d="M14.3926 11.4761L14.4309 11.3311C14.3957 11.3218 14.3632 11.3102 14.3348 11.2977L14.2744 11.4351L14.214 11.5724C14.2572 11.5913 14.3045 11.6079 14.3542 11.6211L14.3926 11.4761ZM2.98926 4.88428V5.03428H7.38281V4.88428V4.73428H2.98926V4.88428ZM51.5729 4.01123V4.16123H54.5367V5.01123V3.86123H51.5729V5.01123ZM57.0182 0.441895L56.8444 0.686472L56.8479 0.688894L57.0182 0.441895ZM57.9889 1.19971L58.186 0.973527L58.1857 0.97328L57.9889 1.19971ZM58.2242 1.40479L58.4247 1.18154L58.4213 1.17861L58.2242 1.40479ZM58.7643 1.95166L58.9954 1.76045L58.9952 1.76017L58.7643 1.95166ZM58.8297 2.03076L59.0424 2.24236L59.2344 2.04935L59.0609 1.83955L58.8297 2.03076ZM58.2526 2.61084L58.0399 2.39925L57.5309 2.91084H58.2526V2.61084ZM59.3912 2.61084H59.6912V2.31084H59.3912V2.61084ZM59.3912 4.12256V4.42256H59.6912V4.12256H59.3912ZM56.0709 4.12256V3.82256H55.7535L55.7714 4.13949L56.0709 4.12256ZM56.2115 5.95947L55.913 5.98902L55.9135 5.99322L56.2115 5.95947ZM56.2819 6.58057L55.9838 6.61431L55.984 6.61623L56.2819 6.58057ZM56.3981 7.45752L56.1012 7.50071L56.2585 8.58225L56.6754 7.57194L56.3981 7.45752ZM57.2076 4.85889L56.9154 4.79105L56.9149 4.79343L57.2076 4.85889ZM57.233 4.74951L57.299 4.45684L57.0082 4.39136L56.9408 4.68167L57.233 4.74951ZM57.3414 4.77393L57.4086 4.48154L57.4073 4.48126L57.3414 4.77393ZM58.7438 5.09619L58.8135 4.80439L58.811 4.80381L58.7438 5.09619ZM58.8541 5.12256L59.1449 5.19652L59.2199 4.90151L58.9238 4.83077L58.8541 5.12256ZM58.8258 5.23389L59.1165 5.30805L59.1165 5.30785L58.8258 5.23389ZM56.985 9.85498L56.773 10.0672L57.047 10.341L57.2435 10.0072L56.985 9.85498ZM56.984 9.854L57.196 9.64177L56.9207 9.36665L56.7248 9.70303L56.984 9.854ZM56.9098 9.97608L56.6521 9.82254L56.5859 9.93366L56.6212 10.0581L56.9098 9.97608ZM56.9293 10.0483L56.6413 10.1323L56.6422 10.1353L56.9293 10.0483ZM57.3903 11.1782L57.1356 11.3368L57.1357 11.3369L57.3903 11.1782ZM57.7838 11.5112L57.7838 11.8112L57.862 11.8112L57.9304 11.773L57.7838 11.5112ZM57.8365 11.4351L58.1074 11.564L58.1077 11.5635L57.8365 11.4351ZM57.941 11.0415L58.237 11.0906L58.241 11.0662V11.0415H57.941ZM57.941 11.0396L57.6463 10.9837L57.641 11.0114V11.0396H57.941ZM58.0866 9.18994L57.7867 9.18054L57.7867 9.18071L58.0866 9.18994ZM58.0944 8.94092L58.3011 8.72354L57.8155 8.2617L57.7945 8.93151L58.0944 8.94092ZM58.274 9.11182L58.0673 9.3292L58.0675 9.32941L58.274 9.11182ZM58.816 9.52686L58.6563 9.7808L58.6637 9.78542L58.6712 9.7896L58.816 9.52686ZM59.1315 9.70068L58.9865 9.96371L58.9991 9.96988L59.1315 9.70068ZM59.4254 9.82666L59.5315 9.54603L59.5284 9.5449L59.4254 9.82666ZM59.5055 9.85693L59.8039 9.88745L59.8274 9.65791L59.6116 9.57632L59.5055 9.85693ZM59.4967 9.94287L59.1983 9.91236L59.1982 9.91317L59.4967 9.94287ZM59.1725 11.8315L59.459 11.9207L59.4595 11.9189L59.1725 11.8315ZM58.6022 12.7827L58.4188 12.545L58.4096 12.5527L58.6022 12.7827ZM57.6627 13.0776L57.6626 13.3776H57.6627V13.0776ZM55.8317 11.5181L56.1035 11.3913L55.9022 10.9597L55.5999 11.3276L55.8317 11.5181ZM54.233 13.0942L54.4177 13.3306L54.4181 13.3304L54.233 13.0942ZM54.1393 13.1675L53.8912 13.3362L54.0714 13.6012L54.324 13.4039L54.1393 13.1675ZM54.0729 13.0698L54.321 12.9011L54.3205 12.9004L54.0729 13.0698ZM53.6149 12.5181L53.3936 12.7206L53.3939 12.721L53.6149 12.5181ZM53.0914 12.0054L53.2828 11.7743L53.2827 11.7743L53.0914 12.0054ZM52.9781 11.9116L52.8058 11.666L52.4838 11.892L52.7869 12.1427L52.9781 11.9116ZM53.0992 11.8267L53.2715 12.0722L53.2718 12.0721L53.0992 11.8267ZM55.1998 9.68115L55.446 9.85264L55.525 9.73923L55.4901 9.60547L55.1998 9.68115ZM54.6686 6.76318L54.3707 6.7988L54.3707 6.79898L54.6686 6.76318ZM54.4342 4.12256L54.7336 4.10397L54.7162 3.82256H54.4342V4.12256ZM51.6852 4.12256V3.82256H51.3852V4.12256H51.6852ZM51.6852 5.51025H51.3852V5.81025H51.6852V5.51025ZM54.3317 5.51025L54.6316 5.51534L54.6368 5.21025H54.3317V5.51025ZM54.3297 5.62549L54.6296 5.6341L54.6297 5.63058L54.3297 5.62549ZM54.3151 6.13525L54.0151 6.12664L54.0151 6.1318L54.3151 6.13525ZM54.2213 9.40186L54.5206 9.42313L54.5206 9.4231L54.2213 9.40186ZM54.1227 10.1938L54.4164 10.255L54.4164 10.2549L54.1227 10.1938ZM53.9498 10.6782L54.162 10.8904L54.1833 10.869L54.2 10.8438L53.9498 10.6782ZM53.9489 10.6792L53.7367 10.4671L53.717 10.4868L53.7013 10.5098L53.9489 10.6792ZM53.5787 11.0356L53.6735 11.3203L53.7022 11.3107L53.7283 11.2957L53.5787 11.0356ZM53.5758 11.0366L53.481 10.752L53.4561 10.7603L53.4331 10.7728L53.5758 11.0366ZM53.1276 11.1831L53.0779 10.8872L53.0663 10.8892L53.0548 10.8921L53.1276 11.1831ZM53.1237 11.1841L53.164 11.4814L53.1804 11.4791L53.1964 11.4751L53.1237 11.1841ZM51.8483 11.2114L51.8641 10.9118L51.8627 10.9118L51.8483 11.2114ZM51.7467 11.2065L51.4469 11.2181L51.4575 11.493L51.7323 11.5062L51.7467 11.2065ZM51.7428 11.105L52.0426 11.0935L52.0425 11.0914L51.7428 11.105ZM51.6276 10.4888L51.3334 10.5476L51.3363 10.5623L51.3407 10.5765L51.6276 10.4888ZM51.6266 10.4839L51.9208 10.425L51.9189 10.4156L51.9164 10.4062L51.6266 10.4839ZM51.4547 10.0396L51.7187 9.89708L51.2804 9.08475L51.1574 9.99959L51.4547 10.0396ZM51.4293 10.2437L51.1323 10.2011L51.1321 10.203L51.4293 10.2437ZM50.5221 13.2349L50.7849 13.3796L50.7852 13.379L50.5221 13.2349ZM50.4479 13.3696L50.2292 13.575L50.5116 13.8757L50.7107 13.5143L50.4479 13.3696ZM50.3424 13.2573L50.1226 13.4615L50.1237 13.4627L50.3424 13.2573ZM49.7848 12.7886L49.5723 13.0003L49.589 13.0171L49.6082 13.0311L49.7848 12.7886ZM49.7838 12.7876L49.9963 12.5759L49.9814 12.5608L49.9644 12.548L49.7838 12.7876ZM49.1969 12.394L49.0542 12.6579L49.0559 12.6589L49.1969 12.394ZM49.1012 12.3423L48.8323 12.2092L48.704 12.4685L48.9585 12.6062L49.1012 12.3423ZM49.1491 12.2456L49.4179 12.3787L49.4183 12.3779L49.1491 12.2456ZM49.8326 9.771L49.5348 9.735L49.5345 9.7374L49.8326 9.771ZM50.0055 6.57568L50.3055 6.57569V6.57568H50.0055ZM50.0055 2.61084V2.31084H49.7055V2.61084H50.0055ZM54.36 2.61084V2.91084H54.6707L54.6598 2.60032L54.36 2.61084ZM54.3199 0.588379H54.0199L54.02 0.589572L54.3199 0.588379ZM54.3199 0.476074V0.176074H54.0199V0.476074H54.3199ZM55.9996 0.476074L56.2996 0.478652L56.3022 0.176074H55.9996V0.476074ZM55.9987 0.589355L56.2986 0.593614L56.2986 0.591933L55.9987 0.589355ZM55.9938 1.31396L55.6938 1.31375L55.6933 2.02112L56.2022 1.52978L55.9938 1.31396ZM56.0504 1.25928L56.2588 1.4751L56.2597 1.47418L56.0504 1.25928ZM56.8785 0.452637L56.6696 0.237313L56.6692 0.237735L56.8785 0.452637ZM56.944 0.38916L57.1177 0.144607L56.9142 2.0951e-05L56.7351 0.173837L56.944 0.38916ZM32.4472 12.6278V12.9278H32.8612L32.7323 12.5344L32.4472 12.6278ZM30.5004 12.6278L30.2123 12.7115L30.2751 12.9278H30.5004V12.6278ZM29.8159 10.2732L29.5276 10.356L29.5278 10.3569L29.8159 10.2732ZM29.5274 9.26838L29.8157 9.18559L29.7534 8.96838H29.5274V9.26838ZM26.4192 9.26838V8.96838H26.1952L26.1316 9.18318L26.4192 9.26838ZM26.1216 10.2732L25.8339 10.188L25.833 10.1911L26.1216 10.2732ZM25.4517 12.6278V12.9278H25.6783L25.7403 12.7099L25.4517 12.6278ZM23.5058 12.6278L23.2206 12.5347L23.0924 12.9278H23.5058V12.6278ZM27.1701 1.39372V1.09372H26.9524L26.8849 1.30069L27.1701 1.39372ZM28.7665 1.39372L29.0516 1.30031L28.9839 1.09372H28.7665V1.39372ZM35.3897 12.6278V12.9278H35.6897V12.6278H35.3897ZM33.5348 12.6278H33.2348V12.9278H33.5348V12.6278ZM33.5348 1.39372V1.09372H33.2348V1.39372H33.5348ZM35.3897 1.39372H35.6897V1.09372H35.3897V1.39372ZM54.1647 13.0054L53.9171 13.1748L54.0978 13.439L54.3498 13.2415L54.1647 13.0054ZM53.9742 12.7573L54.2052 12.5659L53.743 12.9485L53.9742 12.7573ZM54.1647 13.0073L53.917 13.1767L54.0978 13.4409L54.3497 13.2434L54.1647 13.0073ZM54.527 12.7056L54.7238 12.932L54.3306 12.4788L54.527 12.7056ZM57.526 12.9595L57.4963 13.258L57.4964 13.258L57.526 12.9595ZM57.6627 12.9663L57.6625 13.2663L57.6629 12.6663L57.6627 12.9663ZM57.3932 12.939L57.4525 12.6449L57.3338 13.233L57.3932 12.939ZM13.6611 0.397949L13.7426 0.109228L13.741 0.108776L13.6611 0.397949ZM15.0898 0.80127L15.1729 0.512993L15.1713 0.512553L15.0898 0.80127ZM15.2051 0.834473L15.4872 0.936605L15.5964 0.635008L15.2881 0.5462L15.2051 0.834473ZM15.1641 0.947754L15.446 1.05042L15.4461 1.04989L15.1641 0.947754ZM14.626 2.24658L14.3538 2.12032L14.1561 2.54658H14.626V2.24658ZM20.252 2.24658L20.5516 2.26144L20.5672 1.94658H20.252V2.24658ZM20.2461 2.36475L19.9465 2.34989L19.9464 2.3506L20.2461 2.36475ZM20.2197 2.92334L19.9201 2.90919L19.9138 3.04173L20.0076 3.13552L20.2197 2.92334ZM20.2207 2.92432L20.5207 2.92913L20.5227 2.80201L20.4328 2.71213L20.2207 2.92432ZM20.0596 7.64404L19.7605 7.62094L19.7603 7.62359L20.0596 7.64404ZM19.9316 8.77393L20.2266 8.82854L20.2266 8.8285L19.9316 8.77393ZM19.7217 9.42725L19.9757 9.5869L19.976 9.58632L19.7217 9.42725ZM19.3408 9.8374L19.5036 10.0894L19.5038 10.0893L19.3408 9.8374ZM18.8438 10.0142L18.7989 9.71754L18.2114 9.80646L18.6317 10.2264L18.8438 10.0142ZM18.8447 10.0151L18.8942 10.311L19.4691 10.2148L19.0568 9.80291L18.8447 10.0151ZM17.5918 10.0425L17.6064 9.74283L17.6039 9.74273L17.5918 10.0425ZM17.4951 10.0386L17.1963 10.0655L17.2199 10.3277L17.483 10.3383L17.4951 10.0386ZM17.4863 9.94092L17.7851 9.91403L17.7851 9.91378L17.4863 9.94092ZM17.3574 9.31885L17.0664 9.39164L17.0683 9.3992L17.0706 9.40666L17.3574 9.31885ZM17.3564 9.31494L17.6475 9.24215L17.6469 9.23999L17.3564 9.31494ZM17.2725 9.04932L17.5532 8.94353L17.48 8.74932H17.2725V9.04932ZM14.0625 9.04932V8.74932H13.7625V9.04932H14.0625ZM14.1436 11.1812L13.8739 11.3127L13.8846 11.3345L13.8986 11.3543L14.1436 11.1812ZM14.1836 11.2378L13.9386 11.411L13.9487 11.4253L13.9604 11.4383L14.1836 11.2378ZM14.4209 11.3667V11.6667L14.4977 11.0767L14.4209 11.3667ZM14.4189 11.3667V11.0667L14.3459 11.6577L14.4189 11.3667ZM15.2334 11.4302L15.2334 11.7302H15.2334V11.4302ZM19.1064 11.3247L19.254 11.5859L19.2897 11.5658L19.3186 11.5368L19.1064 11.3247ZM19.1084 11.3228L18.9673 11.058L18.9278 11.079L18.8962 11.1107L19.1084 11.3228ZM19.374 10.9478L19.6621 11.0315L19.6657 11.0192L19.6682 11.0066L19.374 10.9478ZM19.375 10.9429L19.0902 10.8485L19.0844 10.866L19.0808 10.884L19.375 10.9429ZM19.543 9.93408L19.2443 9.90549L19.2443 9.90605L19.543 9.93408ZM19.5605 9.75049L19.7233 9.49845L19.3089 9.23096L19.2619 9.72189L19.5605 9.75049ZM19.7148 9.8501L19.8784 9.59861L19.8776 9.59806L19.7148 9.8501ZM20.3027 10.1206L20.2043 10.404L20.2074 10.4051L20.3027 10.1206ZM20.9951 10.3052L20.9434 10.6007L20.9458 10.6011L20.9951 10.3052ZM21.1006 10.3228L21.3981 10.3613L21.4353 10.0744L21.1499 10.0268L21.1006 10.3228ZM21.0869 10.4282L20.7894 10.3897L20.7893 10.3907L21.0869 10.4282ZM20.7158 11.9097L20.4456 11.7794L20.3532 11.9711L20.5035 12.1216L20.7158 11.9097ZM20.7168 11.9106L20.9896 12.0354L21.0762 11.846L20.9291 11.6987L20.7168 11.9106ZM19.9668 12.6636L19.8476 12.3882L19.8416 12.3909L19.9668 12.6636ZM18.5996 12.8901V13.1901H18.5996L18.5996 12.8901ZM15.2061 12.8901L15.206 13.1901H15.2061V12.8901ZM13.5576 12.6958L13.6527 12.4112L13.6487 12.41L13.5576 12.6958ZM12.7158 12.0083L12.9844 11.8747L12.9831 11.8721L12.7158 12.0083ZM12.4785 10.6567H12.1785V10.6568L12.4785 10.6567ZM12.4785 5.68018H12.7785V4.85747L12.2489 5.48706L12.4785 5.68018ZM12.041 6.16943L12.2583 6.37633L12.2583 6.3763L12.041 6.16943ZM11.9629 6.25146L11.7495 6.46231L11.9668 6.68232L12.1801 6.45836L11.9629 6.25146ZM11.8828 6.17041L12.0962 5.95957L12.0955 5.95882L11.8828 6.17041ZM11.3271 5.65088L11.5265 5.4267L11.5265 5.42669L11.3271 5.65088ZM10.7646 5.20557L10.6006 5.45677L10.6011 5.45705L10.7646 5.20557ZM10.6465 5.12842L10.4395 4.91123L10.1653 5.17253L10.4825 5.37962L10.6465 5.12842ZM10.75 5.02979L10.5441 4.81157L10.5431 4.81259L10.75 5.02979ZM12.3477 3.01123L12.6035 3.16787L12.6035 3.16785L12.3477 3.01123ZM13.5244 0.471191L13.2401 0.375502L13.2394 0.377612L13.5244 0.471191ZM13.5586 0.369629L13.6385 0.0804554L13.3648 0.00487688L13.2743 0.273942L13.5586 0.369629ZM19.0029 12.7642L18.9728 12.4657L19.0242 13.0634L19.0029 12.7642ZM19.2734 12.7368L19.3036 13.0355L19.3142 13.034L19.2734 12.7368ZM19.3311 12.7261L19.3771 13.0225L19.2853 12.4296L19.3311 12.7261ZM44.528 2.98682H44.228V3.28682H44.528V2.98682ZM48.0944 2.98682H48.3944V2.68682H48.0944V2.98682ZM48.0944 4.48584V4.78584H48.3944V4.48584H48.0944ZM44.528 4.48584V4.18584H44.228V4.48584H44.528ZM44.528 6.93311H44.228V7.23311H44.528V6.93311ZM47.6803 6.93311H47.9803V6.63311H47.6803V6.93311ZM47.6803 8.41943V8.71943H47.9803V8.41943H47.6803ZM44.528 8.41943V8.11943H44.228V8.41943H44.528ZM44.528 11.2563H44.228V11.5563H44.528V11.2563ZM48.6559 11.2563H48.9559V10.9563H48.6559V11.2563ZM48.6559 12.7554V13.0554H48.9559V12.7554H48.6559ZM38.7623 12.7554H38.4623V13.0554H38.7623V12.7554ZM38.7623 11.2563V10.9563H38.4623V11.2563H38.7623ZM42.8629 11.2563V11.5563H43.1629V11.2563H42.8629ZM42.8629 8.41943H43.1629V8.11943H42.8629V8.41943ZM40.0045 8.41943H39.7045V8.71943H40.0045V8.41943ZM40.0045 6.93311V6.63311H39.7045V6.93311H40.0045ZM42.8629 6.93311V7.23311H43.1629V6.93311H42.8629ZM42.8629 4.48584H43.1629V4.18584H42.8629V4.48584ZM40.9742 4.48584V4.18584H40.7724L40.6964 4.37281L40.9742 4.48584ZM39.942 6.52881L40.1934 6.69247L40.1936 6.69218L39.942 6.52881ZM39.8746 6.63232L39.6864 6.86589L39.9449 7.0743L40.1261 6.79599L39.8746 6.63232ZM39.7789 6.55518L39.9672 6.32161L39.9669 6.32136L39.7789 6.55518ZM39.2018 6.16065L38.9897 6.37283L39.0139 6.39704L39.043 6.41516L39.2018 6.16065ZM39.1998 6.15869L39.4119 5.94651L39.3903 5.92493L39.3648 5.90814L39.1998 6.15869ZM38.5563 5.77588L38.4212 6.04375L38.4215 6.04392L38.5563 5.77588ZM38.4401 5.71729L38.1961 5.5427L37.9923 5.82749L38.305 5.98516L38.4401 5.71729ZM38.5162 5.61084L38.7602 5.78542L38.7603 5.78533L38.5162 5.61084ZM39.611 3.4751L39.8914 3.58155L39.8914 3.58153L39.611 3.4751ZM40.3805 0.754395L40.6749 0.811899L40.6751 0.811244L40.3805 0.754395ZM40.402 0.643066L40.4618 0.349094L40.1648 0.288647L40.1074 0.586217L40.402 0.643066ZM40.5123 0.665527L40.5724 0.371608L40.5722 0.371555L40.5123 0.665527ZM41.9547 0.960449L42.017 0.666986L42.0148 0.66653L41.9547 0.960449ZM42.0651 0.983887L42.3586 1.0457L42.4203 0.752649L42.1274 0.690432L42.0651 0.983887ZM42.0416 1.09521L42.3345 1.16052L42.3352 1.15702L42.0416 1.09521ZM41.5231 2.98682L41.2376 2.89449L41.1107 3.28682H41.5231V2.98682ZM42.8629 2.98682V3.28682H43.1629V2.98682H42.8629ZM42.8629 0.462402V0.162402H42.5629V0.462402H42.8629ZM44.528 0.462402H44.828V0.162402H44.528V0.462402ZM9.01758 8.29834V8.59834H9.31758V8.29834H9.01758ZM7.07715 8.29834V7.99834L7.01221 8.59123L7.07715 8.29834ZM8.38086 8.5874L8.31592 8.88029L8.31602 8.88031L8.38086 8.5874ZM8.50879 8.61572L8.78885 8.72327L8.91371 8.3981L8.57363 8.32281L8.50879 8.61572ZM8.46192 8.73779L8.74165 8.8462L8.74198 8.84534L8.46192 8.73779ZM7.41211 11.271L7.13877 11.1474L6.94715 11.571H7.41211V11.271ZM10.2051 11.271H10.5051V10.971H10.2051V11.271ZM10.2051 12.7163V13.0163H10.5051V12.7163H10.2051ZM0.299805 12.7163H-0.000195324V13.0163H0.299805V12.7163ZM0.299805 11.271V10.971H-0.000195324V11.271H0.299805ZM2.72363 11.271V11.571H3.06108L3.02157 11.2359L2.72363 11.271ZM2.50586 10.0913L2.79817 10.0238L2.79816 10.0238L2.50586 10.0913ZM2.12109 8.70557L1.83576 8.79824L1.83634 8.79998L2.12109 8.70557ZM2.08398 8.59131L2.01065 8.30041L1.69955 8.37884L1.79866 8.68398L2.08398 8.59131ZM2.2002 8.56201L2.27353 8.85292L2.27572 8.85235L2.2002 8.56201ZM3.21387 8.29834L3.28939 8.58868L3.21387 7.99834V8.29834ZM1.43457 8.29834H1.13457V8.59834H1.43457V8.29834ZM1.43457 3.5376V3.2376H1.13457V3.5376H1.43457ZM9.01758 3.5376H9.31758V3.2376H9.01758V3.5376ZM49.2487 12.2944L48.9766 12.168L49.5179 12.4267L49.2487 12.2944ZM49.3776 12.0171L49.6497 12.1436L49.653 12.1359L49.3776 12.0171ZM49.4196 11.9116L49.6971 12.0256L49.1421 11.7976L49.4196 11.9116ZM14.3926 11.4761L14.4478 11.1812L14.3196 11.7671L14.3926 11.4761ZM14.5439 11.5044L14.5004 11.8012L14.5991 11.2095L14.5439 11.5044ZM5.86133 11.3823L5.58232 11.2721L6.14033 11.4926L5.86133 11.3823ZM5.99316 11.0356L6.27529 11.1377L6.27651 11.1342L5.99316 11.0356ZM6.00098 11.0132L6.28433 11.1117L5.71901 10.9107L6.00098 11.0132ZM3.62793 8.29834V7.99834H3.19598L3.34681 8.4031L3.62793 8.29834ZM4.05762 9.67432L4.34826 9.59997L4.3481 9.59937L4.05762 9.67432ZM4.22949 10.3462L4.52198 10.2791L4.52013 10.2718L4.22949 10.3462ZM4.33984 10.9077L4.04367 10.9555L4.04401 10.9575L4.33984 10.9077ZM4.35645 11.0063L4.43886 11.2948L4.69681 11.2211L4.65228 10.9566L4.35645 11.0063ZM4.26074 11.0337L4.34171 11.3226L4.34316 11.3221L4.26074 11.0337ZM3.41406 11.271L3.3331 10.9821L3.41406 11.571V11.271ZM5.78613 11.271V11.571H5.9916L6.06586 11.3794L5.78613 11.271ZM6.18164 10.1147L5.89536 10.025L5.89461 10.0275L6.18164 10.1147ZM6.67383 8.32275L6.96641 8.38957L6.968 8.38159L6.67383 8.32275ZM6.67871 8.29834L6.97289 8.35718L7.04465 7.99834H6.67871V8.29834ZM59.3864 9.93115L59.5984 9.71892L59.1505 9.27146L59.0878 9.90145L59.3864 9.93115ZM59.2574 10.9312L58.9614 10.8824L59.5535 10.9799L59.2574 10.9312ZM59.3219 10.5015L59.6194 10.5404L59.6199 10.5357L59.3219 10.5015ZM59.3873 9.93213L59.6854 9.96638L59.7019 9.82236L59.5994 9.7199L59.3873 9.93213ZM19.6543 9.9458H19.3543V10.1086L19.4908 10.1973L19.6543 9.9458ZM19.7783 10.0171L19.636 10.2812L19.9218 9.75362L19.7783 10.0171ZM19.6543 9.94385L19.8179 9.69236L19.3543 9.39084V9.94385H19.6543ZM51.6783 6.94189V6.64189H51.3822L51.3784 6.93802L51.6783 6.94189ZM51.4899 9.75342L51.1921 9.71689L51.1571 10.0021L51.4406 10.0493L51.4899 9.75342ZM51.4957 9.75439L51.4464 10.0504L51.4531 10.0514L51.4957 9.75439ZM52.361 9.81982L52.361 10.1198H52.361L52.361 9.81982ZM52.4996 9.80225L52.5972 10.0859L52.6189 10.0785L52.6392 10.0678L52.4996 9.80225ZM52.5846 9.71436L52.8453 9.8628L52.8491 9.85609L52.8526 9.8492L52.5846 9.71436ZM52.651 9.41357L52.9485 9.45256L52.9485 9.45248L52.651 9.41357ZM52.7047 8.74463L53.0044 8.75883L53.0044 8.7586L52.7047 8.74463ZM52.7448 6.94189L53.0447 6.94563L53.0485 6.64189H52.7448V6.94189ZM13.7793 3.83936L14.036 3.99459L14.0361 3.99452L13.7793 3.83936ZM13.248 4.66357L13.0009 4.49357L12.6776 4.96357H13.248V4.66357ZM17.2813 4.66357H17.5813V4.36357H17.2813V4.66357ZM17.2813 8.58936H16.9813V8.8561L17.2462 8.8873L17.2813 8.58936ZM18.0557 8.62549L18.0307 8.32652L18.0284 8.32673L18.0557 8.62549ZM18.0674 8.62451L18.0923 8.32555L18.0674 8.32347L18.0425 8.32555L18.0674 8.62451ZM18.0791 8.62549L18.1164 8.32755L18.104 8.32653L18.0791 8.62549ZM18.1816 8.61377L18.3364 8.87079L18.3464 8.86473L18.356 8.85789L18.1816 8.61377ZM18.1885 8.60889L18.3629 8.85309L18.3692 8.84835L18.1885 8.60889ZM18.2402 8.56983L18.421 8.80928L18.4381 8.79636L18.4532 8.78113L18.2402 8.56983ZM18.3027 8.48975L18.5518 8.65704L18.5634 8.63966L18.5726 8.62082L18.3027 8.48975ZM18.4053 8.02002L18.7028 8.05862L18.7028 8.05859L18.4053 8.02002ZM18.4883 6.99854L18.1888 6.98011L18.1887 6.98301L18.4883 6.99854ZM18.5996 3.70654L18.8995 3.71291L18.906 3.40654H18.5996V3.70654ZM13.8574 3.70654V3.40654H13.6864L13.5993 3.55371L13.8574 3.70654ZM26.8889 7.66196L26.6008 7.57822L26.4892 7.96196H26.8889V7.66196ZM29.055 7.66196V7.96196H29.4571L29.3426 7.57652L29.055 7.66196ZM27.9601 3.97674L28.2477 3.8913L27.957 2.91281L27.672 3.893L27.9601 3.97674ZM14.0625 7.65772H13.7625V7.95772H14.0625V7.65772ZM15.71 7.65772V7.95772H16.01V7.65772H15.71ZM15.71 6.05518H16.01V5.75518H15.71V6.05518ZM14.0625 6.05518V5.75518H13.7625V6.05518H14.0625ZM3.09961 6.85303H2.79961V7.15303H3.09961V6.85303ZM7.27148 6.85303V7.15303H7.57148V6.85303H7.27148ZM7.27148 4.99561H7.57148V4.69561H7.27148V4.99561ZM3.09961 4.99561V4.69561H2.79961V4.99561H3.09961ZM55.899 2.66553L55.5991 2.67325L55.5992 2.67587L55.899 2.66553ZM55.901 2.72217L55.6012 2.73251L56.2009 2.71411L55.901 2.72217ZM55.8834 1.71143L56.1834 1.70907L55.5834 1.71349L55.8834 1.71143ZM57.6315 2.72217L57.4038 2.91751L57.8636 2.5321L57.6315 2.72217ZM57.484 2.55029L57.7118 2.35487L57.7058 2.34833L57.484 2.55029ZM57.4088 2.47314L57.6265 2.26668L57.1911 2.67959L57.4088 2.47314ZM56.0084 2.61084L55.7085 2.61824L55.7157 2.91084H56.0084V2.61084ZM57.3864 2.61084V2.91084H58.0693L57.6073 2.40789L57.3864 2.61084ZM56.9869 2.21436L57.1902 1.99374L57.1902 1.99373L56.9869 2.21436ZM56.0602 1.42822L55.8736 1.66319L55.8773 1.66606L56.0602 1.42822ZM55.9938 1.37549L56.1803 1.14055L55.6935 0.753942L55.6938 1.37563L55.9938 1.37549ZM9.89844 2.53857V2.83857H10.1984V2.53857H9.89844ZM0.552734 2.53857H0.252734V2.83857H0.552734V2.53857ZM0.552734 1.10693V0.806934H0.252734V1.10693H0.552734ZM9.89844 1.10693H10.1984V0.806934H9.89844V1.10693ZM57.0182 0.441895L56.8479 0.688894C57.1528 0.899049 57.468 1.14444 57.7921 1.42613L57.9889 1.19971L58.1857 0.97328C57.8466 0.678541 57.5137 0.419116 57.1885 0.194895L57.0182 0.441895ZM57.9889 1.19971L57.7918 1.42589L58.0272 1.63096L58.2242 1.40479L58.4213 1.17861L58.186 0.973527L57.9889 1.19971ZM58.2242 1.40479L58.0238 1.62801C58.2388 1.82107 58.4082 1.9922 58.5333 2.14315L58.7643 1.95166L58.9952 1.76017C58.8447 1.57866 58.6522 1.38589 58.4247 1.18156L58.2242 1.40479ZM58.7643 1.95166L58.5331 2.14287L58.5985 2.22198L58.8297 2.03076L59.0609 1.83955L58.9954 1.76045L58.7643 1.95166ZM58.8297 2.03076L58.617 1.81917L58.0399 2.39925L58.2526 2.61084L58.4652 2.82243L59.0424 2.24236L58.8297 2.03076ZM58.2526 2.61084V2.91084H59.3912V2.61084V2.31084H58.2526V2.61084ZM59.3912 2.61084H59.0912V4.12256H59.3912H59.6912V2.61084H59.3912ZM59.3912 4.12256V3.82256H56.0709V4.12256V4.42256H59.3912V4.12256ZM56.0709 4.12256L55.7714 4.13949C55.8068 4.7658 55.853 5.38273 55.913 5.98901L56.2115 5.95947L56.5101 5.92993C56.451 5.33323 56.4055 4.7248 56.3704 4.10562L56.0709 4.12256ZM56.2115 5.95947L55.9135 5.99322L55.9838 6.61431L56.2819 6.58057L56.58 6.54682L56.5096 5.92573L56.2115 5.95947ZM56.2819 6.58057L55.984 6.61623C56.0207 6.92292 56.0601 7.21793 56.1012 7.50071L56.3981 7.45752L56.695 7.41433C56.6545 7.13644 56.6158 6.84645 56.5797 6.5449L56.2819 6.58057ZM56.3981 7.45752L56.6754 7.57194C57.0113 6.75775 57.2878 5.87539 57.5004 4.92434L57.2076 4.85889L56.9149 4.79343C56.7092 5.71354 56.4426 6.56292 56.1208 7.3431L56.3981 7.45752ZM57.2076 4.85889L57.4999 4.92673L57.5253 4.81735L57.233 4.74951L56.9408 4.68167L56.9154 4.79105L57.2076 4.85889ZM57.233 4.74951L57.1671 5.04218L57.2755 5.06659L57.3414 4.77393L57.4073 4.48126L57.299 4.45684L57.233 4.74951ZM57.3414 4.77393L57.2742 5.0663L58.6766 5.38857L58.7438 5.09619L58.811 4.80381L57.4086 4.48155L57.3414 4.77393ZM58.7438 5.09619L58.6741 5.38798L58.7844 5.41435L58.8541 5.12256L58.9238 4.83077L58.8135 4.8044L58.7438 5.09619ZM58.8541 5.12256L58.5634 5.04859L58.5351 5.15992L58.8258 5.23389L59.1165 5.30785L59.1449 5.19652L58.8541 5.12256ZM58.8258 5.23389L58.5351 5.15973C58.0935 6.89083 57.4905 8.40502 56.7265 9.70277L56.985 9.85498L57.2435 10.0072C58.041 8.65265 58.6634 7.08411 59.1165 5.30805L58.8258 5.23389ZM56.985 9.85498L57.197 9.64275L57.196 9.64177L56.984 9.854L56.772 10.0662L56.773 10.0672L56.985 9.85498ZM56.984 9.854L56.7248 9.70303C56.6966 9.75139 56.6891 9.7603 56.6521 9.82254L56.9098 9.97608L57.1675 10.1296C57.1789 10.1105 57.2235 10.0389 57.2433 10.005L56.984 9.854ZM56.9098 9.97608L56.6212 10.0581C56.6236 10.0664 56.6259 10.0751 56.6293 10.0883C56.6324 10.1001 56.6366 10.116 56.6413 10.1323L56.9293 10.0483L57.2173 9.96436C57.2152 9.9571 57.213 9.94879 57.2098 9.9364C57.2068 9.92528 57.2028 9.90971 57.1984 9.89407L56.9098 9.97608ZM56.9293 10.0483L56.6422 10.1353C56.7994 10.6542 56.9625 11.0587 57.1356 11.3368L57.3903 11.1782L57.6449 11.0197C57.5134 10.8083 57.3684 10.463 57.2164 9.96137L56.9293 10.0483ZM57.3903 11.1782L57.1357 11.3369C57.3028 11.605 57.5149 11.8112 57.7838 11.8112L57.7838 11.5112L57.7839 11.2112C57.8162 11.2112 57.8203 11.2249 57.7925 11.203C57.7629 11.1797 57.7119 11.1272 57.6449 11.0195L57.3903 11.1782ZM57.7838 11.5112L57.9304 11.773C58.0198 11.7229 58.0725 11.6374 58.1074 11.564L57.8365 11.4351L57.5657 11.3061C57.5589 11.3202 57.5583 11.3184 57.566 11.3084C57.5701 11.3033 57.5772 11.2948 57.588 11.2849C57.5982 11.2755 57.6145 11.2622 57.6373 11.2495L57.7838 11.5112ZM57.8365 11.4351L58.1077 11.5635C58.1634 11.4459 58.2049 11.2839 58.237 11.0906L57.941 11.0415L57.6451 10.9924C57.616 11.1679 57.5853 11.2648 57.5654 11.3066L57.8365 11.4351ZM57.941 11.0415H58.241V11.0396H57.941H57.641V11.0415H57.941ZM57.941 11.0396L58.2358 11.0954C58.31 10.704 58.3597 10.0679 58.3864 9.19917L58.0866 9.18994L57.7867 9.18071C57.76 10.0469 57.711 10.6422 57.6463 10.9837L57.941 11.0396ZM58.0866 9.18994L58.3864 9.19935L58.3942 8.95032L58.0944 8.94092L57.7945 8.93151L57.7867 9.18054L58.0866 9.18994ZM58.0944 8.94092L57.8876 9.1583L58.0673 9.3292L58.274 9.11182L58.4808 8.89443L58.3011 8.72354L58.0944 8.94092ZM58.274 9.11182L58.0675 9.32941C58.2375 9.49074 58.4345 9.64126 58.6563 9.7808L58.816 9.52686L58.9758 9.27291C58.7827 9.15149 58.618 9.0247 58.4806 8.89422L58.274 9.11182ZM58.816 9.52686L58.6712 9.7896L58.9867 9.96343L59.1315 9.70068L59.2763 9.43794L58.9608 9.26411L58.816 9.52686ZM59.1315 9.70068L58.9991 9.96988C59.11 10.0244 59.2185 10.0704 59.3224 10.1084L59.4254 9.82666L59.5284 9.5449C59.4446 9.51425 59.3557 9.47664 59.2639 9.43148L59.1315 9.70068ZM59.4254 9.82666L59.3193 10.1073L59.3994 10.1376L59.5055 9.85693L59.6116 9.57632L59.5315 9.54605L59.4254 9.82666ZM59.5055 9.85693L59.2071 9.82642L59.1983 9.91236L59.4967 9.94287L59.7952 9.97339L59.8039 9.88745L59.5055 9.85693ZM59.4967 9.94287L59.1982 9.91317C59.1185 10.7143 59.0137 11.3232 58.8855 11.7441L59.1725 11.8315L59.4595 11.9189C59.6047 11.442 59.7142 10.7874 59.7952 9.97258L59.4967 9.94287ZM59.1725 11.8315L58.886 11.7424C58.7585 12.1523 58.5961 12.4085 58.4189 12.5452L58.6022 12.7827L58.7854 13.0202C59.1023 12.7757 59.3146 12.3847 59.459 11.9207L59.1725 11.8315ZM58.6022 12.7827L58.4096 12.5527C58.239 12.6955 57.9968 12.7776 57.6627 12.7776V13.0776V13.3776C58.0941 13.3776 58.4869 13.2704 58.7947 13.0128L58.6022 12.7827ZM57.6627 13.0776L57.6629 12.7776C57.086 12.7773 56.5584 12.3665 56.1035 11.3913L55.8317 11.5181L55.5598 11.6449C56.0482 12.6921 56.7307 13.3771 57.6626 13.3776L57.6627 13.0776ZM55.8317 11.5181L55.5999 11.3276C55.1216 11.9096 54.6058 12.4209 54.048 12.8581L54.233 13.0942L54.4181 13.3304C55.0135 12.8637 55.5602 12.321 56.0634 11.7085L55.8317 11.5181ZM54.233 13.0942L54.0483 12.8578L53.9546 12.9311L54.1393 13.1675L54.324 13.4039L54.4177 13.3306L54.233 13.0942ZM54.1393 13.1675L54.3874 12.9988L54.321 12.9011L54.0729 13.0698L53.8248 13.2385L53.8912 13.3362L54.1393 13.1675ZM54.0729 13.0698L54.3205 12.9004C54.2149 12.7462 54.0511 12.5496 53.8358 12.3152L53.6149 12.5181L53.3939 12.721C53.603 12.9487 53.744 13.1204 53.8253 13.2392L54.0729 13.0698ZM53.6149 12.5181L53.8362 12.3155C53.6283 12.0884 53.443 11.907 53.2828 11.7743L53.0914 12.0054L52.9001 12.2364C53.0314 12.3451 53.1962 12.5049 53.3936 12.7206L53.6149 12.5181ZM53.0914 12.0054L53.2827 11.7743L53.1694 11.6805L52.9781 11.9116L52.7869 12.1427L52.9002 12.2365L53.0914 12.0054ZM52.9781 11.9116L53.1505 12.1572L53.2715 12.0722L53.0992 11.8267L52.9269 11.5811L52.8058 11.666L52.9781 11.9116ZM53.0992 11.8267L53.2718 12.0721C54.0995 11.4902 54.8222 10.748 55.446 9.85264L55.1998 9.68115L54.9537 9.50967C54.3657 10.3537 53.6913 11.0438 52.9267 11.5812L53.0992 11.8267ZM55.1998 9.68115L55.4901 9.60547C55.2722 8.76958 55.0965 7.81008 54.9664 6.72739L54.6686 6.76318L54.3707 6.79898C54.5034 7.90266 54.6834 8.88954 54.9095 9.75683L55.1998 9.68115ZM54.6686 6.76318L54.9665 6.72757C54.8667 5.8932 54.7904 5.01801 54.7336 4.10397L54.4342 4.12256L54.1348 4.14114C54.1921 5.0646 54.2694 5.95131 54.3707 6.7988L54.6686 6.76318ZM54.4342 4.12256V3.82256H51.6852V4.12256V4.42256H54.4342V4.12256ZM51.6852 4.12256H51.3852V5.51025H51.6852H51.9852V4.12256H51.6852ZM51.6852 5.51025V5.81025H54.3317V5.51025V5.21025H51.6852V5.51025ZM54.3317 5.51025L54.0317 5.50517L54.0298 5.6204L54.3297 5.62549L54.6297 5.63058L54.6316 5.51534L54.3317 5.51025ZM54.3297 5.62549L54.0298 5.61687L54.0152 6.12664L54.3151 6.13525L54.6149 6.14387L54.6296 5.6341L54.3297 5.62549ZM54.3151 6.13525L54.0151 6.1318C53.9973 7.67852 53.9661 8.76038 53.9221 9.38061L54.2213 9.40186L54.5206 9.4231C54.566 8.78314 54.5972 7.68517 54.615 6.13871L54.3151 6.13525ZM54.2213 9.40186L53.9221 9.38058C53.9001 9.68959 53.8689 9.94075 53.829 10.1328L54.1227 10.1938L54.4164 10.2549C54.4639 10.0264 54.4976 9.74595 54.5206 9.42313L54.2213 9.40186ZM54.1227 10.1938L53.829 10.1327C53.7882 10.3285 53.7418 10.4489 53.6997 10.5126L53.9498 10.6782L54.2 10.8438C54.3059 10.6838 54.3709 10.4734 54.4164 10.255L54.1227 10.1938ZM53.9498 10.6782L53.7377 10.4661L53.7367 10.4671L53.9489 10.6792L54.161 10.8913L54.162 10.8904L53.9498 10.6782ZM53.9489 10.6792L53.7013 10.5098C53.6158 10.6347 53.524 10.721 53.4292 10.7756L53.5787 11.0356L53.7283 11.2957C53.9167 11.1874 54.0711 11.0318 54.1965 10.8486L53.9489 10.6792ZM53.5787 11.0356L53.4839 10.751L53.481 10.752L53.5758 11.0366L53.6706 11.3213L53.6735 11.3203L53.5787 11.0356ZM53.5758 11.0366L53.4331 10.7728C53.339 10.8236 53.2214 10.8632 53.0779 10.8872L53.1276 11.1831L53.1772 11.479C53.3724 11.4462 53.5555 11.3887 53.7185 11.3005L53.5758 11.0366ZM53.1276 11.1831L53.0548 10.8921L53.0509 10.893L53.1237 11.1841L53.1964 11.4751L53.2003 11.4741L53.1276 11.1831ZM53.1237 11.1841L53.0833 10.8868C52.7703 10.9293 52.3651 10.9383 51.8641 10.9118L51.8483 11.2114L51.8324 11.511C52.3531 11.5385 52.7995 11.5308 53.164 11.4814L53.1237 11.1841ZM51.8483 11.2114L51.8627 10.9118L51.7611 10.9069L51.7467 11.2065L51.7323 11.5062L51.8339 11.5111L51.8483 11.2114ZM51.7467 11.2065L52.0465 11.195L52.0426 11.0935L51.7428 11.105L51.443 11.1165L51.4469 11.2181L51.7467 11.2065ZM51.7428 11.105L52.0425 11.0914C52.0327 10.8759 51.9891 10.645 51.9144 10.401L51.6276 10.4888L51.3407 10.5765C51.4038 10.783 51.4361 10.9635 51.4431 11.1186L51.7428 11.105ZM51.6276 10.4888L51.9217 10.4299L51.9208 10.425L51.6266 10.4839L51.3324 10.5428L51.3334 10.5476L51.6276 10.4888ZM51.6266 10.4839L51.9164 10.4062C51.8656 10.2169 51.7995 10.0468 51.7187 9.89708L51.4547 10.0396L51.1907 10.182C51.2464 10.2852 51.2964 10.4108 51.3368 10.5615L51.6266 10.4839ZM51.4547 10.0396L51.1574 9.99959C51.1445 10.0956 51.1437 10.1222 51.1324 10.2011L51.4293 10.2437L51.7263 10.2862C51.7343 10.2301 51.7467 10.119 51.752 10.0795L51.4547 10.0396ZM51.4293 10.2437L51.1321 10.203C50.974 11.3586 50.6812 12.3198 50.259 13.0908L50.5221 13.2349L50.7852 13.379C51.2515 12.5275 51.5614 11.4915 51.7266 10.2843L51.4293 10.2437ZM50.5221 13.2349L50.2593 13.0901L50.1851 13.2249L50.4479 13.3696L50.7107 13.5143L50.7849 13.3796L50.5221 13.2349ZM50.4479 13.3696L50.6666 13.1643L50.5611 13.052L50.3424 13.2573L50.1237 13.4627L50.2292 13.575L50.4479 13.3696ZM50.3424 13.2573L50.5622 13.0531C50.4255 12.906 50.2231 12.7366 49.9614 12.546L49.7848 12.7886L49.6082 13.0311C49.8577 13.2127 50.0245 13.3559 50.1226 13.4615L50.3424 13.2573ZM49.7848 12.7886L49.9973 12.5768L49.9963 12.5759L49.7838 12.7876L49.5713 12.9993L49.5723 13.0003L49.7848 12.7886ZM49.7838 12.7876L49.9644 12.548C49.7124 12.3581 49.5022 12.2167 49.3379 12.1292L49.1969 12.394L49.0559 12.6589C49.1789 12.7243 49.3599 12.8437 49.6032 13.0271L49.7838 12.7876ZM49.1969 12.394L49.3396 12.1302L49.2439 12.0784L49.1012 12.3423L48.9585 12.6062L49.0542 12.6579L49.1969 12.394ZM49.1012 12.3423L49.3701 12.4754L49.4179 12.3787L49.1491 12.2456L48.8802 12.1125L48.8323 12.2092L49.1012 12.3423ZM49.1491 12.2456L49.4183 12.3779C49.7855 11.6304 50.0219 10.7706 50.1308 9.80459L49.8326 9.771L49.5345 9.7374C49.432 10.6472 49.2115 11.4381 48.8798 12.1133L49.1491 12.2456ZM49.8326 9.771L50.1305 9.80699C50.2473 8.84057 50.3055 7.76281 50.3055 6.57569L50.0055 6.57568L49.7055 6.57568C49.7055 7.74386 49.6482 8.79705 49.5348 9.735L49.8326 9.771ZM50.0055 6.57568H50.3055V2.61084H50.0055H49.7055V6.57568H50.0055ZM50.0055 2.61084V2.91084H54.36V2.61084V2.31084H50.0055V2.61084ZM54.36 2.61084L54.6598 2.60032C54.6369 1.94731 54.6227 1.27596 54.6199 0.587185L54.3199 0.588379L54.02 0.589572C54.0227 1.28504 54.0371 1.96264 54.0602 2.62136L54.36 2.61084ZM54.3199 0.588379H54.6199V0.476074H54.3199H54.0199V0.588379H54.3199ZM54.3199 0.476074V0.776074H55.9996V0.476074V0.176074H54.3199V0.476074ZM55.9996 0.476074L55.6996 0.473496L55.6987 0.586778L55.9987 0.589355L56.2986 0.591933L56.2996 0.478652L55.9996 0.476074ZM55.9987 0.589355L55.6987 0.585097C55.6952 0.829619 55.6939 1.07296 55.6938 1.31375L55.9938 1.31396L56.2938 1.31418C56.2939 1.07514 56.2952 0.834639 56.2986 0.593614L55.9987 0.589355ZM55.9938 1.31396L56.2022 1.52978L56.2588 1.4751L56.0504 1.25928L55.842 1.04346L55.7854 1.09814L55.9938 1.31396ZM56.0504 1.25928L56.2597 1.47418L57.0879 0.667538L56.8785 0.452637L56.6692 0.237735L55.8411 1.04438L56.0504 1.25928ZM56.8785 0.452637L57.0874 0.66796L57.1529 0.604483L56.944 0.38916L56.7351 0.173837L56.6697 0.237313L56.8785 0.452637ZM56.944 0.38916L56.7702 0.633713L56.8444 0.686447L57.0182 0.441895L57.192 0.197342L57.1177 0.144607L56.944 0.38916ZM32.4472 12.6278V12.3278H30.5004V12.6278V12.9278H32.4472V12.6278ZM30.5004 12.6278L30.7884 12.544L30.104 10.1895L29.8159 10.2732L29.5278 10.3569L30.2123 12.7115L30.5004 12.6278ZM29.8159 10.2732L30.1043 10.1904L29.8157 9.18559L29.5274 9.26838L29.239 9.35118L29.5276 10.356L29.8159 10.2732ZM29.5274 9.26838V8.96838H26.4192V9.26838V9.56838H29.5274V9.26838ZM26.4192 9.26838L26.1316 9.18318L25.8339 10.188L26.1216 10.2732L26.4092 10.3584L26.7069 9.35358L26.4192 9.26838ZM26.1216 10.2732L25.833 10.1911L25.1632 12.5457L25.4517 12.6278L25.7403 12.7099L26.4101 10.3553L26.1216 10.2732ZM25.4517 12.6278V12.3278H23.5058V12.6278V12.9278H25.4517V12.6278ZM23.5058 12.6278L23.791 12.7208L27.4553 1.48675L27.1701 1.39372L26.8849 1.30069L23.2206 12.5347L23.5058 12.6278ZM27.1701 1.39372V1.69372H28.7665V1.39372V1.09372H27.1701V1.39372ZM28.7665 1.39372L28.4814 1.48712L32.1621 12.7212L32.4472 12.6278L32.7323 12.5344L29.0516 1.30031L28.7665 1.39372ZM35.3897 12.6278V12.3278H33.5348V12.6278V12.9278H35.3897V12.6278ZM33.5348 12.6278H33.8348V1.39372H33.5348H33.2348V12.6278H33.5348ZM33.5348 1.39372V1.69372H35.3897V1.39372V1.09372H33.5348V1.39372ZM35.3897 1.39372H35.0897V12.6278H35.3897H35.6897V1.39372H35.3897ZM54.1647 13.0054L54.4123 12.836C54.3563 12.7541 54.2863 12.6637 54.2052 12.5659L53.9742 12.7573L53.7433 12.9488C53.8177 13.0386 53.8752 13.1136 53.9171 13.1748L54.1647 13.0054ZM53.9742 12.7573L53.743 12.9485C53.8163 13.0372 53.8742 13.114 53.917 13.1767L54.1647 13.0073L54.4123 12.838C54.3572 12.7574 54.2879 12.6659 54.2055 12.5662L53.9742 12.7573ZM54.1647 13.0073L54.3497 13.2434C54.4787 13.1424 54.6031 13.0369 54.7238 12.932L54.527 12.7056L54.3302 12.4791C54.2127 12.5812 54.097 12.6792 53.9796 12.7712L54.1647 13.0073ZM54.527 12.7056L54.3306 12.4788C54.2143 12.5795 54.0978 12.6766 53.9796 12.7693L54.1647 13.0054L54.3498 13.2415C54.4774 13.1414 54.6016 13.0378 54.7234 12.9323L54.527 12.7056ZM57.526 12.9595L57.4964 13.258C57.551 13.2634 57.6065 13.2663 57.6625 13.2663L57.6627 12.9663L57.6629 12.6663C57.6269 12.6663 57.591 12.6645 57.5556 12.6609L57.526 12.9595ZM57.6627 12.9663L57.6629 12.6663C57.592 12.6663 57.5218 12.6589 57.4525 12.6449L57.3932 12.939L57.3338 13.233C57.4401 13.2545 57.55 13.2662 57.6625 13.2663L57.6627 12.9663ZM57.3932 12.939L57.3338 13.233C57.3848 13.2433 57.4394 13.2523 57.4963 13.258L57.526 12.9595L57.5557 12.6609C57.5233 12.6577 57.489 12.6523 57.4526 12.6449L57.3932 12.939ZM13.6611 0.397949L13.5796 0.686666L15.0083 1.08999L15.0898 0.80127L15.1713 0.512553L13.7426 0.109233L13.6611 0.397949ZM15.0898 0.80127L15.0068 1.08954L15.122 1.12274L15.2051 0.834473L15.2881 0.5462L15.1729 0.512997L15.0898 0.80127ZM15.2051 0.834473L14.923 0.732341L14.882 0.845622L15.1641 0.947754L15.4461 1.04989L15.4872 0.936605L15.2051 0.834473ZM15.1641 0.947754L14.8822 0.84509C14.7244 1.27826 14.5474 1.70307 14.3538 2.12032L14.626 2.24658L14.8981 2.37284C15.0984 1.9412 15.282 1.50065 15.446 1.05042L15.1641 0.947754ZM14.626 2.24658V2.54658H20.252V2.24658V1.94658H14.626V2.24658ZM20.252 2.24658L19.9523 2.23172L19.9465 2.34989L20.2461 2.36475L20.5457 2.3796L20.5516 2.26144L20.252 2.24658ZM20.2461 2.36475L19.9464 2.3506L19.9201 2.90919L20.2197 2.92334L20.5194 2.93749L20.5458 2.37889L20.2461 2.36475ZM20.2197 2.92334L20.0076 3.13552L20.0086 3.1365L20.2207 2.92432L20.4328 2.71213L20.4318 2.71116L20.2197 2.92334ZM20.2207 2.92432L19.9207 2.9195C19.8851 5.13868 19.8312 6.70521 19.7605 7.62094L20.0596 7.64404L20.3587 7.66715C20.431 6.73136 20.4851 5.14858 20.5207 2.92913L20.2207 2.92432ZM20.0596 7.64404L19.7603 7.62359C19.7294 8.07597 19.6881 8.441 19.6366 8.71936L19.9316 8.77393L20.2266 8.8285C20.284 8.51838 20.3272 8.12801 20.3589 7.6645L20.0596 7.64404ZM19.9316 8.77393L19.6367 8.71931C19.5843 9.00223 19.5234 9.17849 19.4673 9.26818L19.7217 9.42725L19.976 9.58632C20.0948 9.39643 20.1714 9.12678 20.2266 8.82854L19.9316 8.77393ZM19.7217 9.42725L19.4677 9.26759C19.3707 9.42192 19.2725 9.52429 19.1778 9.58554L19.3408 9.8374L19.5038 10.0893C19.693 9.96681 19.8478 9.79037 19.9757 9.5869L19.7217 9.42725ZM19.3408 9.8374L19.1781 9.58537C19.081 9.64806 18.9563 9.6937 18.7989 9.71754L18.8438 10.0142L18.8886 10.3108C19.1108 10.2772 19.3204 10.2077 19.5036 10.0894L19.3408 9.8374ZM18.8438 10.0142L18.6317 10.2264L18.6327 10.2274L18.8447 10.0151L19.0568 9.80291L19.0558 9.80193L18.8438 10.0142ZM18.8447 10.0151L18.7952 9.71925C18.5493 9.76039 18.1561 9.76957 17.6064 9.74284L17.5918 10.0425L17.5772 10.3421C18.1341 10.3692 18.5813 10.3634 18.8942 10.311L18.8447 10.0151ZM17.5918 10.0425L17.6039 9.74273L17.5072 9.73882L17.4951 10.0386L17.483 10.3383L17.5797 10.3422L17.5918 10.0425ZM17.4951 10.0386L17.7939 10.0117L17.7851 9.91403L17.4863 9.94092L17.1875 9.96781L17.1963 10.0655L17.4951 10.0386ZM17.4863 9.94092L17.7851 9.91378C17.7659 9.70202 17.7185 9.47342 17.6443 9.23104L17.3574 9.31885L17.0706 9.40666C17.1351 9.61744 17.1727 9.80496 17.1876 9.96806L17.4863 9.94092ZM17.3574 9.31885L17.6485 9.24606L17.6475 9.24215L17.3564 9.31494L17.0654 9.38773L17.0664 9.39164L17.3574 9.31885ZM17.3564 9.31494L17.6469 9.23999C17.6191 9.13201 17.587 9.03319 17.5532 8.94353L17.2725 9.04932L16.9917 9.1551C17.0184 9.22591 17.0438 9.30414 17.066 9.3899L17.3564 9.31494ZM17.2725 9.04932V8.74932H14.0625V9.04932V9.34932H17.2725V9.04932ZM14.0625 9.04932H13.7625V10.6421H14.0625H14.3625V9.04932H14.0625ZM14.0625 10.6421H13.7625C13.7625 10.9162 13.7936 11.148 13.8739 11.3127L14.1436 11.1812L14.4132 11.0496C14.3944 11.011 14.3625 10.8919 14.3625 10.6421H14.0625ZM14.1436 11.1812L13.8986 11.3543L13.9386 11.411L14.1836 11.2378L14.4286 11.0646L14.3885 11.008L14.1436 11.1812ZM14.1836 11.2378L13.9604 11.4383C14.0597 11.5488 14.194 11.617 14.3441 11.6567L14.4209 11.3667L14.4977 11.0767C14.4608 11.0669 14.4376 11.0567 14.4239 11.0491C14.4171 11.0454 14.4128 11.0424 14.4103 11.0404C14.4078 11.0385 14.4068 11.0374 14.4068 11.0373L14.1836 11.2378ZM14.4209 11.3667V11.0667H14.4189V11.3667V11.6667H14.4209V11.3667ZM14.4189 11.3667L14.3459 11.6577C14.548 11.7084 14.8486 11.7302 15.2334 11.7302L15.2334 11.4302L15.2334 11.1302C14.856 11.1302 14.6181 11.1074 14.492 11.0757L14.4189 11.3667ZM15.2334 11.4302V11.7302H18.4922V11.4302V11.1302H15.2334V11.4302ZM18.4922 11.4302V11.7302C18.8025 11.7302 19.0674 11.6914 19.254 11.5859L19.1064 11.3247L18.9589 11.0635C18.9116 11.0902 18.7764 11.1302 18.4922 11.1302V11.4302ZM19.1064 11.3247L19.3186 11.5368L19.3206 11.5348L19.1084 11.3228L18.8962 11.1107L18.8943 11.1126L19.1064 11.3247ZM19.1084 11.3228L19.2495 11.5875C19.4577 11.4765 19.59 11.2794 19.6621 11.0315L19.374 10.9478L19.0859 10.864C19.0449 11.0051 18.9936 11.044 18.9673 11.058L19.1084 11.3228ZM19.374 10.9478L19.6682 11.0066L19.6692 11.0017L19.375 10.9429L19.0808 10.884L19.0799 10.8889L19.374 10.9478ZM19.375 10.9429L19.6598 11.0372C19.7381 10.8009 19.797 10.4379 19.8417 9.96212L19.543 9.93408L19.2443 9.90605C19.2002 10.3755 19.1458 10.6809 19.0902 10.8485L19.375 10.9429ZM19.543 9.93408L19.8416 9.96268L19.8592 9.77908L19.5605 9.75049L19.2619 9.72189L19.2443 9.90549L19.543 9.93408ZM19.5605 9.75049L19.3978 10.0025L19.5521 10.1021L19.7148 9.8501L19.8776 9.59806L19.7233 9.49845L19.5605 9.75049ZM19.7148 9.8501L19.5513 10.1016C19.719 10.2107 19.9383 10.3116 20.2043 10.404L20.3027 10.1206L20.4011 9.8372C20.1624 9.7543 19.9918 9.67235 19.8784 9.59861L19.7148 9.8501ZM20.3027 10.1206L20.2074 10.4051C20.4799 10.4964 20.7265 10.5627 20.9434 10.6007L20.9951 10.3052L21.0469 10.0097C20.8684 9.97843 20.6521 9.92128 20.398 9.83615L20.3027 10.1206ZM20.9951 10.3052L20.9458 10.6011L21.0513 10.6187L21.1006 10.3228L21.1499 10.0268L21.0444 10.0093L20.9951 10.3052ZM21.1006 10.3228L20.8031 10.2842L20.7894 10.3897L21.0869 10.4282L21.3844 10.4668L21.3981 10.3613L21.1006 10.3228ZM21.0869 10.4282L20.7893 10.3907C20.7105 11.0158 20.5923 11.4748 20.4456 11.7794L20.7158 11.9097L20.9861 12.0399C21.1739 11.65 21.3025 11.1168 21.3846 10.4658L21.0869 10.4282ZM20.7158 11.9097L20.5035 12.1216L20.5045 12.1226L20.7168 11.9106L20.9291 11.6987L20.9282 11.6977L20.7158 11.9097ZM20.7168 11.9106L20.4439 11.7859C20.3108 12.0773 20.1123 12.2737 19.8477 12.3882L19.9668 12.6636L20.0859 12.9389C20.4968 12.7611 20.7995 12.4514 20.9896 12.0354L20.7168 11.9106ZM19.9668 12.6636L19.8416 12.3909C19.5654 12.5178 19.1564 12.5901 18.5996 12.5901L18.5996 12.8901L18.5996 13.1901C19.195 13.1901 19.703 13.1148 20.092 12.9362L19.9668 12.6636ZM18.5996 12.8901V12.5901H15.2061V12.8901V13.1901H18.5996V12.8901ZM15.2061 12.8901L15.2061 12.5901C14.5118 12.5901 13.998 12.5266 13.6527 12.4113L13.5576 12.6958L13.4626 12.9803C13.8986 13.126 14.4881 13.1901 15.206 13.1901L15.2061 12.8901ZM13.5576 12.6958L13.6487 12.41C13.3251 12.3068 13.1099 12.127 12.9844 11.8747L12.7158 12.0083L12.4472 12.1419C12.655 12.5596 13.011 12.8364 13.4665 12.9816L13.5576 12.6958ZM12.7158 12.0083L12.9831 11.8721C12.8527 11.6161 12.7785 11.2171 12.7785 10.6567L12.4785 10.6567L12.1785 10.6568C12.1786 11.2516 12.2542 11.7632 12.4485 12.1445L12.7158 12.0083ZM12.4785 10.6567H12.7785V5.68018H12.4785H12.1785V10.6567H12.4785ZM12.4785 5.68018L12.2489 5.48706C12.1087 5.65381 11.9664 5.81275 11.8237 5.96256L12.041 6.16943L12.2583 6.3763C12.4096 6.21735 12.5601 6.04923 12.7081 5.87329L12.4785 5.68018ZM12.041 6.16943L11.8238 5.96254L11.7457 6.04457L11.9629 6.25146L12.1801 6.45836L12.2583 6.37633L12.041 6.16943ZM11.9629 6.25146L12.1763 6.04062L12.0962 5.95957L11.8828 6.17041L11.6694 6.38125L11.7495 6.46231L11.9629 6.25146ZM11.8828 6.17041L12.0955 5.95882C11.9497 5.81226 11.7598 5.63416 11.5265 5.4267L11.3271 5.65088L11.1278 5.87506C11.3553 6.07733 11.5356 6.24675 11.6701 6.382L11.8828 6.17041ZM11.3271 5.65088L11.5265 5.42669C11.291 5.21726 11.0902 5.05943 10.9282 4.95408L10.7646 5.20557L10.6011 5.45705C10.7281 5.53967 10.9039 5.67599 11.1278 5.87507L11.3271 5.65088ZM10.7646 5.20557L10.9287 4.95437L10.8105 4.87722L10.6465 5.12842L10.4825 5.37962L10.6006 5.45677L10.7646 5.20557ZM10.6465 5.12842L10.8534 5.34561L10.9569 5.24698L10.75 5.02979L10.5431 4.81259L10.4395 4.91123L10.6465 5.12842ZM10.75 5.02979L10.9559 5.248C11.5489 4.68855 12.098 3.99364 12.6035 3.16787L12.3477 3.01123L12.0918 2.85459C11.6086 3.64393 11.0916 4.29507 10.5441 4.81157L10.75 5.02979ZM12.3477 3.01123L12.6035 3.16785C13.1094 2.34133 13.5112 1.47331 13.8094 0.564771L13.5244 0.471191L13.2394 0.377612C12.9557 1.24163 12.5736 2.06738 12.0918 2.85462L12.3477 3.01123ZM13.5244 0.471191L13.8087 0.566878L13.8429 0.465316L13.5586 0.369629L13.2743 0.273942L13.2401 0.375504L13.5244 0.471191ZM13.5586 0.369629L13.4787 0.658802L13.5813 0.687123L13.6611 0.397949L13.741 0.108776L13.6385 0.0804554L13.5586 0.369629ZM19.0029 12.7642L19.0331 13.0626L19.3036 13.0353L19.2734 12.7368L19.2433 12.4383L18.9728 12.4657L19.0029 12.7642ZM19.2734 12.7368L19.3142 13.034C19.3351 13.0312 19.3539 13.0273 19.3631 13.0253C19.3689 13.0241 19.3717 13.0236 19.3746 13.023C19.3771 13.0225 19.3776 13.0224 19.3771 13.0225L19.3311 12.7261L19.285 12.4296C19.2665 12.4325 19.2485 12.4363 19.2417 12.4378C19.2318 12.4398 19.2312 12.4398 19.2327 12.4396L19.2734 12.7368ZM19.3311 12.7261L19.2853 12.4296C19.188 12.4446 19.0874 12.4574 18.9817 12.4649L19.0029 12.7642L19.0242 13.0634C19.1511 13.0544 19.2689 13.0392 19.3768 13.0226L19.3311 12.7261ZM44.528 2.98682V3.28682H48.0944V2.98682V2.68682H44.528V2.98682ZM48.0944 2.98682H47.7944V4.48584H48.0944H48.3944V2.98682H48.0944ZM48.0944 4.48584V4.18584H44.528V4.48584V4.78584H48.0944V4.48584ZM44.528 4.48584H44.228V6.93311H44.528H44.828V4.48584H44.528ZM44.528 6.93311V7.23311H47.6803V6.93311V6.63311H44.528V6.93311ZM47.6803 6.93311H47.3803V8.41943H47.6803H47.9803V6.93311H47.6803ZM47.6803 8.41943V8.11943H44.528V8.41943V8.71943H47.6803V8.41943ZM44.528 8.41943H44.228V11.2563H44.528H44.828V8.41943H44.528ZM44.528 11.2563V11.5563H48.6559V11.2563V10.9563H44.528V11.2563ZM48.6559 11.2563H48.3559V12.7554H48.6559H48.9559V11.2563H48.6559ZM48.6559 12.7554V12.4554H38.7623V12.7554V13.0554H48.6559V12.7554ZM38.7623 12.7554H39.0623V11.2563H38.7623H38.4623V12.7554H38.7623ZM38.7623 11.2563V11.5563H42.8629V11.2563V10.9563H38.7623V11.2563ZM42.8629 11.2563H43.1629V8.41943H42.8629H42.5629V11.2563H42.8629ZM42.8629 8.41943V8.11943H40.0045V8.41943V8.71943H42.8629V8.41943ZM40.0045 8.41943H40.3045V6.93311H40.0045H39.7045V8.41943H40.0045ZM40.0045 6.93311V7.23311H42.8629V6.93311V6.63311H40.0045V6.93311ZM42.8629 6.93311H43.1629V4.48584H42.8629H42.5629V6.93311H42.8629ZM42.8629 4.48584V4.18584H40.9742V4.48584V4.78584H42.8629V4.48584ZM40.9742 4.48584L40.6964 4.37281C40.3774 5.15692 40.0436 5.82141 39.6904 6.36544L39.942 6.52881L40.1936 6.69218C40.5732 6.10754 40.9235 5.40686 41.2521 4.59887L40.9742 4.48584ZM39.942 6.52881L39.6906 6.36515L39.6232 6.46866L39.8746 6.63232L40.1261 6.79599L40.1934 6.69247L39.942 6.52881ZM39.8746 6.63232L40.0629 6.39876L39.9672 6.32161L39.7789 6.55518L39.5907 6.78874L39.6864 6.86589L39.8746 6.63232ZM39.7789 6.55518L39.9669 6.32136C39.8244 6.20682 39.6203 6.06815 39.3606 5.90613L39.2018 6.16065L39.043 6.41516C39.2965 6.57334 39.4766 6.69707 39.591 6.78899L39.7789 6.55518ZM39.2018 6.16065L39.4139 5.94846L39.4119 5.94651L39.1998 6.15869L38.9877 6.37087L38.9897 6.37283L39.2018 6.16065ZM39.1998 6.15869L39.3648 5.90814C39.1034 5.73599 38.878 5.60183 38.691 5.50784L38.5563 5.77588L38.4215 6.04392C38.5799 6.12351 38.7839 6.24399 39.0348 6.40924L39.1998 6.15869ZM38.5563 5.77588L38.6913 5.508L38.5751 5.44941L38.4401 5.71729L38.305 5.98516L38.4212 6.04375L38.5563 5.77588ZM38.4401 5.71729L38.684 5.89187L38.7602 5.78542L38.5162 5.61084L38.2723 5.43626L38.1961 5.5427L38.4401 5.71729ZM38.5162 5.61084L38.7603 5.78533C39.1816 5.1961 39.5581 4.45988 39.8914 3.58155L39.611 3.4751L39.3305 3.36864C39.01 4.21311 38.6556 4.90009 38.2722 5.43635L38.5162 5.61084ZM39.611 3.4751L39.8914 3.58153C40.2248 2.70318 40.486 1.77916 40.6749 0.811899L40.3805 0.754395L40.0861 0.69689C39.9033 1.63249 39.6511 2.52365 39.3305 3.36866L39.611 3.4751ZM40.3805 0.754395L40.6751 0.811244L40.6965 0.699916L40.402 0.643066L40.1074 0.586217L40.0859 0.697545L40.3805 0.754395ZM40.402 0.643066L40.3421 0.937039L40.4525 0.9595L40.5123 0.665527L40.5722 0.371555L40.4618 0.349094L40.402 0.643066ZM40.5123 0.665527L40.4522 0.959446L41.8946 1.25437L41.9547 0.960449L42.0148 0.66653L40.5724 0.371608L40.5123 0.665527ZM41.9547 0.960449L41.8924 1.2539L42.0027 1.27734L42.0651 0.983887L42.1274 0.690432L42.017 0.666995L41.9547 0.960449ZM42.0651 0.983887L41.7715 0.922077L41.7481 1.03341L42.0416 1.09521L42.3352 1.15702L42.3586 1.0457L42.0651 0.983887ZM42.0416 1.09521L41.7488 1.02992C41.607 1.66593 41.4341 2.28719 41.2376 2.89449L41.5231 2.98682L41.8085 3.07915C42.0101 2.45596 42.1881 1.81661 42.3344 1.16051L42.0416 1.09521ZM41.5231 2.98682V3.28682H42.8629V2.98682V2.68682H41.5231V2.98682ZM42.8629 2.98682H43.1629V0.462402H42.8629H42.5629V2.98682H42.8629ZM42.8629 0.462402V0.762402H44.528V0.462402V0.162402H42.8629V0.462402ZM44.528 0.462402H44.228V2.98682H44.528H44.828V0.462402H44.528ZM9.01758 8.29834V7.99834H7.07715V8.29834V8.59834H9.01758V8.29834ZM7.07715 8.29834L7.01221 8.59123L8.31592 8.88029L8.38086 8.5874L8.4458 8.29452L7.14209 8.00545L7.07715 8.29834ZM8.38086 8.5874L8.31602 8.88031L8.44395 8.90863L8.50879 8.61572L8.57363 8.32281L8.4457 8.29449L8.38086 8.5874ZM8.50879 8.61572L8.22873 8.50818L8.18185 8.63025L8.46192 8.73779L8.74198 8.84534L8.78885 8.72327L8.50879 8.61572ZM8.46192 8.73779L8.18218 8.62939C7.78845 9.64541 7.4386 10.4845 7.13877 11.1474L7.41211 11.271L7.68545 11.3946C7.991 10.7191 8.34512 9.8694 8.74164 8.8462L8.46192 8.73779ZM7.41211 11.271V11.571H10.2051V11.271V10.971H7.41211V11.271ZM10.2051 11.271H9.90508V12.7163H10.2051H10.5051V11.271H10.2051ZM10.2051 12.7163V12.4163H0.299805V12.7163V13.0163H10.2051V12.7163ZM0.299805 12.7163H0.599805V11.271H0.299805H-0.000195324V12.7163H0.299805ZM0.299805 11.271V11.571H2.72363V11.271V10.971H0.299805V11.271ZM2.72363 11.271L3.02157 11.2359C2.98265 10.9058 2.90823 10.5005 2.79817 10.0238L2.50586 10.0913L2.21355 10.1588C2.32064 10.6226 2.39019 11.005 2.4257 11.3061L2.72363 11.271ZM2.50586 10.0913L2.79816 10.0238C2.68132 9.51792 2.5502 9.04653 2.40585 8.61116L2.12109 8.70557L1.83634 8.79998C1.97419 9.21576 2.10043 9.66904 2.21356 10.1588L2.50586 10.0913ZM2.12109 8.70557L2.40642 8.6129L2.36931 8.49864L2.08398 8.59131L1.79866 8.68398L1.83577 8.79824L2.12109 8.70557ZM2.08398 8.59131L2.15732 8.88221L2.27353 8.85291L2.2002 8.56201L2.12686 8.27111L2.01065 8.30041L2.08398 8.59131ZM2.2002 8.56201L2.27572 8.85235L3.28939 8.58868L3.21387 8.29834L3.13835 8.008L2.12467 8.27167L2.2002 8.56201ZM3.21387 8.29834V7.99834H1.43457V8.29834V8.59834H3.21387V8.29834ZM1.43457 8.29834H1.73457V3.5376H1.43457H1.13457V8.29834H1.43457ZM1.43457 3.5376V3.8376H9.01758V3.5376V3.2376H1.43457V3.5376ZM9.01758 3.5376H8.71758V8.29834H9.01758H9.31758V3.5376H9.01758ZM49.2487 12.2944L49.5207 12.4209L49.6496 12.1435L49.3776 12.0171L49.1055 11.8906L48.9766 12.168L49.2487 12.2944ZM49.3776 12.0171L49.653 12.1359C49.6655 12.107 49.6939 12.0332 49.6971 12.0256L49.4196 11.9116L49.1421 11.7976C49.1164 11.86 49.1194 11.8581 49.1021 11.8982L49.3776 12.0171ZM49.4196 11.9116L49.1421 11.7976C49.0902 11.9239 49.0365 12.0458 48.9794 12.1622L49.2487 12.2944L49.5179 12.4267C49.5826 12.2951 49.6417 12.1604 49.697 12.0256L49.4196 11.9116ZM14.3926 11.4761L14.3196 11.7671C14.3779 11.7817 14.4397 11.7923 14.5004 11.8012L14.5439 11.5044L14.5875 11.2076C14.5348 11.1998 14.4955 11.1926 14.4655 11.1851L14.3926 11.4761ZM14.5439 11.5044L14.5991 11.2095L14.4478 11.1812L14.3926 11.4761L14.3374 11.771L14.4888 11.7993L14.5439 11.5044ZM5.86133 11.3823L6.14033 11.4926C6.18461 11.3806 6.23029 11.262 6.27527 11.1377L5.99316 11.0356L5.71106 10.9336C5.66875 11.0505 5.62534 11.1632 5.58233 11.2721L5.86133 11.3823ZM5.99316 11.0356L6.27651 11.1342L6.28433 11.1117L6.00098 11.0132L5.71763 10.9146L5.70982 10.9371L5.99316 11.0356ZM6.00098 11.0132L5.71901 10.9107C5.67318 11.0369 5.62746 11.1578 5.58232 11.2721L5.86133 11.3823L6.14033 11.4926C6.18775 11.3726 6.23544 11.2464 6.28295 11.1156L6.00098 11.0132ZM3.62793 8.29834L3.34681 8.4031C3.50391 8.82466 3.64447 9.27389 3.76713 9.74927L4.05762 9.67432L4.3481 9.59937C4.22061 9.10524 4.07392 8.63601 3.90904 8.19358L3.62793 8.29834ZM4.05762 9.67432L3.76698 9.74867L3.93885 10.4205L4.22949 10.3462L4.52013 10.2718L4.34826 9.59997L4.05762 9.67432ZM4.22949 10.3462L3.9371 10.4133C3.9828 10.6124 4.01759 10.7938 4.04368 10.9555L4.33984 10.9077L4.63601 10.8599C4.60782 10.6852 4.57051 10.4909 4.52189 10.2791L4.22949 10.3462ZM4.33984 10.9077L4.04401 10.9575L4.06061 11.0561L4.35645 11.0063L4.65228 10.9566L4.63568 10.8579L4.33984 10.9077ZM4.35645 11.0063L4.27403 10.7179L4.17833 10.7452L4.26074 11.0337L4.34316 11.3221L4.43886 11.2948L4.35645 11.0063ZM4.26074 11.0337L4.17978 10.7448L3.3331 10.9821L3.41406 11.271L3.49503 11.5599L4.34171 11.3226L4.26074 11.0337ZM3.41406 11.271V11.571H5.78613V11.271V10.971H3.41406V11.271ZM5.78613 11.271L6.06586 11.3794C6.1998 11.0338 6.33513 10.6413 6.46867 10.202L6.18164 10.1147L5.89461 10.0275C5.76487 10.4542 5.63434 10.8325 5.50641 11.1626L5.78613 11.271ZM6.18164 10.1147L6.46791 10.2045C6.67382 9.54751 6.84035 8.94112 6.9663 8.38954L6.67383 8.32275L6.38136 8.25597C6.25959 8.78921 6.09752 9.38006 5.89537 10.025L6.18164 10.1147ZM6.67383 8.32275L6.968 8.38159L6.97289 8.35718L6.67871 8.29834L6.38454 8.23951L6.37965 8.26392L6.67383 8.32275ZM6.67871 8.29834V7.99834H3.62793V8.29834V8.59834H6.67871V8.29834ZM59.3864 9.93115L59.0878 9.90145C59.0513 10.2686 59.0087 10.5958 58.9614 10.8824L59.2574 10.9312L59.5535 10.9799C59.6031 10.6786 59.6473 10.3385 59.6849 9.96085L59.3864 9.93115ZM59.2574 10.9312L59.5535 10.9799C59.576 10.8433 59.5989 10.6964 59.6194 10.5404L59.3219 10.5015L59.0244 10.4625C59.0052 10.6094 58.9834 10.7491 58.9614 10.8824L59.2574 10.9312ZM59.3219 10.5015L59.6199 10.5357L59.6854 9.96638L59.3873 9.93213L59.0893 9.89788L59.0239 10.4672L59.3219 10.5015ZM59.3873 9.93213L59.5994 9.7199L59.5984 9.71892L59.3864 9.93115L59.1743 10.1434L59.1753 10.1444L59.3873 9.93213ZM19.6543 9.9458L19.4908 10.1973C19.5404 10.2295 19.5928 10.2579 19.636 10.2812L19.7783 10.0171L19.9207 9.75301C19.8751 9.72843 19.8437 9.71108 19.8178 9.69426L19.6543 9.9458ZM19.7783 10.0171L19.9218 9.75362C19.8821 9.732 19.8476 9.71169 19.8179 9.69236L19.6543 9.94385L19.4907 10.1953C19.5368 10.2253 19.5853 10.2536 19.6349 10.2806L19.7783 10.0171ZM19.6543 9.94385H19.3543V9.9458H19.6543H19.9543V9.94385H19.6543ZM51.6783 6.94189L51.3784 6.93802C51.3662 7.88277 51.3035 8.80916 51.1921 9.71689L51.4899 9.75342L51.7876 9.78995C51.9017 8.86022 51.9658 7.91202 51.9783 6.94577L51.6783 6.94189ZM51.4899 9.75342L51.4406 10.0493L51.4464 10.0503L51.4957 9.75439L51.545 9.45847L51.5392 9.4575L51.4899 9.75342ZM51.4957 9.75439L51.4531 10.0514C51.7726 10.0972 52.0753 10.1198 52.361 10.1198L52.361 9.81982L52.361 9.51982C52.1068 9.51982 51.8327 9.49968 51.5383 9.45744L51.4957 9.75439ZM52.361 9.81982L52.361 10.1198C52.4518 10.1198 52.5307 10.1088 52.5972 10.0859L52.4996 9.80225L52.4021 9.51855C52.4097 9.51594 52.4109 9.51641 52.4036 9.51745C52.3965 9.51846 52.3827 9.51982 52.361 9.51982L52.361 9.81982ZM52.4996 9.80225L52.6392 10.0678C52.7251 10.0227 52.7943 9.95241 52.8453 9.8628L52.5846 9.71436L52.3239 9.56591C52.3226 9.56814 52.3245 9.56424 52.3312 9.55758C52.3381 9.55066 52.3478 9.54312 52.3601 9.53669L52.4996 9.80225ZM52.5846 9.71436L52.8526 9.8492C52.898 9.75901 52.9268 9.61768 52.9485 9.45256L52.651 9.41357L52.3535 9.37459C52.3435 9.45147 52.3334 9.50684 52.3247 9.54431C52.315 9.58675 52.3102 9.59226 52.3166 9.57951L52.5846 9.71436ZM52.651 9.41357L52.9485 9.45248C52.9715 9.27597 52.9909 9.04391 53.0044 8.75883L52.7047 8.74463L52.405 8.73043C52.392 9.00564 52.3738 9.22007 52.3535 9.37467L52.651 9.41357ZM52.7047 8.74463L53.0044 8.7586C53.0234 8.35149 53.0348 7.74554 53.0447 6.94563L52.7448 6.94189L52.4448 6.93816C52.4348 7.73929 52.4235 8.33532 52.405 8.73066L52.7047 8.74463ZM52.7448 6.94189V6.64189H51.6783V6.94189V7.24189H52.7448V6.94189ZM13.7793 3.83936L13.5226 3.68412C13.351 3.9678 13.1766 4.23806 13.0009 4.49357L13.248 4.66357L13.4952 4.83358C13.6778 4.56809 13.8586 4.28796 14.036 3.99459L13.7793 3.83936ZM13.248 4.66357V4.96357H17.2813V4.66357V4.36357H13.248V4.66357ZM17.2813 4.66357H16.9813V8.58936H17.2813H17.5813V4.66357H17.2813ZM17.2813 8.58936L17.2462 8.8873C17.592 8.92802 17.8744 8.9433 18.083 8.92424L18.0557 8.62549L18.0284 8.32673C17.884 8.33993 17.652 8.33094 17.3163 8.29142L17.2813 8.58936ZM18.0557 8.62549L18.0806 8.92445L18.0923 8.92347L18.0674 8.62451L18.0425 8.32555L18.0307 8.32653L18.0557 8.62549ZM18.0674 8.62451L18.0425 8.92347L18.0542 8.92445L18.0791 8.62549L18.104 8.32653L18.0923 8.32555L18.0674 8.62451ZM18.0791 8.62549L18.0419 8.92317C18.1392 8.93533 18.244 8.92641 18.3364 8.87079L18.1816 8.61377L18.0269 8.35675C18.0867 8.32077 18.1304 8.32956 18.1163 8.32781L18.0791 8.62549ZM18.1816 8.61377L18.356 8.85789L18.3628 8.85301L18.1885 8.60889L18.0141 8.36476L18.0073 8.36965L18.1816 8.61377ZM18.1885 8.60889L18.3692 8.84835L18.421 8.80928L18.2402 8.56983L18.0595 8.33037L18.0078 8.36943L18.1885 8.60889ZM18.2402 8.56983L18.4532 8.78113C18.4918 8.74227 18.5245 8.69761 18.5518 8.65704L18.3027 8.48975L18.0537 8.32245C18.0449 8.33561 18.0381 8.34494 18.0331 8.35138C18.028 8.35797 18.0261 8.35972 18.0273 8.35852L18.2402 8.56983ZM18.3027 8.48975L18.5726 8.62082C18.6295 8.5037 18.6704 8.30808 18.7028 8.05862L18.4053 8.02002L18.1078 7.98142C18.0923 8.10096 18.0763 8.19181 18.0615 8.25775C18.0541 8.29064 18.0474 8.31552 18.0418 8.33356C18.0359 8.35244 18.0325 8.3595 18.0329 8.35867L18.3027 8.48975ZM18.4053 8.02002L18.7028 8.05859C18.737 7.79463 18.7655 7.44574 18.7879 7.01406L18.4883 6.99854L18.1887 6.98301C18.1667 7.40732 18.1392 7.73911 18.1078 7.98145L18.4053 8.02002ZM18.4883 6.99854L18.7877 7.01696C18.8314 6.30714 18.8679 5.20401 18.8995 3.71291L18.5996 3.70654L18.2997 3.70018C18.268 5.19056 18.2317 6.28329 18.1888 6.98011L18.4883 6.99854ZM18.5996 3.70654V3.40654H13.8574V3.70654V5.00654H18.5996V3.70654ZM13.8574 3.70654L13.5993 3.55371C13.5686 3.60544 13.5491 3.64024 13.5225 3.68419L13.7793 3.83936L14.0361 3.99452C14.0626 3.95065 14.094 3.89588 14.1156 3.85938L13.8574 3.70654ZM26.8889 7.66196V7.96196H29.055V7.66196V7.36196H26.8889V7.66196ZM29.055 7.66196L29.3426 7.57652L28.2477 3.8913L27.9601 3.97674L27.6725 4.06218L28.7674 7.7474L29.055 7.66196ZM27.9601 3.97674L27.672 3.893L26.6008 7.57822L26.8889 7.66196L27.1769 7.7457L28.2482 4.06048L27.9601 3.97674ZM14.0625 7.65772V7.95772H15.71V7.65772V7.35772H14.0625V7.65772ZM15.71 7.65772H16.01V6.05518H15.71H15.41V7.65772H15.71ZM15.71 6.05518V5.75518H14.0625V6.05518V6.35518H15.71V6.05518ZM14.0625 6.05518H13.7625V7.65772H14.0625H14.3625V6.05518H14.0625ZM3.09961 6.85303V7.15303H7.27148V6.85303V6.55303H3.09961V6.85303ZM7.27148 6.85303H7.57148V4.99561H7.27148H6.97148V6.85303H7.27148ZM7.27148 4.99561V4.69561H3.09961V4.99561V5.29561H7.27148V4.99561ZM3.09961 4.99561H2.79961V6.85303H3.09961H3.39961V4.99561H3.09961ZM55.899 2.66553L55.5992 2.67587L55.6012 2.73251L55.901 2.72217L56.2008 2.71182L56.1989 2.65518L55.899 2.66553ZM55.901 2.72217L56.2009 2.71411C56.192 2.3821 56.1861 2.04681 56.1834 1.70907L55.8834 1.71143L55.5834 1.71378C55.5861 2.05539 55.5921 2.39448 55.6011 2.73023L55.901 2.72217ZM55.8834 1.71143L55.5834 1.71349C55.5857 2.03593 55.591 2.35604 55.5991 2.67325L55.899 2.66553L56.1989 2.65781C56.1909 2.34427 56.1856 2.02792 56.1834 1.70936L55.8834 1.71143ZM57.6315 2.72217L57.8592 2.52683L57.7117 2.35495L57.484 2.55029L57.2563 2.74564L57.4038 2.91751L57.6315 2.72217ZM57.484 2.55029L57.7058 2.34833C57.6889 2.32976 57.6721 2.31285 57.6593 2.30002C57.6452 2.28583 57.6358 2.27649 57.6265 2.2667L57.4088 2.47314L57.1911 2.67959C57.2071 2.69639 57.2234 2.71263 57.2347 2.72387C57.2472 2.73647 57.2554 2.74483 57.2622 2.75225L57.484 2.55029ZM57.4088 2.47314L57.1912 2.67961C57.2711 2.76383 57.3405 2.84031 57.3994 2.91224L57.6315 2.72217L57.8636 2.5321C57.7914 2.44394 57.7107 2.35549 57.6265 2.26668L57.4088 2.47314ZM56.0084 2.61084V2.91084H57.3864V2.61084V2.31084H56.0084V2.61084ZM57.3864 2.61084L57.6073 2.40789C57.4865 2.27636 57.3469 2.1381 57.1902 1.99374L56.9869 2.21436L56.7836 2.43497C56.9309 2.57067 57.0582 2.69708 57.1654 2.81379L57.3864 2.61084ZM56.9869 2.21436L57.1902 1.99373C56.8665 1.69546 56.5509 1.42706 56.243 1.19038L56.0602 1.42822L55.8773 1.66606C56.1688 1.89011 56.4708 2.14666 56.7837 2.43498L56.9869 2.21436ZM56.0602 1.42822L56.2467 1.19329L56.1803 1.14055L55.9938 1.37549L55.8072 1.61042L55.8736 1.66316L56.0602 1.42822ZM55.9938 1.37549L55.6938 1.37563C55.694 1.7934 55.6984 2.20828 55.7085 2.61824L56.0084 2.61084L56.3083 2.60344C56.2984 2.19909 56.294 1.78912 56.2938 1.37535L55.9938 1.37549ZM9.89844 2.53857V2.23857H0.552734V2.53857V2.83857H9.89844V2.53857ZM0.552734 2.53857H0.852734V1.10693H0.552734H0.252734V2.53857H0.552734ZM0.552734 1.10693V1.40693H9.89844V1.10693V0.806934H0.552734V1.10693ZM9.89844 1.10693H9.59844V2.53857H9.89844H10.1984V1.10693H9.89844Z" fill="black" fill-opacity="0.2" mask="url(#path-1-outside-1_266_2481)"></path>
+</svg></div>
+</body>
+</html>
